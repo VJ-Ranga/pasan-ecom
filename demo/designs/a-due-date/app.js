@@ -1,0 +1,136 @@
+/* A — Due Date: shared header/footer + homepage */
+(function () {
+  'use strict';
+  var S = window.SITE || {};
+  var DIR = 'designs/a-due-date/';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MON3 = MONTHS.map(function (m) { return m.slice(0, 3); });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return window.escapeHTML ? window.escapeHTML(s) : String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* next cut-off (20th, 11:59pm) and ship date (28th) */
+  function cycle() {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    var cut = new Date(y, m, 20, 23, 59, 59);
+    if (now > cut) { m++; if (m > 11) { m = 0; y++; } cut = new Date(y, m, 20, 23, 59, 59); }
+    return { cut: cut, y: y, m: m, boxNo: (y - 2025) * 12 + m + 1 };
+  }
+  var C = cycle();
+  window.DueDate = { cycle: cycle, MONTHS: MONTHS, MON3: MON3, DIR: DIR };
+
+  /* ---------- header + footer ---------- */
+  var page = document.body.getAttribute('data-page');
+  var inkSvg = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>';
+  function cartN() { var n = window.Cart ? Cart.count() : 0; return pad(n); }
+  var hdr = document.getElementById('lib-header');
+  if (hdr) {
+    hdr.innerHTML = inkSvg +
+      '<div class="lib-in">' +
+      '<a class="pocket" href="' + DIR + 'index.html" aria-label="Chapter &amp; Cup, home"><span class="logo-stamp"><b>Chapter &amp; Cup</b><span>Book + brew lending library</span></span></a>' +
+      '<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="cardNav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Card</button>' +
+      '<div class="head-cart"><a class="stamp-cart" href="cart.html" aria-label="Cart"><span>Cart</span><b class="cn">' + cartN() + '</b></a></div>' +
+      '<nav class="card-nav" id="cardNav" aria-label="Main"><div class="head"><span>Borrower\'s card</span><span>No. ' + pad(C.boxNo) + '</span></div><ul class="rows">' +
+      '<li><a href="account.html"><small>Borrower</small>Sign in</a></li>' +
+      '<li><a href="' + DIR + 'product.html?id=book-brew-box"' + (page === 'product' ? ' class="here"' : '') + '><small>Box</small>Book &amp; Brew</a></li>' +
+      '<li><a href="shop.html"><small>Shelf</small>Everything</a></li>' +
+      '<li><a href="' + DIR + 'index.html#due"><small>Due</small>' + C.cut.getDate() + ' ' + MON3[C.m] + '</a></li>' +
+      '<li class="cart"><a class="stamp-cart" href="cart.html" aria-label="Cart"><span>Cart</span><b class="cn">' + cartN() + '</b></a></li></ul></nav></div>';
+    var btn = document.getElementById('menuBtn'), nav = document.getElementById('cardNav');
+    btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+    var updCart = function () {
+      var n = cartN();
+      Array.prototype.forEach.call(document.querySelectorAll('.stamp-cart'), function (a) {
+        a.querySelector('.cn').textContent = n; a.setAttribute('aria-label', 'Cart, ' + Number(n) + (Number(n) === 1 ? ' item' : ' items'));
+      });
+    };
+    document.addEventListener('cart:change', updCart); updCart();
+  }
+
+  var ftr = document.getElementById('lib-footer');
+  if (ftr) {
+    var b = S.brand || {}, dues = '';
+    for (var i = 0; i < 3; i++) {
+      var mm = (C.m + i) % 12;
+      dues += '<li><span>' + MONTHS[mm] + ' box</span><span>ships 28 ' + MON3[mm] + '</span></li>';
+    }
+    ftr.innerHTML = '<div class="wrap"><div class="grid"><div><h2>Postmarked from [suburb], Australia</h2><p>Packed by hand at [Founder name]\'s dining table, usually with a podcast on and a biscuit going soft. Questions go to a real inbox: <a href="mailto:' + esc(b.email || '') + '">' + esc(b.email || '') + '</a>.</p></div>' +
+      '<div><span class="lab">Date due</span><ul class="dues">' + dues + '</ul></div>' +
+      '<div><span class="lab">Reading room</span><ul><li><a href="shop.html">The whole catalogue</a></li><li><a href="subscriptions.html">Subscriptions</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">Questions</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>' +
+      '<div class="small"><span>Prices in AUD, GST included.</span><span>' + esc(b.abn || '') + '</span><span>Demo build: pictures are stock until the real ones arrive.</span></div></div>';
+  }
+
+  /* ---------- catalogue card ---------- */
+  var CODE = { 'book-brew': 'ROM 823.92', 'blind-date': 'MYS 823.08', bundles: 'BDL 745.5', 'coffee-tea': 'BEV 641.3', accessories: 'ACC 745.59', 'gift-cards': 'GFT 000.1', subscriptions: 'SUB 658.8' };
+  var PFX = { 'book-brew': 'BB', 'blind-date': 'BD', bundles: 'BU', 'coffee-tea': 'CT', accessories: 'AC', 'gift-cards': 'GC' };
+  function strip(s) { return String(s || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); }
+  window.DueDate.strip = strip;
+  window.DueDate.callNo = function (p) {
+    var list = (S.products || []).filter(function (x) { return x.collection === p.collection; });
+    var n = list.indexOf(p) + 1;
+    return (CODE[p.collection] || 'GEN 000') + ' · ' + (PFX[p.collection] || 'XX') + '-' + pad(n);
+  };
+  window.DueDate.cardHTML = function (p, photo) {
+    var coll = (S.collections || []).filter(function (c) { return c.id === p.collection; })[0];
+    return '<a class="ic" href="' + DIR + 'product.html?id=' + encodeURIComponent(p.id) + '" data-tab="' + esc(coll ? coll.name : 'Catalogue') + '"><span class="no">' + window.DueDate.callNo(p) + '</span><h3>' + esc(strip(p.name)) + '</h3>' +
+      (photo ? '<span class="ph"><img src="' + esc(p.images[0]) + '" alt="" width="360" height="240" loading="lazy"></span>' : '') +
+      '<span class="pr"><span>' + (p.subscription ? 'from ' : '') + 'A$' + p.price.toFixed(2) + '</span><span>Borrow</span></span></a>';
+  };
+
+  if (page !== 'home') return;
+
+  /* ---------- home ---------- */
+  var cutTxt = C.cut.getDate() + ' ' + MON3[C.m];
+  var set = function (id, t) { var e = document.getElementById(id); if (e) e.textContent = t; };
+  set('hMonth', MONTHS[C.m]); set('hNo', 'No. ' + pad(C.boxNo)); set('hDue', C.cut.getDate() + ' ' + MON3[C.m].toUpperCase());
+  set('hShip', 'SHIPS 28 ' + MON3[C.m].toUpperCase()); set('bandDue', C.cut.getDate() + ' ' + MONTHS[C.m]); set('bandShip', '28 ' + MONTHS[C.m]);
+  set('slotNo', 'BOX ' + pad(C.boxNo));
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  set('bandDay', DOW[C.cut.getDay()]);
+
+  function tick() {
+    var ms = Math.max(0, C.cut - new Date()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+    set('cD', pad(d)); set('cH', pad(h)); set('cM', pad(m)); set('cS', pad(s));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* past boxes */
+  var past = [
+    ['The Lighthouse Keeper\'s Rival', 'A. M. Hartigan', 'Chai latte mix, a tin of it', 'Enemies-to-lovers, small-town. Spice 2.'],
+    ['Salt and Second Chances', 'Tessa Bellweather', 'Cinnamon hot chocolate', 'Second chance, forced proximity. Spice 3.'],
+    ['A Cold Case for Mrs Pettigrew', 'R. J. Okonkwo', 'Earl Grey crème, loose-leaf', 'Cosy mystery, a village fete. Closed door.'],
+    ['The Thorn Between Crowns', 'Imogen Vale', 'Vanilla bean latte', 'Romantasy, slow burn, sprayed edges.']
+  ];
+  var tb = document.getElementById('pastRows');
+  if (tb) tb.innerHTML = past.map(function (r, i) {
+    var mm = (C.m - 1 - i + 24) % 12, yy = C.y - (C.m - 1 - i < 0 ? 1 : 0);
+    return '<tr><td class="date">' + MON3[mm].toUpperCase() + ' ' + yy + '</td><td class="t">' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></td><td>' + esc(r[2]) + '</td><td class="tags">' + esc(r[3]) + '</td></tr>';
+  }).join('');
+
+  /* inside + value */
+  var inside = [['One new paperback (your style)', 27.99], ['Drink for two or three cups, your pick', 17.5], ['Something sweet, local where we can', 8], ['Bookmark, printed here in Australia', 6.95], ['Tissue, ribbon, handwritten note', 5]];
+  var total = inside.reduce(function (n, x) { return n + x[1]; }, 0), price = 59.95;
+  var ul = document.getElementById('insideList');
+  if (ul) ul.innerHTML = inside.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><span>' + x[1].toFixed(2) + '</span></li>'; }).join('');
+  set('insTot', 'A$' + total.toFixed(2)); set('insPrice', 'A$' + price.toFixed(2)); set('insSave', 'A$' + (total - price).toFixed(2));
+
+  /* shelf */
+  var feat = ['book-brew-box', 'blind-date', 'tea-time-tales', 'cozy-night-in', 'romantasy-bundle', 'reading-journal', 'candle', 'gift-card'];
+  var cat = document.getElementById('cat');
+  if (cat) cat.innerHTML = feat.map(function (id) {
+    var p = (S.products || []).filter(function (x) { return x.id === id; })[0];
+    return p ? window.DueDate.cardHTML(p, true) : '';
+  }).join('');
+
+  /* comments */
+  var rv = [
+    ['Jess M.', 'Fitzroy VIC', 'The Lighthouse Keeper\'s Rival', 'Cried on the 86 tram, no regrets. The chai was better than the one I make at home, which I resent.'],
+    ['Priya S.', 'Parramatta NSW', 'Salt and Second Chances', 'I ticked spice 3 and got spice 3. Finally a shop that reads the form.'],
+    ['Hannah T.', 'Fremantle WA', 'A Cold Case for Mrs Pettigrew', 'Named the culprit by page 90, was wrong, was thrilled. The tabs in the annotation kit got a workout.'],
+    ['Mel K.', 'Hobart TAS', 'The Thorn Between Crowns', 'Sprayed edges. I gasped out loud in the lounge room. I am thirty-four.']
+  ];
+  var cm = document.getElementById('comments');
+  if (cm) cm.innerHTML = rv.map(function (r, i) {
+    return '<article class="cm"><div class="meta">' + esc(r[0]) + '<span>' + esc(r[1]) + '</span><span>5 out of 5</span></div><div><cite>' + esc(r[2]) + '</cite><p>' + esc(r[3]) + '</p></div></article>';
+  }).join('');
+})();

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Chapter &amp; Cup | A book and a hot drink, posted monthly</title>
+<meta name="description" content="A paperback and a hot drink in a box, posted from Australia on the 28th of every month.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="designs/b-margins/style.css">
+</head>
+<body class="page-home">
+<div id="mh-root"></div>
+
+<main id="main" tabindex="-1">
+
+<!-- COVER / HERO -->
+<section class="leaf cover" id="cover" aria-labelledby="coverQ">
+  <div class="margin">
+    <p class="note n-tilt-l">cried on the train.<br>5/5, no notes</p>
+    <svg class="arrow a-right" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 30 C 25 6, 50 6, 82 20 M70 8 L84 21 L66 30" /></svg>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 112</span> from this month's book</p>
+    <blockquote class="pull" id="coverQ">
+      <p>She had a rule about men who borrowed her pens, and he had just broken it <span class="hl hl-anim">with the worst possible smile</span>.</p>
+    </blockquote>
+    <p class="under-quote">Title and author stay under wraps until orders close on <strong data-cutoff-long>the 20th</strong>. The hints are further down.</p>
+    <div class="ticket">
+      <div>
+        <p class="ticket-k">Book &amp; Brew Box</p>
+        <p class="ticket-p">A$59.95 <small>one box, GST in</small></p>
+        <p class="ticket-d">Order by <strong data-cutoff-short>the 20th</strong>. Posted <strong data-ship-short>the 28th</strong>.</p>
+      </div>
+      <a class="btn" href="designs/b-margins/product.html?id=book-brew-box">Pick your options</a>
+    </div>
+  </div>
+</section>
+
+<!-- THIS MONTH -->
+<section class="leaf" id="this-month" aria-labelledby="tmH">
+  <div class="margin">
+    <p class="note n-tilt-r">nobody told me<br>slow burn could<br>hurt this much</p>
+    <svg class="arrow a-down" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 4 C 4 30, 36 50, 20 82 M8 70 L20 85 L32 68" /></svg>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 2</span> <span data-month-name>This month</span>'s box</p>
+    <h2 id="tmH" class="display">Small town, one umbrella, <span class="hl">a very long winter</span>.</h2>
+    <p class="lede">That's the whole blurb. We don't tell you the title before you order, but we do tell you what you're signing up for, so you can bail if it's not your sort of thing.</p>
+
+    <div class="two">
+      <div>
+        <h3 class="h-small">Hints, no spoilers</h3>
+        <ul class="ticks">
+          <li><span class="tick" aria-hidden="true"></span>Slow burn, with a proper wait for the kiss</li>
+          <li><span class="tick" aria-hidden="true"></span>Found family, plus one meddling grandmother</li>
+          <li><span class="tick" aria-hidden="true"></span>Spice 2 of 5. Door is ajar, not open</li>
+          <li><span class="tick" aria-hidden="true"></span>Sprayed edges, and a cover we haven't seen elsewhere</li>
+          <li><span class="tick" aria-hidden="true"></span>Drink: a chai blend, loose-leaf, medium sweet</li>
+        </ul>
+        <p class="warn">Content notes: grief of a parent (off-page), one panic attack. Full list goes to every customer before the box packs.</p>
+      </div>
+      <div class="clock" aria-labelledby="clockH">
+        <h3 class="h-small" id="clockH">Orders close in</h3>
+        <p class="clock-v" id="cd" aria-hidden="true"><span><b data-cd="d">00</b>d</span> <span><b data-cd="h">00</b>h</span> <span><b data-cd="m">00</b>m</span></p>
+        <p class="sr-only" id="cdSr"></p>
+        <p class="clock-n">Cut-off: <strong data-cutoff-long>the 20th</strong>, 11:59pm AEST. Posted <strong data-ship-long>the 28th</strong>. Order after the 20th and you get next month's.</p>
+      </div>
+    </div>
+
+    <h3 class="h-small receipt-h">What's in it</h3>
+    <div class="receipt-wrap">
+      <table class="receipt">
+        <caption class="sr-only">What's in this month's box, with RRP value</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col" class="r">RRP</th></tr></thead>
+        <tbody id="receiptBody"></tbody>
+        <tfoot id="receiptFoot"></tfoot>
+      </table>
+      <p class="note n-tilt-l receipt-note">the candle<br>alone is worth it</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAST BOXES -->
+<section class="leaf" id="past" aria-labelledby="pastH">
+  <div class="margin">
+    <p class="note n-tilt-l">I still think<br>about the Thornwood<br>ending</p>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 3</span> already read</p>
+    <h2 id="pastH" class="display">Past boxes</h2>
+    <p class="lede">Titles are on the table now. Same size box, same price.</p>
+    <ol class="past" id="pastList"></ol>
+  </div>
+</section>
+
+<!-- SHELF / CONTENTS -->
+<section class="leaf" id="shelf" aria-labelledby="shelfH">
+  <div class="margin">
+    <p class="note n-tilt-r">gift section<br>is at the back</p>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 4</span> contents</p>
+    <h2 id="shelfH" class="display">Everything we sell</h2>
+    <p class="lede">The box is the main thing. The rest is for the shelf, the desk and the friend with a birthday.</p>
+    <div id="contents" class="contents"></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="leaf" id="note" aria-labelledby="noteH">
+  <div class="margin">
+    <p class="note n-tilt-l">yes, I read<br>every one</p>
+    <svg class="arrow a-right" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 30 C 25 6, 50 6, 82 20 M70 8 L84 21 L66 30" /></svg>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 5</span> a note from the shop</p>
+    <h2 id="noteH" class="display">Hi, it's me</h2>
+    <div class="letter">
+      <p>I'm [Founder name]. I read about eighty books a year, mostly on trains and in the bath, and for a long time my friends got a paperback and a bag of tea from me for every birthday. Then it got out of hand.</p>
+      <p>I choose every book myself. If I haven't finished it, it doesn't go in a box. I post them from [Suburb], and the notes inside are in my own handwriting, which is why they're a bit crooked.</p>
+      <p>If a box misses the mark, email me and I'll fix it. I'd rather know.</p>
+      <p class="sign">[Founder name]</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="leaf" id="reviews" aria-labelledby="revH">
+  <div class="margin">
+    <p class="note n-tilt-r">scribbled by<br>actual customers</p>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 6</span> in the margins</p>
+    <h2 id="revH" class="display">What people wrote back</h2>
+    <ul class="margins-list">
+      <li><p>"<span class="hl">Finished The Orchard Wars in one sitting</span> and the chai was still warm. Sulked all Monday."</p><p class="who">Jess, Fitzroy VIC. October box</p></li>
+      <li><p>"I'd have DNF'd <i>Murder at the Mulberry Tea Rooms</i> if I'd picked it myself. Glad I didn't, the ending is <span class="ul">so petty and so good</span>."</p><p class="who">Sophie, New Farm QLD. September box</p></li>
+      <li><p>"Gave my sister the Blind Date wrapped one. She tabbed <i>The Thornwood Bargain</i> to bits and wants the hardcover now."</p><p class="who">Mia, Newtown NSW. Gift order</p></li>
+      <li><p>"Four stars. <i>Wrong Number, Right Man</i> was great, the vanilla chai was a bit sweet for me. Marked 'not sweet' next time and it was perfect."</p><p class="who">Ella, Subiaco WA. August box</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLUB + FACTS -->
+<section class="leaf" id="club" aria-labelledby="clubH">
+  <div class="margin">
+    <p class="note n-tilt-l">no homework,<br>promise</p>
+  </div>
+  <div class="text">
+    <p class="kicker"><span class="folio">p. 7</span> the small print, kindly</p>
+    <h2 id="clubH" class="display">Book club, and how to leave</h2>
+    <div class="two">
+      <div>
+        <h3 class="h-small">Book club</h3>
+        <p>On the last Sunday of the month, 7pm AEDT, we open a group chat and talk about the box book. Spoilers allowed after the first hour. It's free for anyone who's had that month's box.</p>
+      </div>
+      <div>
+        <h3 class="h-small">Skip, pause, cancel</h3>
+        <ul class="plain">
+          <li>Skip a month any time up to 5 days before packing.</li>
+          <li>Cancel monthly plans online, no phone call.</li>
+          <li>Prepaid plans run their term: 3, 6 or 12 months.</li>
+          <li>Subscription boxes post free in Australia. One-off boxes are A$9.95 metro, A$12.95 regional.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="mf-root"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="designs/b-margins/app.js"></script>
+</body>
+</html>
