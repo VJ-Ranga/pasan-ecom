@@ -262,14 +262,25 @@
         '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' ' + esc(b.name) + '. Proudly Australian. Prices in AUD, incl. GST.</span>' +
         '<span>' + esc(b.abn) + '</span></div></div></footer>';
     }
-    if (!document.querySelector('.wa-float')) {
-      var a = document.createElement('a');
-      a.className = 'wa-float';
-      a.href = 'https://wa.me/' + S.brand.whatsapp + '?text=' + encodeURIComponent('Hi ' + S.brand.name + '! I have a question.');
-      a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', 'Chat with us on WhatsApp');
-      a.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
-      document.body.appendChild(a);
+    /* back-to-top button (replaces the WhatsApp float, client does not need WhatsApp) */
+    if (!document.querySelector('.to-top')) {
+      var tt = document.createElement('button');
+      tt.type = 'button'; tt.className = 'to-top'; tt.hidden = true;
+      tt.setAttribute('aria-label', 'Back to top');
+      tt.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      tt.addEventListener('click', function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        var target = document.querySelector('a[href="#main"], header a, a'); if (target) target.focus({ preventScroll: true });
+      });
+      document.body.appendChild(tt);
+      var onTT = function () { tt.hidden = window.scrollY < 600; };
+      window.addEventListener('scroll', onTT, { passive: true }); onTT();
+      if (!document.getElementById('toTopCss')) {
+        var st = document.createElement('style'); st.id = 'toTopCss';
+        st.textContent = '.to-top{position:fixed;right:20px;bottom:20px;z-index:1040;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--to-top-bg,#3A2230);color:var(--to-top-fg,#fff);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;transition:transform .2s,opacity .2s}.to-top:hover{transform:translateY(-3px)}.to-top:focus-visible{outline:3px solid var(--to-top-ring,#E8458F);outline-offset:3px}.to-top[hidden]{display:none}body.sbar-on .to-top,body.has-mobile-bar .to-top{bottom:92px}@media(prefers-reduced-motion:reduce){.to-top{transition:none}}';
+        document.head.appendChild(st);
+      }
     }
   }
 

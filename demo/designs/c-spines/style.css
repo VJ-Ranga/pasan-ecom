@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--shelf);color:var(--ink);font:400 18px/1.55 var(--body);overflow-x:hidden}
+body{margin:0;background:var(--shelf);color:var(--ink);font:400 18px/1.55 var(--body);overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--cherry);text-underline-offset:3px}
 a:hover{color:var(--ink)}

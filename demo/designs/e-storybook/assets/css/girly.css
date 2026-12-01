@@ -140,3 +140,18 @@ body .purchase-pill:has(input:checked){border-color:var(--c10)!important;backgro
 body .chip{color:var(--ink)!important;border-color:var(--c30line)!important}
 body .chip.active,body .chip[aria-pressed="true"],body .chip.is-active{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 body .cart-badge{background:var(--c10)!important}
+:root{--to-top-bg:#E8458F;--to-top-ring:#4A2338}
+
+/* product page: gallery column stays in view while the (taller) options column scrolls */
+@media(min-width:992px){
+  body .pd-layout{align-items:start}
+  body .pd-layout>div:first-child{position:sticky;top:148px;align-self:start}
+  body .pd-layout .pd-gallery{position:static!important}
+  body .pd-info{position:static!important}
+}
+@media(max-width:991px){body .pd-layout>div:first-child{position:static}}
+
+/* overflow-x:hidden on html/body turned body into a scroll container and broke
+   every position:sticky (header + product gallery). clip keeps no-sideways-scroll
+   without that side effect. */
+html,body{overflow-x:clip!important;overflow-y:visible!important}
