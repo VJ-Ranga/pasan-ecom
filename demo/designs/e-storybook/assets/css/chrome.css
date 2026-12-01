@@ -96,3 +96,8 @@ body .site-footer.ef .ef-col a:hover{color:var(--c10)!important;text-decoration:
 .ef-pay span{border:1px solid rgba(255,255,255,.35);padding:3px 8px;font-size:11px;letter-spacing:.8px}
 @media(max-width:991px){.ef-main{grid-template-columns:1fr 1fr}.ef-trust{grid-template-columns:1fr 1fr}.ef-trust-item:nth-child(3){border-left:0}.ef-trust-item:nth-child(n+3){border-top:1px solid var(--c30line)}}
 @media(max-width:575px){.ef-main{grid-template-columns:1fr}.ef-trust-item{justify-content:flex-start;padding:14px 16px;font-size:14px}.ef-bottom{flex-direction:column;align-items:flex-start}}
+
+/* remove leftovers from the old book theme: yellow inset underline on nav links,
+   pink "spine" strip on the mobile menu. Only the pink ::after line remains. */
+body .eh-links a,body .nav-links a,body .eh-links>li>a.active,body .eh-links>li>a:hover{box-shadow:none!important;text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+body .offcanvas::before,body .offcanvas::after,body .cc-offcanvas::before,body .cc-offcanvas::after{display:none!important;content:none!important}
