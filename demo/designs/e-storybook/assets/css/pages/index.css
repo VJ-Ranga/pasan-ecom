@@ -1,0 +1,42 @@
+/* index.html only */
+.banner{position:relative;overflow:hidden;background:var(--cc-plum)}
+.banner-track{display:flex;transition:transform .7s ease}
+.b-slide{position:relative;flex:0 0 100%;min-height:420px;height:min(62vh,560px);display:flex;align-items:center;color:#fff}
+.b-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(59,31,43,.72),rgba(59,31,43,.2) 70%)}
+.b-slide .container{position:relative;z-index:2;width:100%;padding-left:72px;padding-right:72px}
+@media(max-width:575px){.b-slide .container{padding-left:24px;padding-right:24px}}
+.b-slide h2{color:#fff;font-size:clamp(2rem,5vw,3.8rem);max-width:640px;margin-bottom:12px}
+.b-slide p{max-width:480px;font-size:1.1rem;font-weight:300;margin-bottom:22px}
+@media(max-width:575px){.b-slide{min-height:380px;height:70vh;text-align:center}.b-slide::before{background:rgba(59,31,43,.5)}.b-slide h2,.b-slide p{margin-left:auto;margin-right:auto}}
+.banner-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--cc-plum);cursor:pointer}
+.banner-arrow:hover{background:#fff}.banner-arrow.prev{left:14px}.banner-arrow.next{right:14px}
+@media(max-width:575px){.banner-arrow{display:none}}
+.banner-ctrl{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:center;align-items:center;gap:12px}
+.banner-ctrl>button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--cc-plum);font-size:11px;cursor:pointer}
+.banner-dots{display:flex;gap:2px}
+.banner-dots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.banner-dots button::after{content:"";position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55)}
+.banner-dots button[aria-current="true"]::after{background:#fff;transform:scale(1.2)}
+.promo-block{text-align:center;padding:var(--sp-6) 0 var(--sp-4)}
+.promo-title{font-size:clamp(1.6rem,3.2vw,2.4rem);max-width:760px;margin:0 auto 10px}
+.promo-block p{color:var(--cc-muted);max-width:640px;margin:0 auto}
+.coll-row{padding:var(--sp-6) 0}
+.coll-row.pink{background:var(--cc-blush-light)}
+.coll-head{text-align:center;margin-bottom:var(--sp-5)}
+.coll-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:6px}
+.coll-head p{color:var(--cc-muted);margin:0}
+.coll-foot{text-align:center;margin-top:var(--sp-5)}
+.club-list li{padding:6px 0;font-weight:500}.club-list span{margin-right:8px}
+.style-row{display:flex;flex-wrap:wrap;gap:20px 24px;justify-content:center}
+.style-pill{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;color:var(--cc-ink);font-size:13.5px;font-weight:500;text-align:center}
+.style-pill .sp-circle{width:76px;height:76px;border-radius:50%;background:#fff;border:2px solid var(--cc-border);display:flex;align-items:center;justify-content:center;font-size:2rem;transition:all .25s}
+.style-pill:hover .sp-circle,.style-pill:focus-visible .sp-circle{border-color:var(--cc-primary);transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+.style-pill:hover{color:var(--cc-primary)}
+.review-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+.review-card{flex:0 0 min(320px,82%);scroll-snap-align:start;background:#fff;border:1px solid var(--cc-border);border-radius:var(--r-card);padding:var(--sp-4);box-shadow:var(--shadow-soft);font-size:14.5px}
+.review-card .stars{font-size:13px}.review-card strong{display:block;margin-top:10px;font-size:14px}.review-card span{color:var(--cc-muted);font-size:13px}
+.newsletter-card{background:#fff;border-radius:32px;padding:var(--sp-5);box-shadow:var(--shadow-soft)}
+@media(min-width:992px){.newsletter-card{padding:var(--sp-7)}}
+.newsletter-card .newsletter-form{flex-wrap:nowrap}
+@media(max-width:575px){.newsletter-card .newsletter-form{flex-wrap:wrap}}

@@ -1,0 +1,8 @@
+.shop-bar{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;justify-content:space-between;margin-bottom:var(--sp-3)}
+.shop-chips{display:flex;flex-wrap:wrap;gap:8px}
+.shop-chips .chip{cursor:pointer;font-family:inherit}
+.shop-sort{display:flex;align-items:center;gap:var(--sp-2)}
+.shop-sort .form-select{min-width:200px}
+.shop-count{color:var(--cc-muted);font-size:14px;margin-bottom:var(--sp-4)}
+.shop-empty{text-align:center;padding:var(--sp-6) 0;color:var(--cc-muted)}
+#shopGrid>div{display:block}
