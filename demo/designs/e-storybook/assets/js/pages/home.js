@@ -56,7 +56,8 @@
   });
   tileList.push({ name: 'All Bundles', href: 'shop.html', img: '../products/tile-all.jpg', n: products.length });
   $('tiles').innerHTML = tileList.map(function (t) {
-    return '<a class="gh-tile" href="' + t.href + '"><img src="' + IMG + t.img + '" alt="" width="800" height="1000" loading="lazy"><span class="gh-tile-label">' + esc(t.name) + ' <small>' + t.n + ' bundles</small><i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></a>';
+    return '<a class="gh-tile" href="' + t.href + '"><span class="gh-tile-img"><img src="' + IMG + t.img + '" alt="" width="800" height="1000" loading="lazy"><span class="gh-tile-count">' + t.n + ' bundles</span></span>' +
+      '<span class="gh-tile-body"><span class="gh-tile-name">' + esc(t.name) + '</span><span class="gh-tile-go">Shop now <i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></span></a>';
   }).join('');
 
   /* ---------- product cards + rows ---------- */
