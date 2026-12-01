@@ -9,7 +9,7 @@
 
   if (!P) {
     document.title = 'Not on the shelf | Chapter & Cup';
-    root.innerHTML = '<div class="nf"><span class="lab">Item not found</span><h1 style="margin:10px 0 16px">That one isn\'t on the shelf.</h1><p>It may have sold out or moved. The shop has everything we\'ve got right now.</p><a class="btn" href="shop.html">Browse the shop</a></div>';
+    root.innerHTML = '<div class="nf"><span class="lab">Item not found</span><h1 style="margin:10px 0 16px">That one isn\'t on the shelf.</h1><p>It may have sold out or moved. The shop has everything we\'ve got right now.</p><a class="btn" href="' + DIR + 'shop.html">Browse the shop</a></div>';
     return;
   }
   document.title = strip(P.name) + ' | Chapter & Cup';
@@ -139,11 +139,11 @@
     '<div class="track" id="track" tabindex="0" aria-label="Pictures of ' + esc(strip(P.name)) + ', swipe for more">' + imgs.map(function (s, i) { return '<div class="slide"><img src="' + esc(s) + '" alt="' + esc(strip(P.name)) + ', picture ' + (i + 1) + ' of ' + imgs.length + '" width="640" height="480"' + (i ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>' +
     (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Pictures">' + imgs.slice(0, 4).map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Show picture ' + (i + 1) + ' of ' + imgs.length + '"><img src="' + esc(s) + '" alt="" width="54" height="40"></button>'; }).join('') + '</div>' : '') + '</div>';
 
-  var ratingHTML = P.rating ? '<p class="rate"><a href="' + location.pathname.split('/').pop() + location.search + '#reviews">' + DD.stars(P.rating) + ' <span>' + P.rating.toFixed(1) + ' &middot; ' + P.reviews + ' reviews</span></a></p>' : '';
+  var ratingHTML = P.rating ? '<p class="rate"><a href="designs/a-due-date/product.html' + location.search + '#reviews">' + DD.stars(P.rating) + ' <span>' + P.rating.toFixed(1) + ' &middot; ' + P.reviews + ' reviews</span></a></p>' : '';
   var variantsHTML = vKeys.map(groupHTML).join('');
 
   root.innerHTML =
-    '<p class="crumbs"><a href="' + DIR + 'index.html">Home</a> / <a href="shop.html?c=' + encodeURIComponent(P.collection) + '">' + esc(coll ? coll.name : 'Shop') + '</a> / ' + esc(strip(P.name)) + '</p>' +
+    '<p class="crumbs"><a href="' + DIR + 'index.html">Home</a> / <a href="' + DIR + 'shop.html?c=' + encodeURIComponent(P.collection) + '">' + esc(coll ? coll.name : 'Shop') + '</a> / ' + esc(strip(P.name)) + '</p>' +
     '<div class="pd"><aside class="rec" aria-label="Pictures">' + gal + '</aside>' +
     '<div class="buyc"><h1>' + esc(strip(P.name)) + '</h1>' + ratingHTML +
     '<p class="price">' + (sub ? 'A$' + P.price.toFixed(2) : 'A$' + P.price.toFixed(2)) + (P.compareAt ? ' <s>A$' + P.compareAt.toFixed(2) + '</s>' : '') + '</p><p class="plainline">' + esc(plain) + '</p>' +
@@ -342,7 +342,7 @@
     var back = document.activeElement;
     var ov = document.createElement('div'); ov.className = 'co-ov';
     var lines = Object.keys(it.meta.optionLabels).slice(0, 8).map(function (k) { return '<li>' + esc(k) + ': ' + esc(it.meta.optionLabels[k]) + '</li>'; }).join('');
-    ov.innerHTML = '<div class="co-box" role="dialog" aria-modal="true" aria-labelledby="coH"><div class="hd">Check-out card</div><span class="stamp" aria-hidden="true">CHECKED OUT</span><div class="in"><h2 id="coH">Added to your cart.</h2><ul><li>' + esc(it.name) + ' x ' + it.qty + '</li><li>' + esc(it.meta.purchaseLabel) + '</li>' + lines + '<li><b>' + formatAUD(it.price * it.qty) + '</b></li></ul><div class="acts"><a class="btn" href="cart.html" id="coCart">View cart</a><button type="button" class="btn alt" id="coKeep">Keep browsing</button></div></div></div>';
+    ov.innerHTML = '<div class="co-box" role="dialog" aria-modal="true" aria-labelledby="coH"><div class="hd">Check-out card</div><span class="stamp" aria-hidden="true">CHECKED OUT</span><div class="in"><h2 id="coH">Added to your cart.</h2><ul><li>' + esc(it.name) + ' x ' + it.qty + '</li><li>' + esc(it.meta.purchaseLabel) + '</li>' + lines + '<li><b>' + formatAUD(it.price * it.qty) + '</b></li></ul><div class="acts"><a class="btn" href="' + DIR + 'cart.html" id="coCart">View cart</a><button type="button" class="btn alt" id="coKeep">Keep browsing</button></div></div></div>';
     document.body.appendChild(ov);
     var a = $('coCart'), b = $('coKeep');
     function close() { ov.remove(); document.removeEventListener('keydown', kd); if (back && back.focus) back.focus(); }

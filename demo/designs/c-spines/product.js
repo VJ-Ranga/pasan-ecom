@@ -8,7 +8,7 @@
   var P = (S.products || []).filter(function (p) { return p.id === id; })[0];
   if (!P) {
     document.title = 'Not on the shelf | Chapter & Cup';
-    root.innerHTML = '<div class="nf"><h1>Not on the shelf</h1><p style="margin-top:16px">We couldn\'t find that one. It may have sold out or moved.</p><a class="btn" href="designs/c-spines/index.html#range">Back to the shelves</a></div>';
+    root.innerHTML = '<div class="nf"><h1>Not on the shelf</h1><p style="margin-top:16px">We couldn\'t find that one. It may have sold out or moved.</p><a class="btn" href="designs/c-spines/shop.html">Back to the shelves</a></div>';
     return;
   }
   function stripE(s) { return String(s || '').replace(/[\u{1F000}-\u{1FFFF}☀-➿️‍]/gu, '').replace(/\s{2,}/g, ' ').trim(); }
@@ -317,7 +317,7 @@
     var opts = Object.keys(it.meta.optionLabels).filter(function (k) { return ['Already read', 'Gift note'].indexOf(k) < 0; }).map(function (k) { return esc(it.meta.optionLabels[k]); }).join(' · ');
     d.hidden = false;
     d.innerHTML = '<div class="mini" style="--c:' + c.cover + '"' + (c.dark ? ' data-dark' : '') + ' aria-hidden="true">' + esc(name) + '</div><div><h2 tabindex="-1" id="doneH">On your shelf</h2><p><strong>' + esc(name) + '</strong>, ' + esc(it.meta.purchaseLabel) + ', qty ' + it.qty + ', ' + formatAUD(it.price * it.qty) + '.</p>' + (opts ? '<p style="color:var(--muted);font-size:15px">' + opts + '</p>' : '') +
-      '<div class="acts"><a class="btn" href="cart.html">View cart</a><a class="btn alt" href="checkout.html">Checkout</a></div></div>';
+      '<div class="acts"><a class="btn" href="designs/c-spines/cart.html">View cart</a><a class="btn alt" href="designs/c-spines/checkout.html">Checkout</a></div></div>';
     d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     document.getElementById('doneH').focus({ preventScroll: true });
   }

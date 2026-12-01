@@ -26,25 +26,27 @@
   var hdr = document.getElementById('lib-header');
   if (hdr) {
     var cols = S.collections || [];
-    var ddItems = cols.map(function (c) { return '<li><a href="' + DIR + 'index.html#cat">' + esc(strip(c.name)) + '</a></li>'; }).join('') + '<li><a href="shop.html">Shop all</a></li>';
+    var ddItems = cols.map(function (c) { return '<li><a href="' + DIR + 'shop.html?c=' + encodeURIComponent(c.id) + '">' + esc(strip(c.name)) + '</a></li>'; }).join('') + '<li><a href="' + DIR + 'shop.html">Shop all</a></li>';
+    var acct = 'Sign in';
+    try { if (localStorage.getItem('cc_demo_user')) acct = 'Account'; } catch (e) {}
     var cur = function (k) { return page === k ? ' class="here" aria-current="page"' : ''; };
     var navLinks =
       '<li class="has-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Shop <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><ul class="dd-menu">' + ddItems + '</ul></li>' +
       '<li><a href="' + DIR + 'product.html?id=book-brew-box"' + cur('product') + '>Book &amp; Brew Box</a></li>' +
-      '<li><a href="subscriptions.html">Subscriptions</a></li>' +
+      '<li><a href="' + DIR + 'subscriptions.html"' + cur('subscriptions') + '>Subscriptions</a></li>' +
       '<li><a href="' + DIR + 'index.html#gift">Gifts</a></li>' +
-      '<li><a href="about.html">About</a></li>' +
-      '<li><a href="' + DIR + 'index.html#faq">FAQ</a></li>';
+      '<li><a href="' + DIR + 'about.html"' + cur('about') + '>About</a></li>' +
+      '<li><a href="' + DIR + 'faq.html"' + cur('faq') + '>FAQ</a></li>';
     hdr.innerHTML = inkSvg +
       '<div class="ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
       '<div class="lib-in">' +
       '<button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
       '<a class="logo" href="' + DIR + 'index.html" aria-label="Chapter &amp; Cup, home"><b>Chapter &amp; Cup</b></a>' +
       '<nav class="main-nav" id="mainNav" aria-label="Main"><button type="button" class="tool m-close m-only" id="menuClose" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><ul class="nav-list">' + navLinks + '</ul>' +
-      '<div class="m-bottom"><button type="button" id="mSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button><a href="account.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Sign in</a></div></nav>' +
+      '<div class="m-bottom"><button type="button" id="mSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button><a href="' + DIR + 'account.html" class="acct-l"><i class="fa-regular fa-user" aria-hidden="true"></i> <span>' + acct + '</span></a></div></nav>' +
       '<div class="tools"><button type="button" class="tool" id="searchBtn" aria-expanded="false" aria-controls="searchBox" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>' +
-      '<a class="tool" href="account.html" aria-label="Sign in"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="t-txt">Sign in</span></a>' +
-      '<a class="tool stamp-cart" href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="t-txt">Cart</span><b class="cn">' + Number(cartN()) + '</b></a></div></div>' +
+      '<a class="tool acct-l" href="' + DIR + 'account.html" aria-label="' + acct + '"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="t-txt">' + acct + '</span></a>' +
+      '<a class="tool stamp-cart" href="' + DIR + 'cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="t-txt">Cart</span><b class="cn">' + Number(cartN()) + '</b></a></div></div>' +
       '<div class="search-box" id="searchBox"><div class="in"><label class="lab" for="searchIn">Search the catalogue</label><input id="searchIn" type="search" autocomplete="off" placeholder="Search products"><ul class="s-res" id="searchRes"></ul></div></div>' +
       '<div class="scrim" id="scrim"></div>';
     var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav'), scrim = document.getElementById('scrim');
@@ -92,8 +94,8 @@
     }
     ftr.innerHTML = '<div class="wrap"><div class="grid"><div><h2>Postmarked from [suburb], Australia</h2><p>Packed by hand at [Founder name]\'s dining table, usually with a podcast on and a biscuit going soft. Questions go to a real inbox: <a href="mailto:' + esc(b.email || '') + '">' + esc(b.email || '') + '</a>.</p></div>' +
       '<div><span class="lab">Date due</span><ul class="dues">' + dues + '</ul></div>' +
-      '<div><span class="lab">Reading room</span><ul><li><a href="shop.html">The whole catalogue</a></li><li><a href="subscriptions.html">Subscriptions</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">Questions</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>' +
-      '<div class="small"><span>Prices in AUD, GST included.</span><span>' + esc(b.abn || '') + '</span><span>Demo build: pictures are stock until the real ones arrive.</span></div></div>';
+      '<div><span class="lab">Reading room</span><ul><li><a href="' + DIR + 'shop.html">The whole catalogue</a></li><li><a href="' + DIR + 'shop.html?c=book-brew">Book &amp; Brew boxes</a></li><li><a href="' + DIR + 'subscriptions.html">Subscriptions</a></li><li><a href="' + DIR + 'how-it-works.html">How it works</a></li><li><a href="' + DIR + 'how-it-works.html#delivery">Delivery</a></li><li><a href="' + DIR + 'faq.html">Questions</a></li><li><a href="' + DIR + 'about.html">About</a></li><li><a href="' + DIR + 'contact.html">Contact</a></li><li><a href="' + esc(((b.socials || [])[0] || {}).url || '#') + '">Instagram</a></li></ul></div></div>' +
+      '<div class="small"><span>Prices in AUD, GST included.</span><span>' + esc(b.abn || '') + '</span><span>Demo site. No real orders. Pictures are stock until the real ones arrive.</span></div></div>';
   }
 
   /* ---------- catalogue card ---------- */

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../../">
+<title>Contact | Chapter &amp; Cup</title>
+<meta name="description" content="Send a message to Chapter & Cup. Replies within one business day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="designs/a-due-date/style.css">
+<link rel="stylesheet" href="designs/a-due-date/pages.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="designs/a-due-date/contact.html#main">Skip to content</a>
+<header class="lib" id="lib-header"></header>
+<main id="main">
+<div class="wrap pg">
+<header class="pg-head"><span class="lab">Contact</span><h1>Write to the desk</h1><p class="lead">Based in Australia. Replies usually arrive within one business day.</p></header>
+
+<div class="two pg-sec ct">
+<form id="cf" class="reqslip" novalidate aria-labelledby="cf-h"><h2 id="cf-h" class="lab">Message slip</h2>
+<div class="fld"><label for="cn">Name</label><input id="cn" name="name" autocomplete="name" required><span class="err" id="cn-e" hidden></span></div>
+<div class="fld"><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" required><span class="err" id="ce-e" hidden></span></div>
+<div class="fld"><label for="co">Order number <small>(optional)</small></label><input id="co" name="order" autocomplete="off"></div>
+<div class="fld"><label for="ct">Topic</label><select id="ct" name="topic" required><option value="">Choose one</option><option>My order</option><option>Subscription</option><option>Gifts</option><option>Allergies or content warnings</option><option>Something else</option></select><span class="err" id="ct-e" hidden></span></div>
+<div class="fld"><label for="cm">Message</label><textarea id="cm" name="message" rows="6" required></textarea><span class="err" id="cm-e" hidden></span></div>
+<button class="btn" type="submit">Send message</button>
+<p class="ok" id="cok" role="status" tabindex="-1" hidden>Thanks, message received. I'll reply within one business day. (Demo form: nothing was actually sent.)</p></form>
+<div><span class="lab">Other ways</span><h2>Or reach us here</h2>
+<ul class="clist" id="clist"></ul>
+<dl class="terms"><div><dt>Reply time</dt><dd>Within one business day, Monday to Friday.</dd></div><div><dt>Based</dt><dd>Australia (AEST)</dd></div></dl></div>
+</div>
+</div>
+</main>
+<footer class="foot" id="lib-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="designs/a-due-date/app.js"></script>
+<script src="designs/a-due-date/pages.js"></script>
+</body>
+</html>

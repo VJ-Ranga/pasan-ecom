@@ -62,7 +62,7 @@
   var cid = new URLSearchParams(location.search).get('c');
   var col = (S.collections || []).filter(function (c) { return c.id === cid; })[0];
   var list = (S.products || []).filter(function (p) { return !col || p.collection === col.id; });
-  document.getElementById('rangeNote').innerHTML = col ? 'Showing ' + esc(col.name) + ' (' + list.length + '). <a href="designs/c-spines/index.html#range">Show everything</a>' : 'Everything we sell, ' + list.length + ' things.';
+  document.getElementById('rangeNote').innerHTML = col ? 'Showing ' + esc(col.name) + ' (' + list.length + '). <a href="designs/c-spines/shop.html">Show everything</a>' : 'Everything we sell, ' + list.length + ' things.';
   document.getElementById('plist').innerHTML = list.map(function (p) {
     var ci = (S.collections || []).map(function (c) { return c.id; }).indexOf(p.collection);
     return '<li><a class="pcard" href="designs/c-spines/product.html?id=' + encodeURIComponent(p.id) + '" style="--c:' + SP.pal(ci + 1).c + '"><span class="ph"><img src="' + esc(p.images[0]) + '" alt="" width="400" height="400" loading="lazy"></span><strong>' + esc(SP.clean(p.name)) + '</strong><span class="pr">' + (p.options.length || p.subscription ? 'from ' : '') + formatAUD(p.price) + '</span></a></li>';
