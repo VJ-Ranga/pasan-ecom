@@ -1,0 +1,22 @@
+/* about.html only */
+.founder-photo{position:relative}
+.founder-tag{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--cc-plum);font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-soft)}
+.signature{font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;color:var(--cc-primary-dark);margin-top:16px}
+.value-card{text-align:center}
+.value-card .icon-circle{margin:0 auto 16px}
+.value-card h3{margin-bottom:8px}
+.collage-grid img{transition:transform .5s}
+.collage-grid img:hover{transform:translateY(-4px)}
+.community-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-card);padding:var(--sp-5) var(--sp-4);color:#F3E4EA}
+.community-card i{font-size:1.8rem;color:var(--cc-lavender);margin-bottom:16px}
+.community-card h3{color:#fff;margin-bottom:8px}
+.community-card p{margin:0;font-size:15px}
+.testi-card{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-soft);padding:var(--sp-4);height:100%;display:flex;flex-direction:column;gap:12px}
+.testi-card .stars{color:var(--cc-warning);font-size:14px}
+.testi-card p{margin:0;font-style:italic}
+.testi-card .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.testi-card .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.testi-card .who strong{display:block;font-size:15px}
+.testi-card .who span{font-size:13px;color:var(--cc-muted)}
+.cta-card{background:var(--cc-blush-light);border-radius:var(--r-card);padding:var(--sp-6) var(--sp-4);box-shadow:var(--shadow-soft)}
+.cta-card .lead{margin-bottom:24px}
