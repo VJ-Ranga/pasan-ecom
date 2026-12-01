@@ -8,19 +8,14 @@
   function find(list, v) { v = String(v == null ? '' : v).toLowerCase(); return (list || []).filter(function (x) { return String(x.id).toLowerCase() === v || String(x.name).toLowerCase() === v; })[0]; }
   function nm(list, v) { var f = find(list, v); return f ? f.name : (typeof v === 'string' ? v : ''); }
 
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType && i.meta.planType !== 'one-off'; }); }
   function metaList(m) {
-    m = m || []; var o = [];
-    function add(l, v) { if (v) o.push('<li><strong>' + l + ':</strong> ' + esc(v) + '</li>'); }
-    add('Plan', m.plan && typeof m.plan === 'object' ? m.plan.name : nm(S.plans, m.plan || m.planId));
-    add('Genre', nm(S.genres, m.genre || m.genreId));
-    add('Drink', nm(S.drinks, m.drink || m.drinkId));
-    add('Format', nm(S.coffeeFormats, m.format || m.coffeeFormat));
-    var ex = Array.isArray(m.extras) ? m.extras.map(function (e) { return typeof e === 'object' ? e.name : nm(S.extras, e); }).filter(Boolean) : [];
-    if (ex.length) add('Extras', ex.join(', '));
-    if (m.gift) add('Gift', typeof m.gift === 'string' ? m.gift : 'Yes' + (m.giftMessage ? ' (with message)' : ''));
-    Object.keys(m).forEach(function (k) { // product options such as size/colour
-      if (['plan', 'planId', 'planType', 'genre', 'genreId', 'drink', 'drinkId', 'format', 'coffeeFormat', 'extras', 'gift', 'giftMessage', 'payInThree', 'months'].indexOf(k) < 0 && typeof m[k] === 'string') add(esc(k), m[k]);
-    });
+    m = m || {}; var o = [];
+    function add(l, v) { if (v) o.push('<li><strong>' + esc(l) + ':</strong> ' + esc(v) + '</li>'); }
+    if (m.optionLabels) Object.keys(m.optionLabels).forEach(function (k) { add(k, m.optionLabels[k]); });
+    if (m.extraLabels && m.extraLabels.length) add('Extras', m.extraLabels.join(', '));
+    add('Purchase', m.purchaseLabel);
+    if (m.ageRestricted) o.push('<li><strong>18+</strong> age confirmation at checkout</li>');
     return o.length ? '<ul class="meta">' + o.join('') + '</ul>' : '';
   }
   function discount(sub) {
@@ -29,7 +24,7 @@
     return Math.min(sub, p.type === 'percent' ? Math.round(sub * p.value) / 100 : p.value);
   }
   function ship() {
-    if (Cart.hasPackage()) return { amt: 0, label: 'Free (subscription package)' };
+    if (pkg()) return { amt: 0, label: 'Free (subscription package)' };
     if (!/^\d{4}$/.test(postcode)) return null;
     var c = S.shipping.cost(postcode, 'standard', false);
     return { amt: c, label: formatAUD(c) + ' (' + S.shipping.zone(postcode) + ')' };
@@ -37,19 +32,19 @@
   function render() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="cart-empty"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><h2>Your cart is <em class="accent">empty</em></h2><p>Nothing here yet. Build a box of your favourite book and brew, or browse our one-off bundles.</p><div class="cta"><a class="btn-cc btn-cc-primary" href="build-your-box.html">Build your box</a><a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div></div>';
+      root.innerHTML = '<div class="cart-empty"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><h2>Your cart is <em class="accent">empty</em></h2><p>Nothing here yet. Pick a box, choose your book style and your cosy drink, or browse our bundles.</p><div class="cta"><a class="btn-cc btn-cc-primary" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a><a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div></div>';
       return;
     }
     var sub = Cart.subtotal(), d = discount(sub), sh = ship(), total = sub - d + (sh ? sh.amt : 0);
     var lines = items.map(function (it, i) {
-      var box = it.kind === 'box';
-      return '<article class="cart-line" aria-label="' + esc(it.name) + '"><img src="' + esc(it.image) + '" alt="" width="120" height="120">' +
-        '<div>' + (box ? '<span class="badge-box">Your box</span>' : '') + '<h2>' + esc(it.name) + '</h2><div class="text-muted small">' + formatAUD(it.price) + (box ? '' : ' each') + ' incl. GST</div>' + metaList(it.meta) + '</div>' +
-        '<div class="row-end">' + (box ? '<span></span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><span aria-live="polite">' + it.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div>') +
+      var box = false, locked = it.meta && it.meta.planType && it.meta.planType !== 'one-off', href = 'product.html?id=' + encodeURIComponent(it.productId || '');
+      return '<article class="cart-line" aria-label="' + esc(it.name) + '"><a href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(it.image) + '" alt="" width="120" height="120"></a>' +
+        '<div>' + (box ? '<span class="badge-box">Your box</span>' : '') + '<h2><a href="' + href + '">' + esc(it.name) + '</a></h2><div class="text-muted small">' + formatAUD(it.price) + (box ? '' : ' each') + ' incl. GST</div>' + metaList(it.meta) + '</div>' +
+        '<div class="row-end">' + (locked ? '<span class="small text-muted">Qty 1</span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><span aria-live="polite">' + it.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div>') +
         '<span class="line-price">' + formatAUD(it.price * it.qty) + '</span>' +
         '<button type="button" class="remove" data-r="' + i + '"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Remove</button></div></article>';
     }).join('');
-    var pc = Cart.hasPackage() ? '<p class="small mb-0"><i class="fa-solid fa-truck-fast text-success" aria-hidden="true"></i> Free shipping on your subscription package.</p>' :
+    var pc = pkg() ? '<p class="small mb-0"><i class="fa-solid fa-truck-fast text-success" aria-hidden="true"></i> Free shipping on your subscription package.</p>' :
       '<label class="form-label" for="pcIn">Estimate shipping (AU postcode)</label><div class="input-group"><input id="pcIn" class="form-control" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn-cc btn-cc-secondary btn-cc-sm" id="pcBtn">Check</button></div><div class="form-msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</div>';
     var pr = (S.promos || []).filter(function (x) { return x.code === promo; })[0];
     root.innerHTML = '<div class="row g-4"><div class="col-lg-8">' + lines + '<a class="btn-cc btn-cc-ghost" href="shop.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue shopping</a></div>' +

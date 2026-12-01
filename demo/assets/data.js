@@ -19,6 +19,137 @@
     return 'assets/img/stock/' + pool[(Number(lock) || 0) % pool.length] + '.jpg';
   };
 
+  /* ---- Products (schema: see SPEC-v2.md) ---- */
+  function four(kw, base) {
+    var k = kw.split('|');
+    return [0, 1, 2, 3].map(function (n) { return img(900, 900, k[n % k.length], base + n); });
+  }
+  function P(o) {
+    o.compareAt = o.compareAt || null; o.badge = o.badge || null; o.soldOut = false;
+    o.extras = o.extras || []; o.subscription = o.subscription || null; o.payInThree = !!o.payInThree; o.related = o.related || [];
+    return o;
+  }
+  var EX = {
+    candle: { id: 'candle', label: 'Soy candle 🕯️', price: 14 }, bookmark: { id: 'bookmark', label: 'Bookmark set 🔖', price: 8 },
+    treat: { id: 'treat', label: 'Treat pack 🍪', price: 9 }, giftwrap: { id: 'giftwrap', label: 'Gift wrap 🎀', price: 5 },
+    drink: { id: 'extra-drink', label: 'Extra drink ☕', price: 12 }
+  };
+  var ROLL = { discountPct: 10, label: 'Subscribe & save 10% — monthly, cancel anytime' };
+  var SUBFULL = { rolling: ROLL, prepaid: [{ id: '3mo', months: 3, price: 159 }, { id: '6mo', months: 6, price: 299 }, { id: '12mo', months: 12, price: 569 }] };
+  var SUBROLL = { rolling: ROLL, prepaid: [] };
+  var PRODUCTS = [
+    P({ id: 'book-brew-box', name: 'Book & Brew Box ☕📚', collection: 'book-brew', price: 59.95, images: four('book,coffee|cozy|book,tea|gift', 10), rating: 4.9, reviews: 312, badge: 'Most loved',
+      short: 'Pick your book style and your cosy drink. We wrap it all up in pink.',
+      description: '<p>Our signature box 💗 Choose the <strong>book style</strong> you love, the <strong>drink</strong> you want to sip and, if romance is your thing, how <strong>spicy</strong> you like it 🌶️. We hand-pick a brand-new paperback and pair it with a lovely warm drink, then wrap it all in blush tissue with a handwritten note ✨</p><p>Perfect for a slow Sunday, a gift for your bestie, or a monthly treat to yourself 🎀 Unplug, sip and turn the page.</p>',
+      inside: ['📖 1 brand-new paperback in your chosen style', '☕ Your chosen drink (coffee, tea or hot chocolate)', '🍪 A little sweet treat', '🔖 A pretty bookmark', '💌 Handwritten note', '🎀 Blush tissue and ribbon wrapping'],
+      options: ['style', 'drink', 'coffeeFormat', 'spice'], extras: [EX.candle, EX.bookmark, EX.treat, EX.giftwrap], subscription: SUBFULL, payInThree: true, related: ['coffee-lover-box', 'blind-date', 'cozy-night-in', 'candle'] }),
+    P({ id: 'blind-date', name: 'Blind Date with a Book 💌', collection: 'blind-date', price: 29, images: four('book,gift|book|reading|flowers', 20), rating: 4.8, reviews: 148, badge: 'New',
+      short: 'A mystery paperback wrapped in pretty paper. Only the vibe is revealed.',
+      description: '<p>Fall for a story you never saw coming 💌 We wrap a brand-new paperback in your chosen colour and write only a few teasing clues on the front. No title, no author, no spoilers ✨</p><p>Choose your style, pick your wrapping and unwrap the surprise 🎁</p>',
+      inside: ['📖 1 mystery paperback', '💌 3 teaser clues on the wrapping', '🔖 A bookmark', '🎀 Your choice of wrapping colour'],
+      options: ['style', 'wrap'], extras: [EX.candle, EX.treat], subscription: SUBROLL, related: ['book-brew-box', 'mystery-bundle', 'bookmark-set', 'gift-card'] }),
+    P({ id: 'spicy-after-dark', name: 'Spicy After Dark Box 🌶️🖤', collection: 'book-brew', price: 64.95, images: four('book,candle|chocolate|cozy|book', 30), rating: 4.9, reviews: 187, badge: '18+', ageRestricted: true,
+      short: 'Adults only. A steamy dark romance with a cosy drink and a candle.',
+      description: '<p>For grown-up evenings 🖤🌶️ A swoony, steamy dark romance paired with your favourite warm drink and a mood-setting candle 🕯️</p><p><strong>18+ only.</strong> You will confirm your age at checkout.</p>',
+      inside: ['🌶️ 1 spicy dark romance paperback (18+)', '☕ Your chosen drink', '🕯️ Mini soy candle', '🍫 Dark chocolate treat', '🖤 Black and gold wrapping'],
+      options: ['drink', 'coffeeFormat'], extras: [EX.bookmark, EX.treat], subscription: SUBROLL, related: ['book-brew-box', 'romantasy-bundle', 'candle', 'cozy-night-in'] }),
+    P({ id: 'tea-time-tales', name: 'Tea Time & Tales 🍵', collection: 'coffee-tea', price: 54.95, images: four('tea,book|tea|cozy|flowers', 40), rating: 4.8, reviews: 96,
+      short: 'A book you will love with a tin of delicious loose-leaf tea.',
+      description: '<p>Kettle on 🫖 A hand-picked paperback and a pretty tin of loose-leaf tea, plus a little treat to dunk or nibble 🍪✨</p>',
+      inside: ['📖 1 paperback in your chosen style', '🍵 Loose-leaf tea tin', '🍪 Biscuit treat', '🔖 Bookmark'],
+      options: ['style', 'teaFlavour'], extras: [EX.candle, EX.giftwrap], subscription: SUBROLL, related: ['cozy-night-in', 'book-brew-box', 'mug', 'candle'] }),
+    P({ id: 'cozy-night-in', name: 'Cozy Night In Bundle 🧸', collection: 'bundles', price: 79, images: four('cozy|candle|chocolate|book', 50), rating: 4.9, reviews: 121, badge: 'Gift favourite',
+      short: 'Book, hot chocolate, candle and treats. Everything for the perfect night in.',
+      description: '<p>Blanket? Check. Phone off? Check 🧸 This bundle has everything for a dreamy night in: a feel-good read, thick hot chocolate, a soy candle and sweet treats 🕯️🍫</p>',
+      inside: ['📖 1 cozy paperback', '🍫 Hot chocolate tin', '🕯️ Soy candle', '🍪 Treat pack', '🔖 Bookmark'],
+      options: ['style'], extras: [EX.giftwrap], payInThree: true, related: ['pink-bundle', 'tea-time-tales', 'candle', 'mug'] }),
+    P({ id: 'romantasy-bundle', name: 'Romantasy Reader Bundle 🐉', collection: 'bundles', price: 74, images: four('book,cozy|tea|candle|reading', 60), rating: 4.9, reviews: 88,
+      short: 'Dragons, magic and slow-burn love with spiced chai.',
+      description: '<p>For the fantasy girlies 🐉✨ A romantasy paperback, a tin of spiced chai, a candle and bookmarks to keep your place between worlds 💜</p>',
+      inside: ['🐉 1 romantasy paperback', '🫖 Spiced chai tin', '🕯️ Soy candle', '🔖 Magnetic bookmarks'],
+      options: ['spice'], extras: [EX.treat, EX.giftwrap], related: ['spicy-after-dark', 'lavender-bundle', 'book-brew-box', 'bookmark-set'] }),
+    P({ id: 'pink-bundle', name: 'Pink Bookish Bundle 💗', collection: 'bundles', price: 65, images: four('flowers,book|gift|candle|book', 70), rating: 4.8, reviews: 74, badge: 'Cute',
+      short: 'Everything pink: a pretty book edition, candle, journal and treats.',
+      description: '<p>Soft, sweet and so pretty 💗 A blush-pink book edition with a matching candle, journal and treats. Choose Linen or Velvet 🎀</p>',
+      inside: ['📖 1 pink-themed paperback', '🕯️ Rose soy candle', '📓 Mini journal', '🍬 Sweet treats'],
+      options: ['edition'], extras: [EX.giftwrap], related: ['lavender-bundle', 'cozy-night-in', 'reading-journal', 'candle'] }),
+    P({ id: 'lavender-bundle', name: 'Lavender Bookish Bundle 💜', collection: 'bundles', price: 65, images: four('flowers|book,tea|candle|gift', 80), rating: 4.8, reviews: 61,
+      short: 'Calming lavender tones with a dreamy book, tea and candle.',
+      description: '<p>Dreamy and calming 💜 A lavender-toned book edition with lavender tea, a candle and a bookmark set 🌿</p>',
+      inside: ['📖 1 lavender-themed paperback', '🍵 Lavender tea', '🕯️ Lavender soy candle', '🔖 Bookmark'],
+      options: ['edition'], extras: [EX.giftwrap], related: ['pink-bundle', 'tea-time-tales', 'candle', 'mug'] }),
+    P({ id: 'coffee-lover-box', name: "Coffee Lover's Book Box ☕", collection: 'coffee-tea', price: 62, images: four('coffee,book|coffee|book|cozy', 90), rating: 4.9, reviews: 109,
+      short: 'Freshly roasted coffee with a page-turner to match.',
+      description: '<p>Coffee first, then chapter one ☕📖 A book you will love with a bag of freshly roasted coffee in your favourite format 🫘</p>',
+      inside: ['📖 1 paperback in your chosen style', '☕ 200g flavoured coffee', '🍪 Biscotti treat', '🔖 Bookmark'],
+      options: ['style', 'coffeeFormat'], extras: [EX.drink, EX.candle], subscription: SUBROLL, related: ['book-brew-box', 'mystery-bundle', 'mug', 'cozy-night-in'] }),
+    P({ id: 'mystery-bundle', name: 'Mystery Bookish Bundle ✨', collection: 'bundles', price: 49, compareAt: 59, images: four('book|reading|cozy|gift', 100), rating: 4.7, reviews: 52, badge: 'Sale',
+      short: 'A twisty read, bookmarks and a treat. A little mystery for less.',
+      description: '<p>Who did it? ✨🔎 A twisty mystery paperback with bookmarks and a treat for late-night sleuthing 🌙</p>',
+      inside: ['🔎 1 mystery paperback', '🔖 Bookmark set', '🍫 Chocolate treat'],
+      options: ['style'], extras: [EX.candle], related: ['blind-date', 'coffee-lover-box', 'reading-journal', 'bookmark-set'] }),
+    P({ id: 'candle', name: 'Book Lover Soy Candle 🕯️', collection: 'accessories', price: 24, images: four('candle|candle,book|cozy|candle', 110), rating: 4.9, reviews: 203,
+      short: 'Hand-poured soy candle that smells like a rainy-day bookshop.',
+      description: '<p>Hand-poured in small batches 🕯️ Notes of vanilla, cedar and old paper. Around 40 hours of burn time 🤍</p>',
+      inside: ['🕯️ 1 x 200g soy candle', '🎀 Pretty gift box'],
+      options: [], related: ['bookmark-set', 'reading-journal', 'mug', 'cozy-night-in'] }),
+    P({ id: 'bookmark-set', name: 'Magnetic Bookmark Set 🔖', collection: 'accessories', price: 12, images: four('book,flowers|book|reading|gift', 120), rating: 4.8, reviews: 77,
+      short: 'Set of 4 cute magnetic bookmarks that never fall out.',
+      description: '<p>Never lose your page again 🔖 Four pretty magnetic bookmarks in floral and pastel designs 🌸</p>',
+      inside: ['🔖 4 magnetic bookmarks', '🎀 Gift card'],
+      options: [], related: ['reading-journal', 'candle', 'blind-date', 'mug'] }),
+    P({ id: 'reading-journal', name: 'Reading Journal 📓', collection: 'accessories', price: 28, images: four('reading|book,flowers|cozy|gift', 130), rating: 4.9, reviews: 64,
+      short: 'Track your reads, ratings and favourite quotes in pink.',
+      description: '<p>Your reading life, beautifully organised 📓💗 Track books, ratings, quotes and your to-be-read pile. 120 cream pages with a ribbon marker 🎀</p>',
+      inside: ['📓 1 hardcover journal', '🖊️ Reading tracker pages', '🎀 Ribbon marker'],
+      options: ['edition'], related: ['bookmark-set', 'candle', 'pink-bundle', 'mug'] }),
+    P({ id: 'mug', name: "'Just One More Chapter' Mug ☕", collection: 'accessories', price: 22, images: four('coffee,cozy|tea|book,coffee|cozy', 140), rating: 4.8, reviews: 91,
+      short: 'A big 400ml ceramic mug for long reading sessions.',
+      description: '<p>Just one more chapter… ☕📖 A 400ml glossy ceramic mug in soft pink. Dishwasher and microwave safe 💗</p>',
+      inside: ['☕ 1 x 400ml ceramic mug', '🎁 Gift box'],
+      options: [], related: ['candle', 'tea-time-tales', 'coffee-lover-box', 'bookmark-set'] }),
+    P({ id: 'gift-card', name: 'Digital Gift Card 🎁', collection: 'gift-cards', price: 25, images: four('gift|flowers|gift|cozy', 150), rating: 5.0, reviews: 38,
+      short: 'Emailed instantly. Never expires. Perfect for any book lover.',
+      description: '<p>Can not decide? Let them choose 🎁💌 Our digital gift card is emailed instantly with a cute message and can be used on anything in the shop ✨</p>',
+      inside: ['💌 Emailed instantly', '🎁 Never expires', '💗 Use on any product'],
+      options: ['amount'], related: ['book-brew-box', 'blind-date', 'cozy-night-in', 'candle'] }),
+    P({ id: 'hot-choc-happy-ending', name: 'Hot Choc & Happy Endings 🍫💕', collection: 'book-brew', price: 57.95, images: four('chocolate,cozy|book,cozy|book,gift|candle', 400), rating: 4.8, reviews: 66,
+      short: 'A romance paperback with a thick, velvety hot chocolate. Happy endings guaranteed.',
+      description: '<p>Cosy up with a happy ending 🍫💕 This box is built around <strong>hot chocolate</strong>: a thick, velvety tin made for marshmallows, paired with a romance paperback of your chosen style. Spice level is yours to pick 🌶️</p><p>Wrapped in blush tissue with a handwritten note ✨</p>',
+      inside: ['📖 1 romance paperback in your chosen style', '🍫 Hot chocolate tin (fixed flavour)', '🍪 A little sweet treat', '🔖 A pretty bookmark', '💌 Handwritten note', '🎀 Blush tissue and ribbon wrapping'],
+      options: ['style', 'spice'], extras: [EX.candle, EX.treat], subscription: SUBFULL, payInThree: true, related: ['book-brew-box', 'cozy-night-in', 'spicy-after-dark', 'candle'] }),
+    P({ id: 'book-brew-mini', name: 'Book & Brew Mini 🎀', collection: 'book-brew', price: 39.95, badge: 'New', images: four('book,coffee|coffee|book|cozy', 410), rating: 4.8, reviews: 42,
+      short: 'A smaller Book & Brew box with a paperback and your favourite warm drink.',
+      description: '<p>Our Book & Brew box in a lighter size 🎀 Choose your <strong>book style</strong>, your <strong>drink</strong> and your coffee format, and we pack a paperback and a cosy treat in pink tissue ☕📚</p>',
+      inside: ['📖 1 paperback in your chosen style', '☕ Your chosen drink', '🔖 A bookmark', '🎀 Blush tissue and ribbon wrapping'],
+      options: ['style', 'drink', 'coffeeFormat'], extras: [EX.bookmark, EX.treat], subscription: SUBROLL, related: ['book-brew-box', 'coffee-lover-box', 'mug', 'bookmark-set'] }),
+    P({ id: 'blind-date-romance', name: 'Blind Date with a Book — Romance Edition 💌💖', collection: 'blind-date', price: 29, images: four('book,flowers|book|reading|gift', 420), rating: 4.8, reviews: 57,
+      short: 'A swoony romance, wrapped and unrevealed. Only the vibe is shown.',
+      description: '<p>Love at first unwrap 💌💖 We wrap a brand-new romance paperback in your chosen colour and write only a few teasing clues on the front. No title, no author, no spoilers ✨</p>',
+      inside: ['📖 1 romance paperback', '💌 3 teaser clues on the wrapping', '🔖 A bookmark', '🎀 Your choice of wrapping colour'],
+      options: ['wrap', 'spice'], extras: [EX.candle, EX.treat], subscription: SUBROLL, related: ['blind-date', 'book-brew-box', 'bookmark-set', 'gift-card'] }),
+    P({ id: 'blind-date-thriller', name: 'Blind Date with a Book — Thriller Edition 💌🔎', collection: 'blind-date', price: 29, images: four('book,reading|book|cozy|gift', 430), rating: 4.7, reviews: 39,
+      short: 'A twisty thriller, wrapped and unrevealed. Can you guess the ending?',
+      description: '<p>Who wrapped this? 💌🔎 We send a brand-new thriller paperback in your chosen wrapping with three cryptic clues and no spoilers. Pure page-turning suspense ✨</p>',
+      inside: ['🔎 1 thriller paperback', '💌 3 cryptic clues on the wrapping', '🔖 A bookmark', '🎀 Your choice of wrapping colour'],
+      options: ['wrap'], extras: [EX.candle, EX.treat], subscription: SUBROLL, related: ['mystery-bundle', 'blind-date', 'bookmark-set', 'coffee-lover-box'] }),
+    P({ id: 'blind-date-spicy', name: 'Blind Date with a Book — After Dark 💌🌶️ (18+)', collection: 'blind-date', price: 32, badge: 'Most loved', ageRestricted: true, images: four('book,candle|book|cozy|flowers', 440), rating: 4.9, reviews: 71,
+      short: 'Adults only. A steamy dark romance, wrapped in black and gold.',
+      description: '<p>For grown-up evenings 🖤🌶️ A wrapped open-door dark romance with a mood-setting touch. <strong>18+ only.</strong> You will confirm your age at checkout.</p>',
+      inside: ['🌶️ 1 spicy dark romance paperback (18+)', '💌 3 teaser clues on the wrapping', '🕯️ Mini soy candle', '🖤 Black and gold wrapping'],
+      options: ['wrap'], extras: [EX.candle, EX.treat], subscription: SUBROLL, related: ['spicy-after-dark', 'blind-date', 'candle', 'romantasy-bundle'] }),
+    P({ id: 'coffee-sampler', name: 'Cosy Coffee Sampler ☕✨', collection: 'coffee-tea', price: 24, images: four('coffee|coffee,cozy|coffee,book|coffee', 450), rating: 4.8, reviews: 53,
+      short: 'A small tasting pack of our coffees in the format you prefer.',
+      description: '<p>Try a little of everything ☕✨ A sampler of our most-loved roasts, in whole beans, ground or pods. Find your favourite before you commit to a full box 🫘</p>',
+      inside: ['☕ Coffee sampler pack (4 x 50g)', '🫘 Your chosen format', '📝 Tasting notes card'],
+      options: ['coffeeFormat'], extras: [EX.treat, EX.giftwrap], related: ['coffee-lover-box', 'book-brew-box', 'tea-tin-trio', 'mug'] }),
+    P({ id: 'tea-tin-trio', name: 'Bookish Tea Tin Trio 🍵', collection: 'coffee-tea', price: 26, images: four('tea|tea,flowers|tea,book|cozy', 460), rating: 4.9, reviews: 44,
+      short: 'Three pretty tins of loose-leaf tea for slow, bookish afternoons.',
+      description: '<p>Three tins, three cosy moods 🍵🌸 A trio of loose-leaf teas, each in its own pretty tin with a tasting card. Kettle on and turn the page 📖</p>',
+      inside: ['🍵 3 loose-leaf tea tins (50g each)', '📝 Tasting notes card', '🎀 Gift box'],
+      options: [], extras: [EX.giftwrap], related: ['tea-time-tales', 'coffee-sampler', 'lavender-bundle', 'mug'] })
+  ];
+
   var SITE = {
     img: img,
 
@@ -108,17 +239,56 @@
       { id: 'gift-wrap', name: 'Gift wrap', price: 5, image: img(600, 600, 'gift', 55), desc: 'Ribbon, tissue and a handwritten card.' }
     ],
 
-    products: [
-      { id: 'cosy-romance', name: 'The Cosy Romance Bundle', price: 49.95, genre: 'romance', type: 'bundle', images: [img(900, 900, 'book,flowers', 61), img(900, 900, 'book,coffee', 62), img(900, 900, 'candle,book', 63)], description: 'A hand-picked romance paired with a vanilla latte blend and a candle for the perfect evening.', includes: ['1 romance paperback', '200g Vanilla Bean coffee', 'Mini soy candle', 'Bookmark'] },
-      { id: 'after-dark', name: 'After Dark Spicy Set', price: 52.95, genre: 'spicy', type: 'bundle', images: [img(900, 900, 'book,candle', 64), img(900, 900, 'chocolate,cozy', 65), img(900, 900, 'book,tea', 66)], description: 'For adults only: a steamy read, velvety hot chocolate and a candle to set the mood.', includes: ['1 spicy romance paperback (18+)', 'Hot chocolate tin', 'Soy candle', 'Treat pack'] },
-      { id: 'dragons-and-chai', name: 'Dragons & Chai Bundle', price: 54.95, genre: 'fantasy', type: 'bundle', images: [img(900, 900, 'book,tea', 67), img(900, 900, 'book,cozy', 68), img(900, 900, 'tea,book', 69)], description: 'A romantasy adventure with spiced chai to match its magic.', includes: ['1 romantasy paperback', 'Spiced Chai tin', 'Bookmark set'] },
-      { id: 'whodunit-brew', name: 'Whodunit & Brew', price: 47.95, genre: 'mystery', type: 'bundle', images: [img(900, 900, 'book,coffee', 70), img(900, 900, 'book,reading', 71), img(900, 900, 'coffee,cozy', 72)], description: 'A twisty thriller and bold single origin coffee for late-night sleuthing.', includes: ['1 mystery or thriller paperback', '200g Single Origin coffee', 'Bookmark'] },
-      { id: 'sunday-soft', name: 'Soft Sunday Bundle', price: 46.95, genre: 'cozy', type: 'bundle', images: [img(900, 900, 'cozy,book', 73), img(900, 900, 'tea,cozy', 74), img(900, 900, 'candle,cozy', 75)], description: 'A gentle feel-good story with chamomile tea and a cosy candle.', includes: ['1 feel-good paperback', 'Chamomile tea tin', 'Mini candle'] },
-      { id: 'quiet-pages', name: 'Quiet Pages Bundle', price: 49.95, genre: 'literary', type: 'bundle', images: [img(900, 900, 'book,reading', 76), img(900, 900, 'tea,book', 77), img(900, 900, 'book,flowers', 78)], description: 'A beautifully written novel paired with Earl Grey Crème.', includes: ['1 literary fiction paperback', 'Earl Grey Crème tin', 'Bookmark set'] },
-      { id: 'surprise-box', name: 'The Surprise Box', price: 59.95, genre: 'surprise', type: 'box', images: [img(900, 900, 'gift,book', 79), img(900, 900, 'coffee,gift', 80), img(900, 900, 'book,cozy', 81)], description: 'Our signature box where we choose both the book and the brew.', includes: ['1 surprise paperback', '1 surprise drink', 'Treat', 'Bookmark'] },
-      { id: 'candle-trio', name: 'Reading Candle Trio', price: 36.95, genre: 'surprise', type: 'extra', images: [img(900, 900, 'candle', 82), img(900, 900, 'candle,book', 83)], description: 'Three mini soy candles with notes of vanilla, rose and fresh linen.', includes: ['3 mini soy candles', 'Gift box'] },
-      { id: 'tea-sampler', name: 'Tea Lover’s Sampler', price: 29.95, genre: 'surprise', type: 'extra', images: [img(900, 900, 'tea', 84), img(900, 900, 'tea,flowers', 85)], description: 'Four small tins: Chai, Earl Grey Crème, Strawberry Rose and Chamomile.', includes: ['4 sampler tins', 'Tasting card'] },
-      { id: 'coffee-trio', name: 'Coffee Flight Trio', price: 34.95, genre: 'surprise', type: 'extra', images: [img(900, 900, 'coffee,beans', 86), img(900, 900, 'coffee', 87)], description: 'Vanilla Bean, Caramel Kiss and Hazelnut Praline in 100g bags.', includes: ['3 x 100g coffee bags', 'Flavour notes card'] }
+    collections: [
+      { id: 'book-brew', name: 'Book & Brew Boxes', emoji: '☕📚', image: img(900, 900, 'book,coffee', 2), blurb: 'Pick your book style and your cosy drink, we pack the rest.' },
+      { id: 'blind-date', name: 'Blind Date with a Book', emoji: '💌', image: img(900, 900, 'book,gift', 3), blurb: 'A wrapped mystery read chosen just for you.' },
+      { id: 'bundles', name: 'Bookish Bundles', emoji: '🎀', image: img(900, 900, 'book,flowers', 1), blurb: 'Pretty, themed bundles that make perfect gifts.' },
+      { id: 'subscriptions', name: 'Subscription Club', emoji: '🔁', image: img(900, 900, 'cozy,book', 4), blurb: 'A new box every month. Free shipping, cancel anytime.' },
+      { id: 'coffee-tea', name: 'Coffee & Tea', emoji: '🍵', image: img(900, 900, 'tea', 1), blurb: 'Boxes built around your favourite warm cup.' },
+      { id: 'accessories', name: 'Bookish Goodies', emoji: '🕯️', image: img(900, 900, 'candle', 4), blurb: 'Candles, bookmarks, journals and mugs.' },
+      { id: 'gift-cards', name: 'Gift Cards', emoji: '🎁', image: img(900, 900, 'gift', 0), blurb: 'The easiest way to gift a cosy night in.' }
+    ],
+
+    optionSets: {
+      style: { label: 'Choose your book style', short: 'Book style', values: [
+        { id: 'romance', label: 'Romance', emoji: '💖' }, { id: 'dark-romance', label: 'Dark Romance', emoji: '🖤' },
+        { id: 'romantasy', label: 'Fantasy & Romantasy', emoji: '🐉' }, { id: 'mystery', label: 'Mystery / Thriller', emoji: '🔎' },
+        { id: 'cozy', label: 'Cozy & Feel-good', emoji: '🧸' }, { id: 'fiction', label: 'Fiction', emoji: '📖' },
+        { id: 'historical', label: 'Historical', emoji: '🏰' }, { id: 'surprise', label: 'Surprise me', emoji: '🎁' }] },
+      drink: { label: 'Your cozy drink', short: 'Drink', values: [
+        { id: 'hot-choc', label: 'Hot Chocolate', emoji: '🍫' }, { id: 'black-coffee', label: 'Black Coffee', emoji: '☕' },
+        { id: 'flavoured-coffee', label: 'Flavoured Coffee', emoji: '☕✨' }, { id: 'tea', label: 'Tea', emoji: '🍵' },
+        { id: 'surprise', label: 'Surprise me', emoji: '🎁' }] },
+      coffeeFormat: { label: 'Coffee format', short: 'Coffee format', showIf: { drink: ['black-coffee', 'flavoured-coffee'] }, values: [
+        { id: 'beans', label: 'Whole beans', emoji: '🫘' }, { id: 'ground', label: 'Ground', emoji: '☕' }, { id: 'pods', label: 'Pods', emoji: '💊' }] },
+      spice: { label: 'Spice level 🌶️', short: 'Spice level', note: 'Romance books only', showIf: { style: ['romance', 'dark-romance', 'romantasy'] }, values: [
+        { id: 'none', label: 'No spice', emoji: '🌸' }, { id: 'spicy', label: 'Spicy', emoji: '🌶️' },
+        { id: 'very-spicy', label: 'Very spicy (18+)', emoji: '🌶️🌶️', ageRestricted: true }] },
+      teaFlavour: { label: 'Tea flavour', short: 'Tea flavour', values: [
+        { id: 'chai', label: 'Spiced Chai', emoji: '🫖' }, { id: 'earl-grey', label: 'Earl Grey Crème', emoji: '💜' },
+        { id: 'strawberry-rose', label: 'Strawberry Rose', emoji: '🌹' }, { id: 'chamomile', label: 'Chamomile', emoji: '🌼' },
+        { id: 'surprise', label: 'Surprise me', emoji: '🎁' }] },
+      wrap: { label: 'Wrapping colour', short: 'Wrapping', values: [
+        { id: 'blush', label: 'Blush pink', emoji: '🩷' }, { id: 'lavender', label: 'Lavender', emoji: '💜' },
+        { id: 'kraft', label: 'Kraft & twine', emoji: '🤎' }, { id: 'black-gold', label: 'Black & gold', emoji: '🖤' }] },
+      edition: { label: 'Choose your edition', short: 'Edition', values: [
+        { id: 'linen', label: 'Linen', emoji: '🧵' }, { id: 'velvet', label: 'Velvet', emoji: '🎀' }] },
+      amount: { label: 'Choose an amount', short: 'Amount', values: [
+        { id: '25', label: 'A$25', emoji: '🎁', price: 25 }, { id: '50', label: 'A$50', emoji: '🎁', price: 50 },
+        { id: '100', label: 'A$100', emoji: '💝', price: 100 }, { id: '150', label: 'A$150', emoji: '💝', price: 150 }] }
+    },
+
+    products: PRODUCTS,
+
+    reviews: [
+      { name: 'Jess M.', place: 'Fitzroy, VIC', rating: 5, date: '2026-10-14', productId: 'book-brew-box', text: 'Picked romance, tea and no spice. The book was perfect and everything was wrapped so prettily. Already subscribed!' },
+      { name: 'Mia T.', place: 'Newtown, NSW', rating: 5, date: '2026-10-02', productId: 'book-brew-box', text: 'Gifted this to my sister and she loved it. Beautiful packaging and arrived in three days.' },
+      { name: 'Sophie N.', place: 'New Farm, QLD', rating: 5, date: '2026-09-21', productId: 'blind-date', text: 'The mystery wrapping is so fun. I had no idea what was inside and it was a total five-star read.' },
+      { name: 'Ella H.', place: 'Subiaco, WA', rating: 4, date: '2026-09-11', productId: 'cozy-night-in', text: 'Cosiest night in ever. The candle smells amazing and the hot choc was thick and creamy.' },
+      { name: 'Chloe W.', place: 'Glenelg, SA', rating: 5, date: '2026-08-30', productId: 'spicy-after-dark', text: 'Steamy, sweet and so well packed. Loved the age check being clear at checkout.' },
+      { name: 'Hannah B.', place: 'Sandy Bay, TAS', rating: 5, date: '2026-08-19', productId: 'romantasy-bundle', text: 'Dragons and chai, yes please. Free shipping to Tassie on the 6 month plan was a lovely bonus.' },
+      { name: 'Olivia R.', place: 'Kingston, ACT', rating: 5, date: '2026-08-05', productId: 'pink-bundle', text: 'So pretty on my shelf. The velvet edition feels incredibly premium for the price.' },
+      { name: 'Grace L.', place: 'Darwin, NT', rating: 5, date: '2026-07-28', productId: 'candle', text: 'Smells like a bookshop on a rainy day. Burns slowly and the jar is gorgeous.' }
     ],
 
     shipping: {

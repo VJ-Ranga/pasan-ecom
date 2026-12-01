@@ -23,7 +23,7 @@
       '<div><span class="plan-save">' + esc(p.saving) + '</span></div>' +
       '<ul class="plan-list">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
       off.map(function (t) { return '<li class="off">Not available: ' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      '<a class="btn-cc ' + (featured ? 'btn-cc-primary' : 'btn-cc-outline') + ' btn-cc-block" href="build-your-box.html?plan=' + encodeURIComponent(p.id) + '">Choose ' + esc(p.name) + '</a></article></div>';
+      '<a class="btn-cc ' + (featured ? 'btn-cc-primary' : 'btn-cc-outline') + ' btn-cc-block" href="product.html?id=book-brew-box">Choose ' + esc(p.name) + '</a></article></div>';
   }).join('');
   document.getElementById('planCards').innerHTML = html;
 

@@ -12,24 +12,24 @@
 <meta name="description" content="One-off bundles, boxes and cosy extras from Chapter & Cup.">
 <link rel="stylesheet" href="assets/css/pages/shop.css">
 </head>
-<body class="header-transparent">
+<body>
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
   <section class="page-hero">
-    <img class="hero-bg" src="assets/img/stock/latte-3.jpg" alt="" width="1600" height="700">
-    <div class="container"><span class="eyebrow">Shop</span><h1>The <em class="accent">little</em> shop</h1><p class="lead">One-off bundles and cosy extras, posted Australia-wide.</p></div>
+    <img class="hero-bg" id="collImg" src="assets/img/stock/latte-3.jpg" alt="" width="1600" height="700">
+    <div class="container"><h1 id="collTitle">Shop all</h1><p class="lead" id="collBlurb">Boxes, bundles and cosy goodies, posted Australia-wide.</p></div>
   </section>
   <section class="section-sm">
     <div class="container">
       <div class="shop-bar">
-        <div class="shop-chips" id="shopChips" role="group" aria-label="Filter products"></div>
+        <div class="shop-chips" id="shopChips" role="group" aria-label="Filter by collection"></div>
         <div class="shop-sort"><label for="shopSort" class="form-label mb-0">Sort by</label>
-          <select id="shopSort" class="form-select"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+          <select id="shopSort" class="form-select"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rated">Best rated</option></select></div>
       </div>
       <p class="shop-count" id="shopCount" aria-live="polite"></p>
-      <div class="row g-4" id="shopGrid"></div>
+      <div class="row g-3 g-md-4" id="shopGrid"></div>
     </div>
   </section>
 </main>

@@ -1,62 +1,85 @@
-/* index.html — renders sections from window.SITE */
+/* index.html — product-led store homepage, renders from window.SITE */
 (function () {
-  var S = window.SITE, $ = function (id) { return document.getElementById(id); };
-  var genreName = function (id) { var g = S.genres.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; };
+  'use strict';
+  var S = window.SITE || {}, esc = window.escapeHTML, $ = function (id) { return document.getElementById(id); };
+  var products = S.products || [];
 
-  $('howSteps').innerHTML = S.howItWorks.map(function (s, i) {
-    return '<div class="col-md-4 reveal reveal-delay-' + i + '"><div class="text-center px-lg-3">' +
-      '<div class="icon-circle"><i class="' + s.icon + '" aria-hidden="true"></i></div>' +
-      '<div class="step-number">0' + s.n + '</div><h3 class="h4 mt-2">' + s.title + '</h3><p class="text-muted-cc">' + s.text + '</p></div></div>';
+  function productCard(p) {
+    var imgs = p.images || [];
+    var badge = p.soldOut ? '<span class="pc-badge sold">Sold out</span>' : (p.badge ? '<span class="pc-badge' + (/new/i.test(p.badge) ? ' new' : '') + '">' + esc(p.badge) + '</span>' : '');
+    var href = 'product.html?id=' + encodeURIComponent(p.id);
+    var full = Math.round(Number(p.rating) || 0);
+    var stars = '<span class="stars" aria-hidden="true">' + '<i class="fa-solid fa-star"></i>'.repeat(Math.max(0, Math.min(5, full))) + '</span>';
+    return '<article class="product-card">' +
+      '<a class="pc-media" href="' + href + '" tabindex="-1" aria-hidden="true">' + badge +
+      (imgs[0] ? '<img src="' + esc(imgs[0]) + '" alt="" width="600" height="600" loading="lazy">' : '') +
+      (imgs[1] ? '<img class="pc-img2" src="' + esc(imgs[1]) + '" alt="" width="600" height="600" loading="lazy">' : '') + '</a>' +
+      '<h3 class="pc-title"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+      (p.rating ? '<div class="pc-rating" aria-label="Rated ' + p.rating + ' out of 5 from ' + (p.reviews || 0) + ' reviews">' + stars + '<span>(' + (p.reviews || 0) + ')</span></div>' : '') +
+      '<div class="pc-price">From ' + formatAUD(p.price) + (p.compareAt ? '<s aria-label="was ' + formatAUD(p.compareAt) + '">' + formatAUD(p.compareAt) + '</s>' : '') + '</div>' +
+      '<a class="btn-cc btn-cc-outline btn-cc-sm" href="' + href + '">' + (p.soldOut ? 'View' : 'Choose options') + '</a></article>';
+  }
+
+  function row(cid, pink) {
+    var c = (S.collections || []).filter(function (x) { return x.id === cid; })[0] || { id: cid, name: cid, emoji: '' };
+    var list = products.filter(function (p) { return p.collection === cid; }).slice(0, 4);
+    if (!list.length) return '';
+    return '<section class="coll-row' + (pink ? ' pink' : '') + '"><div class="container">' +
+      '<div class="coll-head reveal"><h2>' + esc(c.name) + ' <span aria-hidden="true">' + (c.emoji || '') + '</span></h2>' + (c.blurb ? '<p>' + esc(c.blurb) + '</p>' : '') + '</div>' +
+      '<div class="row g-3 g-md-4">' + list.map(function (p, i) { return '<div class="col-6 col-lg-3 reveal reveal-delay-' + (i % 4) + '">' + productCard(p) + '</div>'; }).join('') + '</div>' +
+      '<div class="coll-foot"><a class="btn-cc btn-cc-primary" href="shop.html?c=' + encodeURIComponent(cid) + '">View all</a></div></div></section>';
+  }
+  $('collectionRows').innerHTML = row('book-brew', true) + row('blind-date', false) + row('bundles', true);
+  $('goodiesRow').innerHTML = row('accessories', false);
+
+  /* shop by style */
+  var styles = (S.optionSets && S.optionSets.style && S.optionSets.style.values) || [];
+  $('styleRow').innerHTML = styles.map(function (v) {
+    return '<a class="style-pill" href="product.html?id=book-brew-box&amp;style=' + encodeURIComponent(v.id) + '"><span class="sp-circle" aria-hidden="true">' + (v.emoji || '') + '</span>' + esc(v.label) + '</a>';
   }).join('');
 
-  $('genreGrid').innerHTML = S.genres.map(function (g, i) {
-    return '<div class="col-6 col-lg-3 reveal reveal-delay-' + (i % 4) + '"><a class="photo-card" href="build-your-box.html?genre=' + g.id + '">' +
-      '<img src="' + g.image + '" alt="" loading="lazy" width="800" height="1000"><div class="pc-body">' +
-      '<i class="' + g.icon + ' mb-2" aria-hidden="true"></i>' + (g.ageRestricted ? ' <span class="badge-cc badge-cc-18 ms-1">18+</span>' : '') +
-      '<h3 class="h5">' + g.name + '</h3><p class="d-none d-md-block">' + g.desc + '</p></div></a></div>';
+  $('reviewStrip').innerHTML = (S.testimonials || []).map(function (t) {
+    return '<figure class="review-card mb-0"><div class="stars" aria-label="' + t.rating + ' out of 5 stars">' + '<i class="fa-solid fa-star"></i>'.repeat(t.rating || 5) + '</div>' +
+      '<blockquote class="mb-0 mt-2">&ldquo;' + esc(t.text) + '&rdquo;</blockquote><figcaption><strong>' + esc(t.name) + '</strong><span>' + esc(t.place) + '</span></figcaption></figure>';
   }).join('');
 
-  $('drinkRow').innerHTML = S.drinks.map(function (d) {
-    return '<a class="drink-item reveal" href="build-your-box.html?drink=' + d.id + '" style="color:inherit"><img src="' + d.image + '" alt="' + d.name + '" loading="lazy" width="170" height="170">' +
-      '<div class="tag mt-3">' + d.type + '</div><h3>' + d.name + '</h3><p>' + d.notes + '</p></a>';
+  $('igGrid').innerHTML = (S.instagram || []).map(function (src, i) {
+    return '<div class="col-4 col-md-2"><a href="#" aria-label="Instagram photo ' + (i + 1) + '"><img src="' + esc(src) + '" alt="Cosy book and brew moment" loading="lazy" width="500" height="500"></a></div>';
   }).join('');
 
-  $('planGrid').innerHTML = S.plans.map(function (p, i) {
-    var feat = p.badge === 'Most loved';
-    return '<div class="col-sm-6 col-lg-4 col-xl reveal reveal-delay-' + (i % 3) + '"><div class="plan-card' + (feat ? ' featured' : '') + '">' +
-      (p.badge ? '<span class="badge-cc badge-cc-primary plan-badge">' + p.badge + '</span>' : '') +
-      '<h3 class="h5">' + p.name + '</h3><div class="plan-price">' + formatAUD(p.price) + '</div>' +
-      '<div class="plan-per">' + (p.type === 'rolling' ? 'per month' : p.months > 1 ? formatAUD(p.perMonth) + ' / month' : 'one-off') + '</div>' +
-      '<div class="plan-save">' + p.saving + '</div><p class="small text-muted-cc">' + p.blurb + '</p>' +
-      '<p class="small mb-3">' + (p.freeShipping ? '<i class="fa-solid fa-truck-fast text-success me-1"></i>Free shipping' : 'Shipping from A$9.95') + '</p>' +
-      '<a class="btn-cc ' + (feat ? 'btn-cc-primary' : 'btn-cc-outline') + '" href="build-your-box.html?plan=' + p.id + '">Choose ' + p.name + '</a></div></div>';
+  /* banner slideshow */
+  var slides = [
+    { img: 'assets/img/stock/bookcoffee-1.jpg', h: 'Book &amp; Brew Box &#9749;&#128218;', t: 'Your favourite genre plus a cosy drink, hand-packed and posted to your door.', href: 'product.html?id=book-brew-box', cta: 'Build my box' },
+    { img: 'assets/img/stock/gift-3.jpg', h: 'Blind Date with a Book &#128140;', t: 'Wrapped, mysterious and made for falling in love with a new story.', href: 'shop.html?c=blind-date', cta: 'Pick a date' },
+    { img: 'assets/img/stock/cozy-1.jpg', h: 'Join the Subscription Club &#128257;', t: 'Save 10%, ship free and unplug every single month.', href: 'subscriptions.html', cta: 'See plans' }
+  ];
+  var track = $('bannerTrack'), dots = $('bnDots'), cur = 0, playing = true, timer = null;
+  track.innerHTML = slides.map(function (s, i) {
+    return '<div class="b-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + slides.length + '"><img src="' + s.img + '" alt="" width="1920" height="800"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
+      '<div class="container"><h2>' + s.h + '</h2><p>' + s.t + '</p><a class="btn-cc btn-cc-light btn-cc-lg" href="' + s.href + '">' + s.cta + '</a></div></div>';
   }).join('');
-
-  var featured = S.products.slice(0, 6);
-  $('bundleGrid').innerHTML = featured.map(function (p, i) {
-    return '<div class="col-sm-6 col-lg-4 reveal reveal-delay-' + (i % 3) + '"><article class="card-cc bundle-card">' +
-      '<a class="card-img d-block" href="product.html?id=' + p.id + '"><img src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy" width="900" height="900"></a>' +
-      '<div class="card-body-cc"><span class="b-genre">' + genreName(p.genre) + '</span>' +
-      '<h3><a href="product.html?id=' + p.id + '" style="color:inherit">' + p.name + '</a></h3><p class="b-desc">' + p.description + '</p>' +
-      '<div class="d-flex align-items-center justify-content-between"><span class="price h5 mb-0">' + formatAUD(p.price) + '</span>' +
-      '<button class="btn-cc btn-cc-primary btn-cc-sm js-add" type="button" data-id="' + p.id + '"><i class="fa-solid fa-bag-shopping"></i> Add to cart</button></div></div></article></div>';
-  }).join('');
-  $('bundleGrid').addEventListener('click', function (e) {
-    var b = e.target.closest('.js-add'); if (!b) return;
-    var p = S.products.filter(function (x) { return x.id === b.dataset.id; })[0];
-    Cart.add({ id: p.id, kind: 'product', name: p.name, price: p.price, qty: 1, image: p.images[0], meta: {} });
-    showToast(p.name + ' added to your cart');
-  });
-
-  $('testimonialGrid').innerHTML = S.testimonials.map(function (t, i) {
-    return '<div class="col-md-6 col-lg-4 reveal reveal-delay-' + (i % 3) + '"><figure class="testi-card mb-0"><div class="quote-mark" aria-hidden="true">&ldquo;</div>' +
-      '<div class="stars mb-2" aria-label="' + t.rating + ' out of 5 stars">' + '<i class="fa-solid fa-star"></i>'.repeat(t.rating) + '</div>' +
-      '<blockquote class="mb-0">' + t.text + '</blockquote><figcaption class="who"><img src="' + t.image + '" alt="" loading="lazy" width="48" height="48"><div><strong>' + t.name + '</strong><span>' + t.place + '</span></div></figcaption></figure></div>';
-  }).join('');
-
-  $('igGrid').innerHTML = S.instagram.map(function (src, i) {
-    return '<div class="col-4 col-md-2 reveal reveal-delay-' + (i % 3) + '"><a href="#" aria-label="Instagram photo ' + (i + 1) + '"><img src="' + src + '" alt="Cosy book and brew moment" loading="lazy" width="500" height="500"></a></div>';
-  }).join('');
+  dots.innerHTML = slides.map(function (s, i) { return '<button type="button" aria-label="Go to slide ' + (i + 1) + '"></button>'; }).join('');
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + cur * 100 + '%)';
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === cur); });
+    Array.prototype.forEach.call(track.children, function (el, k) { el.setAttribute('aria-hidden', k !== cur); });
+  }
+  function sched() { clearInterval(timer); if (playing && !reduce) timer = setInterval(function () { go(cur + 1); }, 6000); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) playing = false;
+  $('bnPrev').addEventListener('click', function () { go(cur - 1); sched(); });
+  $('bnNext').addEventListener('click', function () { go(cur + 1); sched(); });
+  dots.addEventListener('click', function (e) { var k = Array.prototype.indexOf.call(dots.children, e.target.closest('button')); if (k > -1) { go(k); sched(); } });
+  var pb = $('bnPause');
+  function paintPause() { pb.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '"></i>'; pb.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); }
+  pb.addEventListener('click', function () { playing = !playing; paintPause(); sched(); });
+  var sx = null, banner = $('banner');
+  banner.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  banner.addEventListener('touchend', function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); sched(); } sx = null; });
+  banner.addEventListener('mouseenter', function () { clearInterval(timer); });
+  banner.addEventListener('mouseleave', sched);
+  paintPause(); go(0); sched();
 
   initReveal();
 })();

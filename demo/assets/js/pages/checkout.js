@@ -7,15 +7,15 @@
   var STATES = [['ACT', 'Australian Capital Territory'], ['NSW', 'New South Wales'], ['NT', 'Northern Territory'], ['QLD', 'Queensland'], ['SA', 'South Australia'], ['TAS', 'Tasmania'], ['VIC', 'Victoria'], ['WA', 'Western Australia']];
   var form, ship = 'standard', pay = 'card';
 
-  function hasRolling() { return Cart.get().some(function (i) { return i.kind === 'box' && i.meta && i.meta.planType === 'rolling'; }); }
-  function canP3() { return Cart.get().some(function (i) { return i.kind === 'box' && i.meta && (i.meta.payInThree || i.meta.planType === 'prepaid'); }); }
-  function isSpicy() {
-    return Cart.get().some(function (i) {
-      var g = i.meta && (i.meta.genre || i.meta.genreId);
-      if (g === 'spicy') return true;
-      var p = (S.products || []).filter(function (x) { return x.id === i.id; })[0];
-      return !!(p && p.genre === 'spicy');
-    });
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType && i.meta.planType !== 'one-off'; }); }
+  function hasRolling() { return Cart.get().some(function (i) { return i.meta && (i.meta.purchase === 'rolling' || i.meta.planType === 'rolling'); }); }
+  function canP3() { return Cart.get().some(function (i) { return i.meta && i.meta.payInThree; }); }
+  function isSpicy() { return Cart.get().some(function (i) { return i.meta && i.meta.ageRestricted; }); }
+  function metaTxt(m) {
+    m = m || {}; var o = m.optionLabels ? Object.keys(m.optionLabels).map(function (k) { return m.optionLabels[k]; }) : [];
+    if (m.extraLabels && m.extraLabels.length) o.push('+ ' + m.extraLabels.join(', '));
+    if (m.purchaseLabel) o.push(m.purchaseLabel);
+    return o.join(' · ');
   }
   function totals() {
     var sub = Cart.subtotal(), pr = (S.promos || []).filter(function (p) { return p.code === promo; })[0];
@@ -26,7 +26,7 @@
   }
   function summaryHTML(items, t, dateNote) {
     return items.map(function (i) {
-      return '<div class="co-line"><img src="' + esc(i.image) + '" alt="" width="56" height="56"><div>' + esc(i.name) + '<small>Qty ' + i.qty + '</small></div><strong>' + formatAUD(i.price * i.qty) + '</strong></div>';
+      return '<div class="co-line"><img src="' + esc(i.image) + '" alt="" width="56" height="56"><div>' + esc(i.name) + '<small>Qty ' + i.qty + '</small>' + (metaTxt(i.meta) ? '<small>' + esc(metaTxt(i.meta)) + '</small>' : '') + '</div><strong>' + formatAUD(i.price * i.qty) + '</strong></div>';
     }).join('') + '<div class="sum-row"><span>Subtotal</span><span>' + formatAUD(t.sub) + '</span></div>' +
       (t.d ? '<div class="sum-row text-success"><span>Promo ' + esc(promo) + '</span><span>-' + formatAUD(t.d) + '</span></div>' : '') +
       '<div class="sum-row"><span>Shipping</span><span>' + (t.sh ? formatAUD(t.sh) : 'Free') + '</span></div>' +
@@ -47,7 +47,7 @@
   function build() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="co-empty"><h1>Nothing to <em class="accent">check out</em></h1><p>Your cart is empty. Add a box or a bundle first.</p><a class="btn-cc btn-cc-primary" href="build-your-box.html">Build your box</a> <a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div>';
+      root.innerHTML = '<div class="co-empty"><h1>Nothing to <em class="accent">check out</em></h1><p>Your cart is empty. Add a box or a bundle first.</p><a class="btn-cc btn-cc-primary" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a> <a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div>';
       return;
     }
     var roll = hasRolling(), p3 = canP3(), t0 = totals(), pkg = Cart.hasPackage();
@@ -84,7 +84,7 @@
       '<div class="pay-panel" id="panelOther" hidden><p class="small mb-0" id="otherTxt"></p></div>' +
       '<div class="pay-panel" id="panelP3" hidden><strong>Your Pay in 3 schedule</strong><ul class="sched" id="sched"></ul><p class="small text-muted mt-2 mb-0">Demo only. No payments are scheduled.</p></div></section>' +
       '<section class="co-card" aria-labelledby="h5c"><h2 id="h5c"><span class="n">5</span>Confirm</h2>' +
-      (isSpicy() ? '<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f_age" name="age" required aria-describedby="e_age"><label class="form-check-label" for="f_age">I confirm I am 18 years or older. My order contains Spicy Romance (adult content).</label><div class="invalid-feedback" id="e_age">You must be 18 or over to order this item.</div></div>' : '') +
+      (isSpicy() ? '<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f_age" name="age" required aria-describedby="e_age"><label class="form-check-label" for="f_age">I confirm I am 18 years or older. My order contains an 18+ item (adult content).</label><div class="invalid-feedback" id="e_age">You must be 18 or over to order this item.</div></div>' : '') +
       '<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f_terms" name="terms" required aria-describedby="e_terms"><label class="form-check-label" for="f_terms">I agree to the terms and conditions and privacy policy.</label><div class="invalid-feedback" id="e_terms">Please accept the terms to continue.</div></div>' +
       '<button type="submit" class="btn-cc btn-cc-primary btn-cc-lg btn-cc-block" id="placeBtn">Place order (demo)</button><p class="small text-muted text-center mt-3 mb-0">Demo checkout: no real payment is taken.</p></section>' +
       '</div><div class="col-lg-5"><aside class="co-sum" aria-label="Order summary"><h2>Order summary</h2><div id="sumBody"></div><a class="btn-cc btn-cc-ghost btn-cc-sm mt-2" href="cart.html">Edit cart</a></aside></div></div></form>';

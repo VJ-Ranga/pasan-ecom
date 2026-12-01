@@ -27,3 +27,5 @@
 .sum-sec .input-group .btn-cc{border-radius:0 999px 999px 0}
 .form-msg{font-size:13px;margin-top:6px}.form-msg.ok{color:var(--cc-success)}.form-msg.err{color:var(--cc-error)}
 @media(min-width:576px){.cart-line{grid-template-columns:120px 1fr auto}.cart-line img{width:120px;height:120px}.cart-line .row-end{grid-column:auto;border:0;padding:0;flex-direction:column;align-items:flex-end;justify-content:space-between}}
+.cart-line>a{display:block}.cart-line>a img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+.cart-line h2 a{color:inherit;text-decoration:none}.cart-line h2 a:hover{color:var(--cc-primary)}
