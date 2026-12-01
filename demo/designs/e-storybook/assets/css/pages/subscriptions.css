@@ -1,29 +1,81 @@
-.plan-card{position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border:2px solid var(--cc-border);border-radius:var(--r-card);padding:var(--sp-5) var(--sp-4) var(--sp-4);box-shadow:var(--shadow-soft);transition:transform .3s,box-shadow .3s}
-.plan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
-.plan-card.featured{border-color:var(--cc-primary);background:var(--cc-blush-light)}
-.plan-card .badge-cc{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap}
-.plan-card h3{font-size:1.25rem;margin-bottom:4px}
-.plan-card .blurb{font-size:14px;color:var(--cc-muted);min-height:66px}
-.plan-price{font-size:2.1rem;font-weight:700;line-height:1.1;margin:8px 0 0}
-.plan-per{color:var(--cc-muted);font-size:14px;margin-bottom:12px}
-.plan-save{display:inline-block;background:var(--cc-lavender-light);color:#4a3a78;font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+/* =========================================================================
+   Subscriptions page — "Storybook" book theme (style only, layout locked)
+   ========================================================================= */
+:root{
+  --bk-page:#FFF9F7;--bk-paper:#FFFDFB;--bk-rose:#E9A5B5;--bk-deep:#B84A6E;
+  --bk-plum:#3B1F2B;--bk-lilac:#D9CCF2;--bk-sage:#BFD5BA;--bk-yellow:#EBC76A;
+  --bk-line:#EADBE0;--bk-muted:#6E5F66;
+  --bk-serif:'Young Serif',Georgia,'Times New Roman',serif;
+  --bk-mono:'Courier Prime','Courier New',monospace;
+  --bk-ui:'Poppins',system-ui,sans-serif;
+}
+em.accent{font-family:var(--bk-serif);font-style:normal;font-weight:400;color:var(--bk-deep);text-decoration:underline;text-decoration-color:var(--bk-yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* plan cards — small hardbacks */
+.plan-card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--bk-paper);border:1px solid var(--bk-line);border-left:7px solid var(--bk-rose);border-radius:0 6px 6px 0;padding:var(--sp-5) var(--sp-4) var(--sp-4);box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line);transition:transform .2s,border-color .2s,border-left-width .2s,box-shadow .2s}
+#planCards>div:nth-child(4n+2) .plan-card{border-left-color:var(--bk-lilac)}
+#planCards>div:nth-child(4n+3) .plan-card{border-left-color:var(--bk-sage)}
+#planCards>div:nth-child(4n+4) .plan-card{border-left-color:var(--bk-yellow)}
+.plan-card:hover{transform:translateY(-2px);border-left-width:9px;box-shadow:4px 5px 0 -1px var(--bk-paper),7px 7px 0 -2px var(--bk-line)}
+.plan-card.featured{border-color:var(--bk-deep);border-left-color:var(--bk-deep);background:var(--cc-blush-light);box-shadow:inset 0 0 0 2px rgba(184,74,110,.14),3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+/* badge = ribbon bookmark hanging off the cover */
+.plan-card .badge-cc{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--bk-deep);color:#fff;font-family:var(--bk-mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:6px 14px 11px;border-radius:0 0 2px 2px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%)}
+.plan-card h3{font-size:1.25rem;margin-bottom:4px;color:var(--bk-plum)}
+.plan-card .blurb{font-size:14px;color:var(--bk-muted);min-height:66px}
+.plan-price{font-family:var(--bk-mono);font-size:2rem;font-weight:700;line-height:1.1;margin:8px 0 0;color:var(--bk-plum);letter-spacing:-.01em}
+.plan-per{color:var(--bk-muted);font-size:13.5px;margin-bottom:12px;font-family:var(--bk-mono)}
+.plan-save{display:inline-block;background:var(--bk-yellow);color:#5A4310;font-family:var(--bk-mono);font-weight:700;font-size:12px;letter-spacing:.02em;border-radius:2px 6px 6px 2px;padding:3px 10px;margin-bottom:16px}
 .plan-list{list-style:none;padding:0;margin:0 0 24px;font-size:14px;flex:1}
 .plan-list li{padding:5px 0 5px 26px;position:relative}
-.plan-list li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;color:var(--cc-success);font-size:12px;top:9px}
-.plan-list li.off{color:var(--cc-muted)}.plan-list li.off::before{content:"\f068";color:var(--cc-muted)}
-@media(min-width:1200px){#planCards>.col-xl-custom{flex:0 0 20%;max-width:20%}}
-.sub-table{border:1px solid var(--cc-border);border-radius:var(--r-card);background:#fff;box-shadow:var(--shadow-soft)}
-.sub-table table{min-width:760px;margin:0}
+.plan-list li::before{content:"\2713";font-family:var(--bk-mono);font-weight:700;position:absolute;left:0;color:#4F7A55;font-size:13px;line-height:1.4;top:6px}
+.plan-list li.off{color:var(--bk-muted)}.plan-list li.off::before{content:"\2013";color:var(--bk-muted)}
+.plan-card .btn-cc{border-radius:6px}
+.plan-card .btn-cc-primary{box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.plan-card .btn-cc-outline{border-color:var(--bk-plum)}
+
+/* comparison table — printed price list */
+.sub-table{border:1px solid var(--bk-line);border-left:7px solid var(--bk-sage);border-radius:0 6px 6px 0;background:var(--bk-paper);box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+.sub-table table{min-width:760px;margin:0;--bs-table-bg:transparent;--bs-table-border-color:var(--bk-line)}
 .sub-table th,.sub-table td{padding:14px 16px;text-align:center;font-size:14.5px}
-.sub-table th:first-child,.sub-table td:first-child{text-align:left;font-weight:500;position:sticky;left:0;background:#fff;z-index:1}
+.sub-table thead th{font-family:var(--bk-serif);font-weight:400;color:var(--bk-plum);font-size:1rem;background:var(--cc-blush-light);border-bottom:2px solid var(--bk-plum)}
+.sub-table tbody th{font-family:var(--bk-ui);font-weight:500;text-align:left;color:var(--bk-plum);font-size:14px}
+.sub-table td{font-family:var(--bk-mono);font-size:13.5px;color:var(--bk-plum)}
+.sub-table th:first-child,.sub-table td:first-child{text-align:left;font-weight:500;position:sticky;left:0;background:var(--bk-paper);z-index:1}
 .sub-table thead th:first-child{background:var(--cc-blush-light)}
-.sub-table .yes{color:var(--cc-success)}.sub-table .no{color:var(--cc-muted)}
-.sub-info{background:#fff;border:1px solid var(--cc-border);border-radius:var(--r-card);padding:var(--sp-5);height:100%;box-shadow:var(--shadow-soft)}
-.sub-example{background:#fff;border-radius:var(--r-card);padding:var(--sp-5);box-shadow:var(--shadow-soft)}
-.sub-example h3{font-size:1.1rem}
-.inst-row{display:flex;gap:12px;margin:20px 0}
-.inst{flex:1;text-align:center;border-radius:16px;background:var(--cc-blush-light);border:1.5px solid var(--cc-border);padding:16px 8px}
-.inst strong{display:block;font-size:1.25rem}.inst span{font-size:13px;color:var(--cc-muted)}
-.gift-band{border-radius:32px;padding:var(--sp-6) var(--sp-5)}
-@media(min-width:992px){.gift-band{padding:var(--sp-7)}}
+.sub-table .yes{color:#4F7A55}.sub-table .no{color:var(--bk-muted)}
 .sub-table:focus-visible{outline-offset:3px}
+
+/* billing info cards */
+.sub-info{background:var(--bk-paper);border:1px solid var(--bk-line);border-left:7px solid var(--bk-rose);border-radius:0 6px 6px 0;padding:var(--sp-5);height:100%;box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+.row>[class*="col"]:nth-child(4n+2) .sub-info{border-left-color:var(--bk-lilac)}
+.row>[class*="col"]:nth-child(4n+3) .sub-info{border-left-color:var(--bk-sage)}
+.row>[class*="col"]:nth-child(4n+4) .sub-info{border-left-color:var(--bk-yellow)}
+.sub-info .icon-circle{border:1px solid var(--bk-line);border-left:5px solid var(--bk-lilac)}
+.sub-example{background:var(--bk-paper);border:1px solid var(--bk-line);border-left:7px solid var(--bk-lilac);border-radius:0 6px 6px 0;padding:var(--sp-5);box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+.sub-example h3{font-size:1.1rem;color:var(--bk-plum)}
+/* instalment tickets */
+.inst-row{display:flex;gap:12px;margin:20px 0}
+.inst{flex:1;text-align:center;border-radius:0 6px 6px 0;background:var(--bk-paper);border:1px solid var(--bk-line);border-left:5px solid var(--bk-yellow);padding:16px 8px;box-shadow:2px 2px 0 0 var(--bk-line)}
+.inst strong{display:block;font-size:1.15rem;font-family:var(--bk-mono);font-weight:700;color:var(--bk-plum)}
+.inst span{font-size:12px;color:var(--bk-muted);font-family:var(--bk-mono)}
+
+/* gift band — a wrapped parcel */
+.gift-band{border-radius:0 6px 6px 0;padding:var(--sp-6) var(--sp-5);border:1px solid rgba(255,253,251,.16);border-left:8px solid var(--bk-yellow);background-color:var(--bk-plum);background-image:repeating-linear-gradient(0deg,rgba(255,253,251,.045) 0,rgba(255,253,251,.045) 1px,transparent 1px,transparent 6px);box-shadow:5px 5px 0 rgba(59,31,43,.12)}
+@media(min-width:992px){.gift-band{padding:var(--sp-7)}}
+.gift-band .eyebrow{color:var(--bk-yellow)}
+.gift-band .btn-cc-light{border-radius:6px}
+
+/* FAQ snippet inside the page */
+#subFaq .accordion-item{border:1px solid var(--bk-line);border-left:6px solid var(--bk-rose);border-radius:0 6px 6px 0;overflow:hidden;margin-bottom:10px;background:var(--bk-paper);box-shadow:2px 2px 0 0 var(--bk-line)}
+#subFaq .accordion-item:nth-of-type(4n+2){border-left-color:var(--bk-lilac)}
+#subFaq .accordion-item:nth-of-type(4n+3){border-left-color:var(--bk-sage)}
+#subFaq .accordion-item:nth-of-type(4n+4){border-left-color:var(--bk-yellow)}
+#subFaq .accordion-button{font-weight:600;color:var(--bk-plum);background:var(--bk-paper)}
+#subFaq .accordion-button:not(.collapsed){background:var(--cc-blush-light);color:var(--bk-plum);box-shadow:none}
+#subFaq .accordion-button:focus{box-shadow:0 0 0 3px rgba(184,74,110,.35)}
+#subFaq .accordion-body{font-size:15px;color:var(--bk-muted)}
+
+@media(prefers-reduced-motion:reduce){
+  .plan-card,.plan-card:hover{transition:none!important;transform:none;border-left-width:7px}
+  .plan-card.featured:hover{border-left-width:7px}
+}

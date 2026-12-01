@@ -1,22 +1,67 @@
-/* about.html only */
+/* =========================================================================
+   About page — "Storybook" book theme (style only, layout locked)
+   ========================================================================= */
+:root{
+  --bk-page:#FFF9F7;--bk-paper:#FFFDFB;--bk-rose:#E9A5B5;--bk-deep:#B84A6E;
+  --bk-plum:#3B1F2B;--bk-lilac:#D9CCF2;--bk-sage:#BFD5BA;--bk-yellow:#EBC76A;
+  --bk-line:#EADBE0;--bk-muted:#6E5F66;
+  --bk-serif:'Young Serif',Georgia,'Times New Roman',serif;
+  --bk-mono:'Courier Prime','Courier New',monospace;
+  --bk-ui:'Poppins',system-ui,sans-serif;
+}
+em.accent{font-family:var(--bk-serif);font-style:normal;font-weight:400;color:var(--bk-deep);text-decoration:underline;text-decoration-color:var(--bk-yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* founder portrait — a cover with a bookmark label */
 .founder-photo{position:relative}
-.founder-tag{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--cc-plum);font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-soft)}
-.signature{font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;color:var(--cc-primary-dark);margin-top:16px}
+.founder-photo img{border:6px solid var(--bk-paper);border-left:8px solid var(--bk-rose);border-radius:0 6px 6px 0;box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+.founder-tag{position:absolute;left:16px;bottom:16px;background:var(--bk-paper);color:var(--bk-plum);font-family:var(--bk-mono);font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 14px;border-radius:2px 6px 6px 2px;border:1px solid var(--bk-line);border-left:4px solid var(--bk-yellow);box-shadow:2px 2px 0 0 var(--bk-line)}
+.signature{font-family:var(--bk-serif);font-style:normal;font-size:1.3rem;color:var(--bk-deep);margin-top:16px;text-decoration:underline;text-decoration-color:var(--bk-yellow);text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* value cards */
 .value-card{text-align:center}
-.value-card .icon-circle{margin:0 auto 16px}
+.value-card .card-body-cc{padding-bottom:var(--sp-4)}
+.value-card .icon-circle{margin:0 auto 16px;background:var(--bk-paper);border:1px solid var(--bk-line);border-left:5px solid var(--bk-rose);color:var(--bk-deep)}
 .value-card h3{margin-bottom:8px}
-.collage-grid img{transition:transform .5s}
-.collage-grid img:hover{transform:translateY(-4px)}
-.community-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-card);padding:var(--sp-5) var(--sp-4);color:#F3E4EA}
-.community-card i{font-size:1.8rem;color:var(--cc-lavender);margin-bottom:16px}
-.community-card h3{color:#fff;margin-bottom:8px}
-.community-card p{margin:0;font-size:15px}
-.testi-card{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-soft);padding:var(--sp-4);height:100%;display:flex;flex-direction:column;gap:12px}
-.testi-card .stars{color:var(--cc-warning);font-size:14px}
-.testi-card p{margin:0;font-style:italic}
-.testi-card .who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.testi-card .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.row>[class*="col"]:nth-child(4n+2) .value-card .icon-circle{border-left-color:var(--bk-lilac)}
+.row>[class*="col"]:nth-child(4n+3) .value-card .icon-circle{border-left-color:var(--bk-sage)}
+.row>[class*="col"]:nth-child(4n+4) .value-card .icon-circle{border-left-color:var(--bk-yellow)}
+/* spine colours follow the column index, not the lone card */
+.row>[class*="col"]:nth-child(4n+2) .card-cc::before{background:var(--bk-lilac)}
+.row>[class*="col"]:nth-child(4n+3) .card-cc::before{background:var(--bk-sage)}
+.row>[class*="col"]:nth-child(4n+4) .card-cc::before{background:var(--bk-yellow)}
+
+/* collage — four little books */
+.collage-grid img{transition:transform .2s;border:1px solid var(--bk-line);border-left:6px solid var(--bk-rose);border-radius:0 6px 6px 0;box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+.collage-grid>div:nth-child(4n+2) img{border-left-color:var(--bk-lilac)}
+.collage-grid>div:nth-child(4n+3) img{border-left-color:var(--bk-sage)}
+.collage-grid>div:nth-child(4n+4) img{border-left-color:var(--bk-yellow)}
+.collage-grid img:hover{transform:translateY(-2px)}
+
+/* community cards on the plum band */
+.community-card{background:rgba(255,253,251,.06);border:1px solid rgba(255,253,251,.16);border-left:6px solid var(--bk-lilac);border-radius:0 6px 6px 0;padding:var(--sp-5) var(--sp-4);color:#F3E4EA}
+.row>[class*="col"]:nth-child(4n+2) .community-card{border-left-color:var(--bk-sage)}
+.row>[class*="col"]:nth-child(4n+3) .community-card{border-left-color:var(--bk-yellow)}
+.row>[class*="col"]:nth-child(4n+4) .community-card{border-left-color:var(--bk-rose)}
+.community-card i{font-size:1.8rem;color:var(--bk-yellow);margin-bottom:16px}
+.community-card h3{color:var(--bk-paper);margin-bottom:8px}
+.community-card p{margin:0;font-size:15px;color:#E6D3DB}
+
+/* testimonial cards — pages from a guest book */
+.testi-card{background:var(--bk-paper);border:1px solid var(--bk-line);border-left:7px solid var(--bk-rose);border-radius:0 6px 6px 0;padding:var(--sp-4);height:100%;display:flex;flex-direction:column;gap:12px;box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
+#aboutTestimonials>div:nth-child(4n+2) .testi-card{border-left-color:var(--bk-lilac)}
+#aboutTestimonials>div:nth-child(4n+3) .testi-card{border-left-color:var(--bk-sage)}
+#aboutTestimonials>div:nth-child(4n+4) .testi-card{border-left-color:var(--bk-yellow)}
+.testi-card .stars{color:#C9973F;font-size:14px}
+.testi-card blockquote p{font-family:var(--bk-serif);font-style:normal;font-size:15.5px;line-height:1.6;color:var(--bk-plum)}
+.testi-card .who{display:flex;align-items:center;gap:12px;margin-top:auto;border-top:1px dashed var(--bk-line)}
+.testi-card .who img{width:48px;height:48px;border-radius:2px;object-fit:cover;border:2px solid var(--bk-paper);box-shadow:1px 1px 0 0 var(--bk-line)}
 .testi-card .who strong{display:block;font-size:15px}
-.testi-card .who span{font-size:13px;color:var(--cc-muted)}
-.cta-card{background:var(--cc-blush-light);border-radius:var(--r-card);padding:var(--sp-6) var(--sp-4);box-shadow:var(--shadow-soft)}
+.testi-card .who span{font-size:12.5px;color:var(--bk-muted);font-family:var(--bk-mono)}
+
+/* closing card */
+.cta-card{background-color:var(--cc-blush-light);background-image:repeating-linear-gradient(0deg,rgba(59,31,43,.015) 0,rgba(59,31,43,.015) 1px,transparent 1px,transparent 6px);border:1px solid var(--bk-line);border-left:8px solid var(--bk-rose);border-radius:0 6px 6px 0;padding:var(--sp-6) var(--sp-4);box-shadow:3px 3px 0 -1px var(--bk-paper),6px 6px 0 -2px var(--bk-line)}
 .cta-card .lead{margin-bottom:24px}
+
+@media(prefers-reduced-motion:reduce){
+  .collage-grid img,.collage-grid img:hover{transition:none!important;transform:none}
+}

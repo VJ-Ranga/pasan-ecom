@@ -54,13 +54,13 @@
     if (roll && (pay === 'afterpay' || pay === 'zip')) pay = 'card';
     if (!p3 && pay === 'pay3') pay = 'card';
     var pays = [
-      ['card', 'fa-regular fa-credit-card', 'Credit or debit card', 'Visa, Mastercard, Amex'],
-      ['wallet', 'fa-brands fa-apple-pay', 'Apple Pay / Google Pay', 'Fast checkout with your device wallet'],
-      ['paypal', 'fa-brands fa-paypal', 'PayPal', 'Pay with your PayPal account']
+      ['card', 'ph-light ph-credit-card', 'Credit or debit card', 'Visa, Mastercard, Amex'],
+      ['wallet', 'ph-light ph-apple-logo', 'Apple Pay / Google Pay', 'Fast checkout with your device wallet'],
+      ['paypal', 'ph-light ph-paypal-logo', 'PayPal', 'Pay with your PayPal account']
     ];
-    if (!roll) { pays.push(['afterpay', 'fa-solid fa-arrows-rotate', 'Afterpay', 'Pay in 4 interest-free instalments']); pays.push(['zip', 'fa-solid fa-bolt', 'Zip', 'Buy now, pay later with Zip']); }
-    if (p3) pays.push(['pay3', 'fa-solid fa-calendar-check', 'Pay in 3', 'Split your package into 3 monthly payments']);
-    root.innerHTML = '<h1 class="h2 mb-3">Checkout</h1><div class="co-demo" role="note"><i class="fa-solid fa-flask" aria-hidden="true"></i> <strong>Demo checkout.</strong> No payment is taken and no real card details should be entered.</div>' +
+    if (!roll) { pays.push(['afterpay', 'ph-light ph-arrows-clockwise', 'Afterpay', 'Pay in 4 interest-free instalments']); pays.push(['zip', 'ph-light ph-lightning', 'Zip', 'Buy now, pay later with Zip']); }
+    if (p3) pays.push(['pay3', 'ph-light ph-calendar-check', 'Pay in 3', 'Split your package into 3 monthly payments']);
+    root.innerHTML = '<h1 class="h2 mb-3">Checkout</h1><div class="co-demo" role="note"><i class="ph-light ph-flask" aria-hidden="true"></i> <strong>Demo checkout.</strong> No payment is taken and no real card details should be entered.</div>' +
       '<form id="coForm" novalidate><div class="row g-4"><div class="col-lg-7">' +
       '<section class="co-card" aria-labelledby="h1c"><h2 id="h1c"><span class="n">1</span>Contact</h2><div class="row g-3">' +
       field('email', 'Email', 'email', '', 'Please enter a valid email address.', 'email') + field('phone', 'Phone', 'tel', '', 'Please enter an Australian phone number (8 to 10 digits).', 'tel') + '</div></section>' +
@@ -72,9 +72,9 @@
       '<div class="col-6 col-sm-3"><label class="form-label" for="f_postcode">Postcode</label><input class="form-control" id="f_postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required aria-describedby="e_postcode"><div class="invalid-feedback" id="e_postcode">Enter a 4-digit postcode.</div></div>' +
       '<div class="col-12"><label class="form-label" for="f_notes">Delivery notes or allergies (optional)</label><textarea class="form-control" id="f_notes" name="notes" rows="2"></textarea></div></div></section>' +
       '<section class="co-card" aria-labelledby="h3c"><h2 id="h3c"><span class="n">3</span>Shipping method</h2>' +
-      (pkg ? '<p class="small text-success"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Free shipping on your subscription package.</p>' : '') +
-      opt('ship', 'standard', 'fa-solid fa-truck', 'Australia Post Standard', 'Metro 2 to 5 business days, regional 4 to 8', '<span id="pStd"></span>', true) +
-      opt('ship', 'express', 'fa-solid fa-truck-fast', 'Australia Post Express', '1 to 3 business days', '<span id="pExp"></span>') + '</section>' +
+      (pkg ? '<p class="small text-success"><i class="ph-light ph-truck" aria-hidden="true"></i> Free shipping on your subscription package.</p>' : '') +
+      opt('ship', 'standard', 'ph-light ph-truck', 'Australia Post Standard', 'Metro 2 to 5 business days, regional 4 to 8', '<span id="pStd"></span>', true) +
+      opt('ship', 'express', 'ph-light ph-truck', 'Australia Post Express', '1 to 3 business days', '<span id="pExp"></span>') + '</section>' +
       '<section class="co-card" aria-labelledby="h4c"><h2 id="h4c"><span class="n">4</span>Payment</h2><div role="radiogroup" aria-label="Payment method">' +
       pays.map(function (p) { return opt('pay', p[0], p[1], p[2], p[3], '', p[0] === pay); }).join('') + '</div>' +
       '<div class="pay-panel" id="panelCard"><p class="small mb-2"><strong>Demo, no payment taken.</strong> These fields are visual only. Please do not enter real card details.</p><div class="row g-3">' +
@@ -133,13 +133,13 @@
     var payLbl = { card: 'Card (demo)', wallet: 'Apple Pay / Google Pay (demo)', paypal: 'PayPal (demo)', afterpay: 'Afterpay (demo)', zip: 'Zip (demo)', pay3: 'Pay in 3 (demo)' }[pay];
     placed = true;
     var shLbl = ship === 'express' ? 'Australia Post Express' : 'Australia Post Standard';
-    var sched = pay === 'pay3' ? '<li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Pay in 3: ' + dates().map(function (r) { return r[0] + ' ' + formatAUD(r[1]); }).join(', ') + '.</span></li>' : '';
-    root.innerHTML = '<div class="co-done"><span class="tick"><i class="fa-solid fa-check" aria-hidden="true"></i></span><h1>Thank you, your order is <em class="accent">placed</em></h1>' +
+    var sched = pay === 'pay3' ? '<li><i class="ph-light ph-calendar-check" aria-hidden="true"></i><span>Pay in 3: ' + dates().map(function (r) { return r[0] + ' ' + formatAUD(r[1]); }).join(', ') + '.</span></li>' : '';
+    root.innerHTML = '<div class="co-done"><span class="tick"><i class="ph-light ph-check" aria-hidden="true"></i></span><h1>Thank you, your order is <em class="accent">placed</em></h1>' +
       '<p>A confirmation would be sent to <strong>' + esc(em) + '</strong>.</p><div class="ordno">Order ' + no + '</div>' +
       '<div class="co-demo" role="note">This was a demo checkout. No payment was taken and nothing will be shipped.</div>' +
       '<div class="row g-4"><div class="col-md-6"><div class="co-sum"><h2>Order summary</h2>' + summaryHTML(items, t) + '</div></div><div class="col-md-6">' +
       '<div class="co-card"><h2>Delivering to</h2><p class="mb-2">' + addr + '</p><p class="small text-muted mb-0">' + shLbl + ' &middot; ' + payLbl + '</p></div>' +
-      '<div class="co-card"><h2>What happens next</h2><ul class="next-steps"><li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>You get an email receipt in a few minutes.</span></li><li><i class="fa-solid fa-box-open" aria-hidden="true"></i><span>We hand-pack your order with love within 2 business days.</span></li><li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Tracking arrives by email once it is on its way.</span></li>' + sched + '</ul></div></div></div>' +
+      '<div class="co-card"><h2>What happens next</h2><ul class="next-steps"><li><i class="ph-light ph-envelope" aria-hidden="true"></i><span>You get an email receipt in a few minutes.</span></li><li><i class="ph-light ph-package" aria-hidden="true"></i><span>We hand-pack your order with love within 2 business days.</span></li><li><i class="ph-light ph-truck" aria-hidden="true"></i><span>Tracking arrives by email once it is on its way.</span></li>' + sched + '</ul></div></div></div>' +
       '<a class="btn-cc btn-cc-primary mt-4" href="index.html">Back to home</a></div>';
     Cart.clear();
     try { localStorage.removeItem('cc_promo'); } catch (x) {}

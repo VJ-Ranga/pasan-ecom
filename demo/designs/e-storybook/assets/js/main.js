@@ -49,7 +49,7 @@
     }
     var t = document.createElement('div');
     t.className = 'cc-toast' + (type === 'error' ? ' error' : '');
-    t.innerHTML = '<i class="fa-solid ' + (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check') + '" aria-hidden="true"></i><span>' + esc(msg) + '</span>';
+    t.innerHTML = '<i class="ph-light ' + (type === 'error' ? 'ph-warning-circle' : 'ph-check-circle') + '" aria-hidden="true"></i><span>' + esc(msg) + '</span>';
     wrap.appendChild(t);
     setTimeout(function () { t.classList.add('hide'); }, 2800);
     setTimeout(function () { t.remove(); }, 3200);
@@ -147,29 +147,29 @@
     var kids = n.kids || [];
     var on = isActive(n.href) || kids.some(function (k) { return isActive(k.href); });
     var a = '<a href="' + n.href + '"' + (on ? ' class="active" aria-current="page"' : '') + (kids.length ? ' aria-haspopup="true" aria-expanded="false"' : '') + '>' + esc(n.label) +
-      (kids.length ? ' <i class="fa-solid fa-chevron-down caret" aria-hidden="true"></i>' : '') + '</a>';
+      (kids.length ? ' <i class="ph-light ph-caret-down caret" aria-hidden="true"></i>' : '') + '</a>';
     if (!kids.length) return '<li>' + a + '</li>';
     return '<li class="has-sub">' + a + '<ul class="sub-menu">' + kids.map(function (k) { return '<li><a href="' + k.href + '">' + esc(k.label) + '</a></li>'; }).join('') + '</ul></li>';
   }
   function mobileItem(n, i) {
     var on = isActive(n.href) ? ' class="active"' : '';
     if (!n.kids) return '<li><a href="' + n.href + '"' + on + '>' + esc(n.label) + '</a></li>';
-    return '<li><button class="m-group" type="button" data-bs-toggle="collapse" data-bs-target="#mg' + i + '" aria-expanded="false" aria-controls="mg' + i + '">' + esc(n.label) + ' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
+    return '<li><button class="m-group" type="button" data-bs-toggle="collapse" data-bs-target="#mg' + i + '" aria-expanded="false" aria-controls="mg' + i + '">' + esc(n.label) + ' <i class="ph-light ph-caret-down" aria-hidden="true"></i></button>' +
       '<ul class="collapse m-sub" id="mg' + i + '"><li><a href="' + n.href + '">All ' + esc(n.label) + '</a></li>' + n.kids.map(function (k) { return '<li><a href="' + k.href + '">' + esc(k.label) + '</a></li>'; }).join('') + '</ul></li>';
   }
   function renderHeader() {
     var host = document.getElementById('site-header');
     if (!host) return;
-    var announce = '<div class="announce" id="announce" role="region" aria-label="Announcements"><button type="button" class="ann-arrow" id="annPrev" aria-label="Previous message"><i class="fa-solid fa-chevron-left"></i></button>' +
-      '<p class="ann-msg" id="annMsg" aria-live="off">' + esc(ANNOUNCE[0]) + '</p><button type="button" class="ann-arrow" id="annNext" aria-label="Next message"><i class="fa-solid fa-chevron-right"></i></button></div>';
+    var announce = '<div class="announce" id="announce" role="region" aria-label="Announcements"><button type="button" class="ann-arrow" id="annPrev" aria-label="Previous message"><i class="ph-light ph-caret-left"></i></button>' +
+      '<p class="ann-msg" id="annMsg" aria-live="off">' + esc(ANNOUNCE[0]) + '</p><button type="button" class="ann-arrow" id="annNext" aria-label="Next message"><i class="ph-light ph-caret-right"></i></button></div>';
     host.innerHTML = announce +
       '<header class="site-header" id="siteHeader"><div class="container"><div class="navbar-inner">' +
-      '<div class="hdr-left"><button class="icon-btn menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>' +
-      '<button class="icon-btn" type="button" id="searchOpen" aria-label="Search" aria-haspopup="dialog"><i class="fa-solid fa-magnifying-glass"></i></button></div>' +
-      '<a class="brand" href="index.html" aria-label="' + esc(S.brand.name) + ' home"><i class="fa-solid fa-book-open" aria-hidden="true"></i>' + esc(S.brand.name) + '</a>' +
+      '<div class="hdr-left"><button class="icon-btn menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="ph-light ph-list"></i></button>' +
+      '<button class="icon-btn" type="button" id="searchOpen" aria-label="Search" aria-haspopup="dialog"><i class="ph-light ph-magnifying-glass"></i></button></div>' +
+      '<a class="brand" href="index.html" aria-label="' + esc(S.brand.name) + ' home"><i class="ph-light ph-book-open" aria-hidden="true"></i>' + esc(S.brand.name) + '</a>' +
       '<div class="header-actions">' +
-      '<a class="icon-btn d-none d-md-inline-flex" href="account.html" aria-label="My account"><i class="fa-regular fa-user"></i></a>' +
-      '<a class="icon-btn" href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge" hidden>0</span></a>' +
+      '<a class="icon-btn d-none d-md-inline-flex" href="account.html" aria-label="My account"><i class="ph-light ph-user"></i></a>' +
+      '<a class="icon-btn" href="cart.html" aria-label="Cart"><i class="ph-light ph-tote-simple"></i><span class="cart-badge" hidden>0</span></a>' +
       '</div></div></div>' +
       '<nav class="nav-row" aria-label="Main"><div class="container"><ul class="nav-links">' + NAV.map(navItem).join('') + '</ul></div></nav></header>' +
       '<div class="offcanvas offcanvas-start cc-offcanvas" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">' +
@@ -178,8 +178,8 @@
       '<div class="offcanvas-body"><ul class="mobile-nav">' + NAV.map(mobileItem).join('') + '<li><a href="account.html">My account</a></li></ul>' +
       '<a class="btn-cc btn-cc-primary btn-cc-block mt-4" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a></div></div>' +
       '<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search products" hidden><div class="search-box">' +
-      '<form role="search" id="searchForm"><label class="visually-hidden" for="searchInput">Search products</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' +
-      '<input id="searchInput" type="search" placeholder="Search boxes, bundles, goodies..." autocomplete="off"><button type="button" class="icon-btn" id="searchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button></form>' +
+      '<form role="search" id="searchForm"><label class="visually-hidden" for="searchInput">Search products</label><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i>' +
+      '<input id="searchInput" type="search" placeholder="Search boxes, bundles, goodies..." autocomplete="off"><button type="button" class="icon-btn" id="searchClose" aria-label="Close search"><i class="ph-light ph-x"></i></button></form>' +
       '<ul class="search-results" id="searchResults"></ul></div></div>';
 
     /* rotating announcement */
@@ -245,7 +245,7 @@
           return '<li><a href="' + i[1] + '">' + i[0] + '</a></li>'; }).join('') + '</ul></div>';
       };
       host.innerHTML = '<footer class="site-footer"><div class="container"><div class="row g-5">' +
-        '<div class="col-lg-4"><a class="brand" href="index.html"><i class="fa-solid fa-book-open-reader"></i>' + esc(b.name) + '</a>' +
+        '<div class="col-lg-4"><a class="brand" href="index.html"><i class="ph-light ph-book-open-text"></i>' + esc(b.name) + '</a>' +
         '<p>' + esc(b.tagline) + ' A book, a brew and a little time away from the screen. Proudly Australian.</p>' +
         '<div class="footer-social">' + b.socials.map(function (s) {
           return '<a href="' + s.url + '" aria-label="' + esc(s.name) + '"><i class="' + s.icon + '"></i></a>'; }).join('') + '</div></div>' +
@@ -256,8 +256,8 @@
         '<input class="form-control" id="nl-footer" type="email" placeholder="you@email.com" required>' +
         '<button class="btn-cc btn-cc-primary" type="submit">Subscribe</button></form>' +
         '<h5 class="mt-4">We accept</h5><div class="pay-icons" aria-label="Accepted payment methods">' +
-        '<i class="fa-brands fa-cc-visa" title="Visa"></i><i class="fa-brands fa-cc-mastercard" title="Mastercard"></i><i class="fa-brands fa-cc-amex" title="Amex"></i>' +
-        '<i class="fa-brands fa-cc-paypal" title="PayPal"></i><i class="fa-brands fa-apple-pay" title="Apple Pay"></i>' +
+        '<i class="ph-light ph-credit-card" title="Visa"></i><i class="ph-light ph-credit-card" title="Mastercard"></i><i class="ph-light ph-credit-card" title="Amex"></i>' +
+        '<i class="ph-light ph-paypal-logo" title="PayPal"></i><i class="ph-light ph-apple-logo" title="Apple Pay"></i>' +
         '<span class="pay-badge">Afterpay</span><span class="pay-badge">Zip</span></div></div></div>' +
         '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' ' + esc(b.name) + '. Proudly Australian. Prices in AUD, incl. GST.</span>' +
         '<span>' + esc(b.abn) + '</span></div></div></footer>';
@@ -268,7 +268,7 @@
       a.href = 'https://wa.me/' + S.brand.whatsapp + '?text=' + encodeURIComponent('Hi ' + S.brand.name + '! I have a question.');
       a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('aria-label', 'Chat with us on WhatsApp');
-      a.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+      a.innerHTML = '<i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i>';
       document.body.appendChild(a);
     }
   }

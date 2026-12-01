@@ -161,10 +161,10 @@
       whatsapp: '61400000000',
       abn: 'ABN 00 000 000 000 (placeholder)',
       socials: [
-        { name: 'Instagram', icon: 'fa-brands fa-instagram', url: '#' },
-        { name: 'Facebook', icon: 'fa-brands fa-facebook-f', url: '#' },
-        { name: 'TikTok', icon: 'fa-brands fa-tiktok', url: '#' },
-        { name: 'Pinterest', icon: 'fa-brands fa-pinterest-p', url: '#' }
+        { name: 'Instagram', icon: 'ph-light ph-instagram-logo', url: '#' },
+        { name: 'Facebook', icon: 'ph-light ph-facebook-logo', url: '#' },
+        { name: 'TikTok', icon: 'ph-light ph-tiktok-logo', url: '#' },
+        { name: 'Pinterest', icon: 'ph-light ph-pinterest-logo', url: '#' }
       ]
     },
 
@@ -202,13 +202,13 @@
     ],
 
     genres: [
-      { id: 'romance', name: 'Romance', desc: 'Swoony slow burns, second chances and happily-ever-afters.', icon: 'fa-solid fa-heart', image: img(800, 1000, 'book,flowers', 21), ageRestricted: false },
-      { id: 'spicy', name: 'Spicy Romance (18+)', desc: 'Steamier reads with open-door scenes. Adults only.', icon: 'fa-solid fa-fire', image: img(800, 1000, 'book,candle', 22), ageRestricted: true },
-      { id: 'fantasy', name: 'Fantasy & Romantasy', desc: 'Dragons, magic and love stories worth losing sleep over.', icon: 'fa-solid fa-wand-magic-sparkles', image: img(800, 1000, 'book,cozy', 23), ageRestricted: false },
-      { id: 'mystery', name: 'Mystery & Thriller', desc: 'Twisty page-turners to keep you guessing until the end.', icon: 'fa-solid fa-magnifying-glass', image: img(800, 1000, 'book,reading', 24), ageRestricted: false },
-      { id: 'cozy', name: 'Cozy & Feel-good', desc: 'Warm, gentle stories that feel like a hug in book form.', icon: 'fa-solid fa-mug-hot', image: img(800, 1000, 'cozy,book', 25), ageRestricted: false },
-      { id: 'literary', name: 'Literary Fiction', desc: 'Beautiful prose and stories that stay with you.', icon: 'fa-solid fa-feather-pointed', image: img(800, 1000, 'book,tea', 26), ageRestricted: false },
-      { id: 'surprise', name: 'Surprise me', desc: 'Tell us nothing. We will choose something you will love.', icon: 'fa-solid fa-gift', image: img(800, 1000, 'book,gift', 27), ageRestricted: false }
+      { id: 'romance', name: 'Romance', desc: 'Swoony slow burns, second chances and happily-ever-afters.', icon: 'ph-light ph-heart', image: img(800, 1000, 'book,flowers', 21), ageRestricted: false },
+      { id: 'spicy', name: 'Spicy Romance (18+)', desc: 'Steamier reads with open-door scenes. Adults only.', icon: 'ph-light ph-fire', image: img(800, 1000, 'book,candle', 22), ageRestricted: true },
+      { id: 'fantasy', name: 'Fantasy & Romantasy', desc: 'Dragons, magic and love stories worth losing sleep over.', icon: 'ph-light ph-magic-wand', image: img(800, 1000, 'book,cozy', 23), ageRestricted: false },
+      { id: 'mystery', name: 'Mystery & Thriller', desc: 'Twisty page-turners to keep you guessing until the end.', icon: 'ph-light ph-magnifying-glass', image: img(800, 1000, 'book,reading', 24), ageRestricted: false },
+      { id: 'cozy', name: 'Cozy & Feel-good', desc: 'Warm, gentle stories that feel like a hug in book form.', icon: 'ph-light ph-coffee', image: img(800, 1000, 'cozy,book', 25), ageRestricted: false },
+      { id: 'literary', name: 'Literary Fiction', desc: 'Beautiful prose and stories that stay with you.', icon: 'ph-light ph-feather', image: img(800, 1000, 'book,tea', 26), ageRestricted: false },
+      { id: 'surprise', name: 'Surprise me', desc: 'Tell us nothing. We will choose something you will love.', icon: 'ph-light ph-gift', image: img(800, 1000, 'book,gift', 27), ageRestricted: false }
     ],
 
     drinks: [
@@ -226,9 +226,9 @@
     ],
 
     coffeeFormats: [
-      { id: 'beans', name: 'Whole beans', desc: 'Grind it fresh at home.', icon: 'fa-solid fa-seedling' },
-      { id: 'ground', name: 'Ground', desc: 'Plunger, filter or moka pot.', icon: 'fa-solid fa-mug-saucer' },
-      { id: 'pods', name: 'Pods', desc: 'Compatible capsules, zero fuss.', icon: 'fa-solid fa-capsules' }
+      { id: 'beans', name: 'Whole beans', desc: 'Grind it fresh at home.', icon: 'ph-light ph-plant' },
+      { id: 'ground', name: 'Ground', desc: 'Plunger, filter or moka pot.', icon: 'ph-light ph-coffee-bean' },
+      { id: 'pods', name: 'Pods', desc: 'Compatible capsules, zero fuss.', icon: 'ph-light ph-pill' }
     ],
 
     extras: [
@@ -320,9 +320,9 @@
     ],
 
     howItWorks: [
-      { n: 1, icon: 'fa-solid fa-book-open', title: 'Pick your story', text: 'Choose a genre you love, or let us surprise you.' },
-      { n: 2, icon: 'fa-solid fa-mug-hot', title: 'Choose your brew', text: 'Coffee, tea or hot chocolate, picked to match your mood.' },
-      { n: 3, icon: 'fa-solid fa-box-open', title: 'Unwrap and unplug', text: 'Your box arrives. Put the phone down and sip slowly.' }
+      { n: 1, icon: 'ph-light ph-book-open', title: 'Pick your story', text: 'Choose a genre you love, or let us surprise you.' },
+      { n: 2, icon: 'ph-light ph-coffee', title: 'Choose your brew', text: 'Coffee, tea or hot chocolate, picked to match your mood.' },
+      { n: 3, icon: 'ph-light ph-package', title: 'Unwrap and unplug', text: 'Your box arrives. Put the phone down and sip slowly.' }
     ],
 
     faq: [

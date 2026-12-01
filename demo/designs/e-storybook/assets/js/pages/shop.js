@@ -13,7 +13,7 @@
     var badge = p.soldOut ? '<span class="pc-badge sold">Sold out</span>' : (p.badge ? '<span class="pc-badge' + (/new/i.test(p.badge) ? ' new' : '') + '">' + esc(p.badge) + '</span>' : '');
     var href = 'product.html?id=' + encodeURIComponent(p.id);
     var full = Math.round(Number(p.rating) || 0);
-    var stars = '<span class="stars" aria-hidden="true">' + '<i class="fa-solid fa-star"></i>'.repeat(Math.max(0, Math.min(5, full))) + '</span>';
+    var stars = '<span class="stars" aria-hidden="true">' + '<i class="ph-light ph-star"></i>'.repeat(Math.max(0, Math.min(5, full))) + '</span>';
     return '<article class="product-card">' +
       '<a class="pc-media" href="' + href + '" tabindex="-1" aria-hidden="true">' + badge +
       (imgs[0] ? '<img src="' + esc(imgs[0]) + '" alt="" width="600" height="600" loading="lazy">' : '') +

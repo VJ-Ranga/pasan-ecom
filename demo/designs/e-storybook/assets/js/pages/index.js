@@ -9,7 +9,7 @@
     var badge = p.soldOut ? '<span class="pc-badge sold">Sold out</span>' : (p.badge ? '<span class="pc-badge' + (/new/i.test(p.badge) ? ' new' : '') + '">' + esc(p.badge) + '</span>' : '');
     var href = 'product.html?id=' + encodeURIComponent(p.id);
     var full = Math.round(Number(p.rating) || 0);
-    var stars = '<span class="stars" aria-hidden="true">' + '<i class="fa-solid fa-star"></i>'.repeat(Math.max(0, Math.min(5, full))) + '</span>';
+    var stars = '<span class="stars" aria-hidden="true">' + '<i class="ph-light ph-star"></i>'.repeat(Math.max(0, Math.min(5, full))) + '</span>';
     return '<article class="product-card">' +
       '<a class="pc-media" href="' + href + '" tabindex="-1" aria-hidden="true">' + badge +
       (imgs[0] ? '<img src="' + esc(imgs[0]) + '" alt="" width="600" height="600" loading="lazy">' : '') +
@@ -39,7 +39,7 @@
   }).join('');
 
   $('reviewStrip').innerHTML = (S.testimonials || []).map(function (t) {
-    return '<figure class="review-card mb-0"><div class="stars" aria-label="' + t.rating + ' out of 5 stars">' + '<i class="fa-solid fa-star"></i>'.repeat(t.rating || 5) + '</div>' +
+    return '<figure class="review-card mb-0"><div class="stars" aria-label="' + t.rating + ' out of 5 stars">' + '<i class="ph-light ph-star"></i>'.repeat(t.rating || 5) + '</div>' +
       '<blockquote class="mb-0 mt-2">&ldquo;' + esc(t.text) + '&rdquo;</blockquote><figcaption><strong>' + esc(t.name) + '</strong><span>' + esc(t.place) + '</span></figcaption></figure>';
   }).join('');
 
@@ -72,7 +72,7 @@
   $('bnNext').addEventListener('click', function () { go(cur + 1); sched(); });
   dots.addEventListener('click', function (e) { var k = Array.prototype.indexOf.call(dots.children, e.target.closest('button')); if (k > -1) { go(k); sched(); } });
   var pb = $('bnPause');
-  function paintPause() { pb.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '"></i>'; pb.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); }
+  function paintPause() { pb.innerHTML = '<i class="ph-light ' + (playing ? 'ph-pause' : 'ph-play') + '"></i>'; pb.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); }
   pb.addEventListener('click', function () { playing = !playing; paintPause(); sched(); });
   var sx = null, banner = $('banner');
   banner.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });

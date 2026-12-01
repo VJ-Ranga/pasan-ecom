@@ -57,9 +57,9 @@
       var boxTxt = s.planId === 'monthly' ? 'Box ' + s.boxNumber : s.boxNumber + ' of ' + s.totalBoxes;
       return '<tr class="' + (on ? 'packed ' : '') + (r.last ? 'last-box' : '') + '"><td><input type="checkbox" data-k="' + esc(k) + '"' + (on ? ' checked' : '') + ' aria-label="Packed: ' + esc(s.name) + '"></td>' +
         '<td class="cust"><strong>' + esc(s.name) + '</strong><small>' + esc(s.id) + '</small></td><td>' + esc(s.state) + '</td><td>' + esc(r.plan.name) + '</td>' +
-        '<td class="text-nowrap">' + boxTxt + (r.last ? '<span class="renew"><i class="fa-solid fa-bell" aria-hidden="true"></i> Last box: send renewal reminder</span>' : '') + '</td>' +
+        '<td class="text-nowrap">' + boxTxt + (r.last ? '<span class="renew"><i class="ph-light ph-bell" aria-hidden="true"></i> Last box: send renewal reminder</span>' : '') + '</td>' +
         '<td>' + esc(r.genre.name) + '</td><td>' + esc(r.drink.name) + '</td><td>' + (esc(r.fmt) || '&ndash;') + '</td><td>' + (r.extras.length ? esc(r.extras.join(', ')) : '&ndash;') + '</td>' +
-        '<td>' + (s.gift ? '<i class="fa-solid fa-gift text-primary" aria-hidden="true"></i> Yes' : 'No') + '</td></tr>';
+        '<td>' + (s.gift ? '<i class="ph-light ph-gift text-primary" aria-hidden="true"></i> Yes' : 'No') + '</td></tr>';
     }).join('') : '<tr><td colspan="10" class="text-center py-4 text-muted-cc">No boxes match these filters.</td></tr>';
   }
 

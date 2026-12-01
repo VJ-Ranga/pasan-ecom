@@ -25,7 +25,7 @@
   function r2(n) { return Math.round(n * 100) / 100; }
   function stars(r) {
     var o = '';
-    for (var i = 1; i <= 5; i++) o += '<i class="fa-' + (r >= i - 0.25 ? 'solid fa-star' : (r >= i - 0.75 ? 'solid fa-star-half-stroke' : 'regular fa-star')) + '" aria-hidden="true"></i>';
+    for (var i = 1; i <= 5; i++) o += '<i class="' + (r >= i - 0.25 ? 'ph-fill ph-star' : (r >= i - 0.75 ? 'ph-fill ph-star-half' : 'ph-light ph-star')) + '" aria-hidden="true"></i>';
     return '<span class="pd-stars" role="img" aria-label="Rated ' + r + ' out of 5">' + o + '</span>';
   }
   function setOf(key) { return sets[key]; }
@@ -78,8 +78,8 @@
       '<div class="pd-stage" id="pdStage" tabindex="0" aria-label="Product image gallery. Use left and right arrow keys to change image.">' +
       (P.badge ? '<span class="pd-badge">' + esc(P.badge) + '</span>' : '') +
       '<img class="pd-main" id="pdMain" src="' + esc(P.images[0]) + '" alt="' + esc(P.name) + ' image 1" width="900" height="900">' +
-      '<button type="button" class="pd-arrow prev" id="pdPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>' +
-      '<button type="button" class="pd-arrow next" id="pdNext" aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>' +
+      '<button type="button" class="pd-arrow prev" id="pdPrev" aria-label="Previous image"><i class="ph-light ph-caret-left" aria-hidden="true"></i></button>' +
+      '<button type="button" class="pd-arrow next" id="pdNext" aria-label="Next image"><i class="ph-light ph-caret-right" aria-hidden="true"></i></button></div>' +
       '<div class="pd-thumbs">' + thumbs + '</div></div>';
   }
   function groupHTML(key) {
@@ -134,8 +134,8 @@
     '<p class="pd-ap" id="pdAp"></p>' +
     '<p class="pd-short">' + esc(P.short) + '</p>' +
     '<form id="pdForm" novalidate>' + P.options.map(groupHTML).join('') + extrasHTML() + purchaseHTML() +
-    '<div class="pd-buy"><div class="pd-qty" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="Decrease quantity"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><output id="qVal" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="Increase quantity"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div>' +
-    '<button type="submit" class="btn-cc btn-cc-primary btn-cc-lg pd-add" id="pdAdd"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add to cart</button></div>' +
+    '<div class="pd-buy"><div class="pd-qty" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="Decrease quantity"><i class="ph-light ph-minus" aria-hidden="true"></i></button><output id="qVal" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="Increase quantity"><i class="ph-light ph-plus" aria-hidden="true"></i></button></div>' +
+    '<button type="submit" class="btn-cc btn-cc-primary btn-cc-lg pd-add" id="pdAdd"><i class="ph-light ph-tote-simple" aria-hidden="true"></i> Add to cart</button></div>' +
     '<button type="button" class="btn-cc btn-cc-outline btn-cc-lg btn-cc-block mt-2" id="pdNow">Buy it now</button>' +
     '<p class="pd-consent" id="pdConsent" hidden></p></form>' +
     '<p class="pd-trust"><span>🔒 Secure demo checkout</span><span>🎀 Gift wrap available</span><span>🇦🇺 Packed in Australia</span></p>' +
@@ -248,8 +248,8 @@
     var m = document.getElementById('pdMini');
     var opts = Object.keys(item.meta.optionLabels).map(function (k) { return esc(item.meta.optionLabels[k]); }).join(' · ');
     m.hidden = false;
-    m.innerHTML = '<div class="pd-mini-back" data-close></div><aside class="pd-mini-panel" role="dialog" aria-modal="true" aria-labelledby="pdMiniH"><button type="button" class="pd-mini-x" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' +
-      '<h2 id="pdMiniH"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Added to your cart 💗</h2>' +
+    m.innerHTML = '<div class="pd-mini-back" data-close></div><aside class="pd-mini-panel" role="dialog" aria-modal="true" aria-labelledby="pdMiniH"><button type="button" class="pd-mini-x" data-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>' +
+      '<h2 id="pdMiniH"><i class="ph-light ph-check-circle" aria-hidden="true"></i> Added to your cart 💗</h2>' +
       '<div class="pd-mini-item"><img src="' + esc(item.image) + '" alt="" width="72" height="72"><div><strong>' + esc(item.name) + '</strong><small>' + esc(item.meta.purchaseLabel) + ' · Qty ' + item.qty + '</small>' + (opts ? '<small>' + opts + '</small>' : '') + '<b>' + formatAUD(item.price * item.qty) + '</b></div></div>' +
       '<p class="pd-mini-sub">Cart subtotal <strong>' + formatAUD(Cart.subtotal()) + '</strong> (' + Cart.count() + ' item' + (Cart.count() === 1 ? '' : 's') + ')</p>' +
       '<a class="btn-cc btn-cc-primary btn-cc-block" href="checkout.html">Checkout</a><a class="btn-cc btn-cc-outline btn-cc-block mt-2" href="cart.html">View cart</a><button type="button" class="btn-cc btn-cc-ghost btn-cc-block mt-1" data-close>Continue shopping</button></aside>';

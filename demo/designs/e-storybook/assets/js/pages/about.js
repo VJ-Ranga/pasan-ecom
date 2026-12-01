@@ -4,7 +4,7 @@
   var el = document.getElementById('aboutTestimonials');
   if (!el || !S.testimonials) return;
   el.innerHTML = S.testimonials.map(function (t, i) {
-    var stars = new Array(t.rating + 1).join('<i class="fa-solid fa-star" aria-hidden="true"></i>');
+    var stars = new Array(t.rating + 1).join('<i class="ph-light ph-star" aria-hidden="true"></i>');
     return '<div class="col-md-6 col-lg-4 reveal reveal-delay-' + (i % 3) + '"><figure class="testi-card m-0">' +
       '<div class="stars" aria-label="' + t.rating + ' out of 5 stars">' + stars + '</div>' +
       '<blockquote class="mb-0"><p>&ldquo;' + escapeHTML(t.text) + '&rdquo;</p></blockquote>' +

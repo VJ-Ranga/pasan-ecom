@@ -28,8 +28,8 @@
   document.getElementById('planCards').innerHTML = html;
 
   // Comparison table
-  var yes = '<i class="fa-solid fa-check yes" aria-hidden="true"></i><span class="visually-hidden">Yes</span>';
-  var no = '<i class="fa-solid fa-minus no" aria-hidden="true"></i><span class="visually-hidden">No</span>';
+  var yes = '<i class="ph-light ph-check yes" aria-hidden="true"></i><span class="visually-hidden">Yes</span>';
+  var no = '<i class="ph-light ph-minus no" aria-hidden="true"></i><span class="visually-hidden">No</span>';
   var rows = [
     ['Price today', function (p) { return '<strong>' + fix(p.price) + '</strong>'; }],
     ['Per month', function (p) { return fix(p.perMonth); }],

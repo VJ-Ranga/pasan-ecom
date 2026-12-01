@@ -55,7 +55,7 @@
   function optCard(o) { // o: {type,name,value,checked,img,title,desc,price,tag}
     return '<label class="option-card' + (o.checked ? ' selected' : '') + '"><input type="' + o.type + '" name="' + o.name + '" value="' + esc(o.value) + '"' + (o.checked ? ' checked' : '') + '>' +
       '<span class="oc-img"><img src="' + esc(o.img) + '" alt="" loading="lazy" width="600" height="400">' + (o.tag ? '<span class="oc-tag badge-cc ' + (o.tagCls || 'badge-cc-primary') + '">' + o.tag + '</span>' : '') +
-      '<span class="oc-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></span>' +
+      '<span class="oc-check"><i class="ph-light ph-check" aria-hidden="true"></i></span></span>' +
       '<span class="oc-body"><span class="oc-title">' + esc(o.title) + '</span><span class="oc-desc">' + esc(o.desc) + '</span>' + (o.price ? '<span class="oc-price">' + o.price + '</span>' : '') + '</span></label>';
   }
 
@@ -74,7 +74,7 @@
       S.genres.map(function (x) {
         return optCard({ type: 'radio', name: 'genre', value: x.id, checked: st.genreId === x.id, img: x.image, title: x.name, desc: x.desc, tag: x.ageRestricted ? '18+' : '', tagCls: 'badge-cc-18' });
       }).join('') + '</div>' +
-      (g && g.ageRestricted ? '<div class="note-18"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div><strong>Adults only (18+).</strong> Spicy Romance contains open-door scenes. <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="age18"' + (st.age18 ? ' checked' : '') + '><label class="form-check-label" for="age18">I confirm I am 18 or over.</label></div></div></div>' : '') + '</fieldset>';
+      (g && g.ageRestricted ? '<div class="note-18"><i class="ph-light ph-info" aria-hidden="true"></i><div><strong>Adults only (18+).</strong> Spicy Romance contains open-door scenes. <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="age18"' + (st.age18 ? ' checked' : '') + '><label class="form-check-label" for="age18">I confirm I am 18 or over.</label></div></div></div>' : '') + '</fieldset>';
   };
   R.drink = function () {
     function group(title, icon, type) {
@@ -84,7 +84,7 @@
       }).join('') + '</div>';
     }
     return '<fieldset><legend>Choose your brew</legend><p class="byb-hint">Coffee, tea or hot chocolate. Not sure? Let us pick.</p>' +
-      group('Coffee', 'fa-solid fa-mug-saucer', 'coffee') + group('Tea', 'fa-solid fa-leaf', 'tea') + group('Hot chocolate', 'fa-solid fa-cookie-bite', 'chocolate') + group('Or leave it to us', 'fa-solid fa-gift', 'surprise') + '</fieldset>';
+      group('Coffee', 'ph-light ph-coffee', 'coffee') + group('Tea', 'ph-light ph-leaf', 'tea') + group('Hot chocolate', 'ph-light ph-cookie', 'chocolate') + group('Or leave it to us', 'ph-light ph-gift', 'surprise') + '</fieldset>';
   };
   R.format = function () {
     var d = drink();
@@ -99,7 +99,7 @@
       extrasList.map(function (e) {
         return optCard({ type: 'checkbox', name: 'extra', value: e.id, checked: st.extras.indexOf(e.id) > -1, img: e.image, title: e.name, desc: e.desc, price: '+' + fmt(e.price) + (boxes > 1 ? ' <small>per box</small>' : '') });
       }).join('') + '</div></fieldset>' +
-      '<div class="gift-box' + (st.gift ? ' on' : '') + '"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="giftToggle"' + (st.gift ? ' checked' : '') + '><label class="form-check-label fw-semibold" for="giftToggle"><i class="fa-solid fa-gift text-primary-cc" aria-hidden="true"></i> This is a gift</label></div>' +
+      '<div class="gift-box' + (st.gift ? ' on' : '') + '"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="giftToggle"' + (st.gift ? ' checked' : '') + '><label class="form-check-label fw-semibold" for="giftToggle"><i class="ph-light ph-gift text-primary-cc" aria-hidden="true"></i> This is a gift</label></div>' +
       (st.gift ? '<div class="gift-fields"><div><label class="form-label" for="giftName">Recipient name</label><input class="form-control" id="giftName" maxlength="60" autocomplete="off" value="' + esc(st.giftName) + '"></div>' +
         '<div><label class="form-label" for="giftMsg">Gift message (free)</label><textarea class="form-control" id="giftMsg" rows="3" maxlength="240">' + esc(st.giftMsg) + '</textarea></div>' +
         '<div class="form-check"><input class="form-check-input" type="checkbox" id="giftWrap"' + (st.giftWrap ? ' checked' : '') + '><label class="form-check-label" for="giftWrap">Add gift wrap, ribbon and handwritten card (+' + fmt(WRAP) + ')</label></div></div>' : '<p class="small text-muted-cc mt-2 mb-0">We will include a handwritten message and leave the price off.</p>') + '</div>';
@@ -114,8 +114,8 @@
       if (p.payInThree) opts += payOpt('three', 'Pay in 3 instalments', '3 payments of ' + fmt(c.inst) + ': today, then monthly. No extra fees.', st.payInThree);
       opts += '</div>';
       h += '<fieldset class="mt-4"><legend class="h4" style="font-size:1.4rem">How would you like to pay?</legend>' + opts + '</fieldset>';
-      if (p.afterpay) h += '<p class="small text-muted-cc"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Or 4 payments of <strong>' + fmt(c.four) + '</strong> with Afterpay or Zip at checkout. Demo only.</p>';
-      else h += '<p class="small text-muted-cc"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Afterpay and Zip are not available on rolling monthly plans.</p>';
+      if (p.afterpay) h += '<p class="small text-muted-cc"><i class="ph-light ph-info" aria-hidden="true"></i> Or 4 payments of <strong>' + fmt(c.four) + '</strong> with Afterpay or Zip at checkout. Demo only.</p>';
+      else h += '<p class="small text-muted-cc"><i class="ph-light ph-info" aria-hidden="true"></i> Afterpay and Zip are not available on rolling monthly plans.</p>';
       if (p.type === 'one-off') h += '<p class="small text-muted-cc">Shipping from ' + fmt(S.shipping.rates.standardMetro) + ' is added at checkout.</p>';
     }
     return h;
@@ -165,7 +165,7 @@
     renderStepper(); renderSummary();
     var steps = activeSteps(), cur = idx(), last = cur === steps.length - 1;
     $back.hidden = cur === 0;
-    $next.innerHTML = last ? '<i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Add to cart' : 'Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    $next.innerHTML = last ? '<i class="ph-light ph-basket" aria-hidden="true"></i> Add to cart' : 'Next <i class="ph-light ph-arrow-right" aria-hidden="true"></i>';
     $next.disabled = last && !plan();
     save();
     if (focus) { $body.focus({ preventScroll: true }); var top = document.querySelector('.byb-wrap').getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: top, behavior: 'smooth' }); }
@@ -205,8 +205,8 @@
     });
     try { localStorage.removeItem(DRAFT); } catch (e) {}
     showToast('Added to your cart');
-    $body.innerHTML = '<div class="done-panel"><div class="icon-circle"><i class="fa-solid fa-check" aria-hidden="true"></i></div><h2>Your box is in the cart</h2><p class="lead">Lovely choice. Ready to check out, or build another?</p>' +
-      '<div class="d-flex flex-wrap gap-3 justify-content-center"><a class="btn-cc btn-cc-primary btn-cc-lg" href="cart.html">Go to cart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><button type="button" class="btn-cc btn-cc-outline btn-cc-lg" id="again">Build another</button></div></div>';
+    $body.innerHTML = '<div class="done-panel"><div class="icon-circle"><i class="ph-light ph-check" aria-hidden="true"></i></div><h2>Your box is in the cart</h2><p class="lead">Lovely choice. Ready to check out, or build another?</p>' +
+      '<div class="d-flex flex-wrap gap-3 justify-content-center"><a class="btn-cc btn-cc-primary btn-cc-lg" href="cart.html">Go to cart <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a><button type="button" class="btn-cc btn-cc-outline btn-cc-lg" id="again">Build another</button></div></div>';
     document.querySelector('.byb-nav').hidden = true; $err.textContent = '';
     $body.focus({ preventScroll: true });
     document.getElementById('again').addEventListener('click', function () {

@@ -6,3 +6,4 @@
 .shop-count{color:var(--cc-muted);font-size:14px;margin-bottom:var(--sp-4)}
 .shop-empty{text-align:center;padding:var(--sp-6) 0;color:var(--cc-muted)}
 #shopGrid>div{display:block}
+.shop-bar{border-bottom:1px dashed var(--cc-line);padding-bottom:var(--sp-3)}.shop-count{color:var(--cc-muted)}
