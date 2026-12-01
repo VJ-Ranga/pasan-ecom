@@ -10,25 +10,68 @@
   function strip(s) { return String(s || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu, '').replace(/\s+/g, ' ').replace(/\s+\(/g, ' (').trim(); }
   window.MG = { esc: esc, strip: strip, D: D, reduce: reduce };
 
-  /* ---------- header ---------- */
-  var tabs = [
-    ['Box', D + 'index.html#this-month', 'this-month'],
-    ['Past boxes', D + 'index.html#past', 'past'],
-    ['Shop', D + 'index.html#shelf', 'shelf'],
-    ['Founder', D + 'index.html#note', 'note'],
-    ['Reviews', D + 'index.html#reviews', 'reviews'],
-    ['Cart', 'cart.html', 'cart']
-  ];
+  /* ---------- header: traditional e-commerce layout ---------- */
+  var path = location.pathname, onProd = /product\.html$/.test(path);
+  var colls = (S.collections || []).map(function (c) { return '<li role="none"><a role="menuitem" href="shop.html?c=' + encodeURIComponent(c.id) + '">' + esc(strip(c.name)) + '</a></li>'; }).join('');
+  function nl(key, label, href, extra) {
+    var cur = extra && extra.cur ? ' aria-current="page"' : '';
+    return '<li><a class="nl" data-nav="' + key + '" href="' + href + '"' + cur + '>' + label + '</a></li>';
+  }
+  var navItems =
+    '<li class="has-dd"><button type="button" class="nl dd-btn" aria-expanded="false" aria-controls="ddShop" data-nav="shop">Shop <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
+    '<ul class="dd" id="ddShop" role="menu"><li role="none"><a role="menuitem" href="shop.html">Shop all</a></li>' + colls + '</ul></li>' +
+    nl('box', 'Book &amp; Brew Box', D + 'product.html?id=book-brew-box', { cur: onProd && /id=book-brew-box/.test(location.search) }) +
+    nl('subs', 'Subscriptions', 'subscriptions.html') +
+    nl('gifts', 'Gifts', D + 'index.html#gift') +
+    nl('about', 'About', 'about.html') +
+    nl('faq', 'FAQ', D + 'index.html#faq');
+  var cartLink = '<a class="hd-ic" href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="hd-t">Cart</span> <span class="cart-badge" hidden>0</span></a>';
   var hdr = document.getElementById('mh-root');
   hdr.outerHTML = '<a class="skip" href="' + esc(location.pathname + location.search) + '#main">Skip to content</a>' +
-    '<header class="mh"><nav class="tabs" aria-label="Main"><ul>' +
-    tabs.map(function (t, i) {
-      var cur = (!isHome && t[2] === 'shelf') ? ' aria-current="page"' : '';
-      return '<li class="t' + (i % 5) + '"><a href="' + t[1] + '" data-tab="' + t[2] + '"' + cur + '>' + t[0] +
-        (t[2] === 'cart' ? ' <span class="cart-badge" hidden>0</span>' : '') + '</a></li>';
-    }).join('') + '</ul></nav>' +
-    '<div class="band"><a class="logo" href="' + D + 'index.html">Chapter <span>&amp;</span> Cup</a>' +
-    '<p class="band-note">Posted on the 28th. Order by the 20th.</p></div></header>';
+    '<header class="mh"><p class="ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</p>' +
+    '<div class="bar"><button type="button" class="hd-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
+    '<a class="logo" href="' + D + 'index.html">Chapter <span>&amp;</span> Cup</a>' +
+    '<nav class="mnav" id="mnav" aria-label="Main"><button type="button" class="mnav-x" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><ul class="nav">' + navItems + '</ul>' +
+    '<div class="mnav-foot"><a class="hd-ic" href="account.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Sign in</a><button type="button" class="hd-ic hd-search-m"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button></div></nav>' +
+    '<div class="hd-right"><button type="button" class="hd-ic hd-search" aria-label="Search" aria-expanded="false" aria-controls="hdSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>' +
+    '<a class="hd-ic hd-signin" href="account.html" aria-label="Sign in"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="hd-t">Sign in</span></a>' + cartLink + '</div></div>' +
+    '<div class="hd-sbox" id="hdSearch" hidden><form role="search" onsubmit="return false"><label class="sr-only" for="hdQ">Search products</label><input id="hdQ" type="search" placeholder="Search books, boxes, mugs" autocomplete="off"></form><ul class="hd-res" id="hdRes"></ul></div>' +
+    '<div class="scrim" hidden></div></header>';
+
+  (function () {
+    var root = document.querySelector('.mh'), ddb = root.querySelector('.dd-btn'), li = ddb.parentNode, mnav = root.querySelector('.mnav');
+    var burger = root.querySelector('.hd-burger'), scrim = root.querySelector('.scrim'), sb = root.querySelector('.hd-search'), box = document.getElementById('hdSearch');
+    var q = document.getElementById('hdQ'), res = document.getElementById('hdRes'), hoverT;
+    function dd(open) { ddb.setAttribute('aria-expanded', open ? 'true' : 'false'); li.classList.toggle('open', open); }
+    function menu(open) { mnav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); scrim.hidden = !open; document.body.classList.toggle('no-scroll', open); if (open) mnav.querySelector('.mnav-x').focus(); else if (document.activeElement && mnav.contains(document.activeElement)) burger.focus(); }
+    function search(open) { box.hidden = !open; sb.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) q.focus(); }
+    ddb.addEventListener('click', function () { if (window.innerWidth >= 992 && li.matches(':hover')) { dd(true); return; } dd(!li.classList.contains('open')); }); // hover already opened it: a click keeps it open
+    li.addEventListener('mouseenter', function () { if (window.innerWidth >= 992) { clearTimeout(hoverT); dd(true); } });
+    li.addEventListener('mouseleave', function () { if (window.innerWidth >= 992) { hoverT = setTimeout(function () { dd(false); }, 120); } });
+    burger.addEventListener('click', function () { menu(true); });
+    mnav.querySelector('.mnav-x').addEventListener('click', function () { menu(false); });
+    scrim.addEventListener('click', function () { menu(false); });
+    sb.addEventListener('click', function () { search(box.hidden); });
+    root.querySelector('.hd-search-m').addEventListener('click', function () { menu(false); search(true); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a') && !e.target.closest('.dd-btn')) menu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (li.classList.contains('open')) { dd(false); ddb.focus(); }
+      if (mnav.classList.contains('open')) menu(false);
+      if (!box.hidden) { search(false); sb.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!li.contains(e.target)) dd(false);
+      if (!box.hidden && !box.contains(e.target) && !sb.contains(e.target) && !e.target.closest('.hd-search-m')) search(false);
+    });
+    q.addEventListener('input', function () {
+      var t = q.value.trim().toLowerCase();
+      if (!t) { res.innerHTML = ''; return; }
+      var hits = (S.products || []).filter(function (p) { return strip(p.name).toLowerCase().indexOf(t) > -1; }).slice(0, 6);
+      res.innerHTML = hits.length ? hits.map(function (p) { return '<li><a href="' + D + 'product.html?id=' + encodeURIComponent(p.id) + '"><img src="' + esc(p.images[0]) + '" alt="" width="40" height="40"><span>' + esc(strip(p.name)) + '</span><b>' + formatAUD(p.price) + '</b></a></li>'; }).join('') : '<li class="none">No matches for "' + esc(q.value.trim()) + '"</li>';
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 992 && mnav.classList.contains('open')) menu(false); });
+  })();
 
   function badge() {
     var n = window.Cart ? Cart.count() : 0;
@@ -140,13 +183,13 @@
     Array.prototype.forEach.call(hls, function (h) { h.classList.add('swipe'); io.observe(h); });
   }
   var links = {};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (a) { links[a.getAttribute('data-tab')] = a; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) { links[a.getAttribute('data-nav')] = a; });
   function setActive(id) {
-    Object.keys(links).forEach(function (k) { if (k === id) links[k].setAttribute('aria-current', 'true'); else if (k !== 'cart') links[k].removeAttribute('aria-current'); });
-    var a = links[id]; if (a && a.scrollIntoView && a.parentNode.parentNode.scrollWidth > a.parentNode.parentNode.clientWidth) { var ul = a.parentNode.parentNode; ul.scrollLeft = a.parentNode.offsetLeft - 16; }
+    var k = id === 'gift' ? 'gifts' : id === 'faq' ? 'faq' : null;
+    ['gifts', 'faq'].forEach(function (n) { if (links[n]) { if (n === k) links[n].setAttribute('aria-current', 'true'); else links[n].removeAttribute('aria-current'); } });
   }
   if ('IntersectionObserver' in window) {
     var so = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); }); }, { rootMargin: '-35% 0px -55% 0px' });
-    ['this-month', 'past', 'shelf', 'note', 'reviews'].forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
+    ['this-month', 'past', 'shelf', 'note', 'reviews', 'gift', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
   }
 })();

@@ -51,23 +51,92 @@
   var HS = [164, 148, 158, 172, 152, 144, 156, 166];
   var SHORT = { 'book-brew': 'Book + Brew', 'blind-date': 'Blind Date', bundles: 'Bundles', subscriptions: 'Subscriptions', 'coffee-tea': 'Coffee + Tea', accessories: 'Goodies', 'gift-cards': 'Gift Cards' };
   var WS = [46, 38, 52, 40, 44, 36, 48, 42];
+  var ICO = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    caret: '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
   function header() {
     var host = document.getElementById('spHeader'); if (!host) return;
     var cols = (S.collections || []);
-    var cur = new URLSearchParams(location.search).get('c');
-    var onHome = /c-spines\/(index\.html)?$/.test(location.pathname);
-    var spines = cols.map(function (c, i) {
-      var p = pal(i + 1);
-      var cur_ = onHome && cur === c.id ? ' aria-current="page"' : '';
-      return '<li><a class="spine" href="' + HOME + '?c=' + encodeURIComponent(c.id) + '#range" style="--c:' + p.c + ';--h:' + HS[i % HS.length] + 'px;--w:' + WS[i % WS.length] + 'px"' + (p.dark ? ' data-dark' : '') + cur_ + '>' + esc(SHORT[c.id] || c.name) + '</a></li>';
-    }).join('');
+    var path = location.pathname;
+    var onProd = /product\.html$/.test(path);
+    var pid = new URLSearchParams(location.search).get('id');
+    var onHome = /c-spines\/(index\.html)?$/.test(path);
+    var BOX = 'designs/c-spines/product.html?id=book-brew-box';
+    function cur(on) { return on ? ' aria-current="page"' : ''; }
+    var shopItems = cols.map(function (c) {
+      return '<li><a href="' + HOME + '?c=' + encodeURIComponent(c.id) + '#range">' + esc(c.name) + '</a></li>';
+    }).join('') + '<li class="all"><a href="' + HOME + '#range">Shop all</a></li>';
+    var shopOn = onProd && pid !== 'book-brew-box';
+    var links = [
+      ['Book &amp; Brew Box', BOX, onProd && pid === 'book-brew-box'],
+      ['Subscriptions', 'subscriptions.html', false],
+      ['Gifts', HOME + '#gifts', false],
+      ['About', 'about.html', false],
+      ['FAQ', HOME + '#faq', false]
+    ];
+    var navLinks = links.map(function (l) { return '<li><a href="' + l[1] + '"' + cur(l[2]) + '>' + l[0] + '</a></li>'; }).join('');
+    var mShop = cols.map(function (c) { return '<li><a href="' + HOME + '?c=' + encodeURIComponent(c.id) + '#range">' + esc(c.name) + '</a></li>'; }).join('') + '<li><a href="' + HOME + '#range">Shop all</a></li>';
     host.innerHTML =
-      '<div class="wrap"><div class="sp-top"><a class="logo" href="' + HOME + '" aria-label="Chapter and Cup, home">Chapter <span>&amp;</span> Cup</a>' +
-      '<nav class="sp-util" aria-label="Information"><a class="opt-l" href="how-it-works.html">How it works</a><a class="opt-l" href="about.html">About</a><a class="opt-l" href="faq.html">FAQ</a>' +
-      '<a class="cart-link" id="spCart" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Cart <b id="spCartN" data-n="0">0</b></a></nav></div>' +
-      '<nav class="sp-shelf" aria-label="Shop by collection" tabindex="-1"><ul class="spines">' + spines + '</ul></nav><div class="sp-shelf-line"></div></div>';
+      '<div class="sp-ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
+      '<div class="wrap sp-bar">' +
+      '<button type="button" class="sp-ic sp-burger" id="spBurger" aria-label="Open menu" aria-expanded="false" aria-controls="spDrawer">' + ICO.menu + '</button>' +
+      '<a class="logo" href="' + HOME + '" aria-label="Chapter and Cup, home">Chapter <span>&amp;</span> Cup</a>' +
+      '<nav class="sp-nav" aria-label="Main"><ul>' +
+      '<li class="has-dd" id="spShop"><button type="button" class="sp-shopbtn' + (shopOn ? ' is-cur' : '') + '" aria-expanded="false" aria-haspopup="true" aria-controls="spDD">Shop ' + ICO.caret + '</button><ul class="sp-dd" id="spDD">' + shopItems + '</ul></li>' +
+      navLinks + '</ul></nav>' +
+      '<div class="sp-right">' +
+      '<div class="sp-search" id="spSearch"><button type="button" class="sp-ic" id="spSearchBtn" aria-label="Search" aria-expanded="false" aria-controls="spSearchBox">' + ICO.search + '</button>' +
+      '<div class="sp-sbox" id="spSearchBox" hidden><input type="search" id="spQ" placeholder="Search products" aria-label="Search products" autocomplete="off"><ul id="spRes" aria-label="Search results"></ul></div></div>' +
+      '<a class="sp-sign" href="account.html">' + ICO.user + '<span>Sign in</span></a>' +
+      '<a class="cart-link" id="spCart" href="cart.html">' + ICO.bag + '<span class="cl-t">Cart</span> <b id="spCartN" data-n="0">0</b></a>' +
+      '</div></div>' +
+      '<div class="sp-line" aria-hidden="true"></div>' +
+      '<div class="sp-scrim" id="spScrim" hidden></div>' +
+      '<aside class="sp-drawer" id="spDrawer" aria-label="Menu" hidden><div class="dr-top"><span class="logo">Chapter <span>&amp;</span> Cup</span><button type="button" class="sp-ic" id="spClose" aria-label="Close menu">' + ICO.close + '</button></div>' +
+      '<nav aria-label="Mobile"><ul class="dr-list"><li><button type="button" class="dr-shop" id="drShop" aria-expanded="false" aria-controls="drShopList">Shop ' + ICO.caret + '</button><ul id="drShopList" hidden>' + mShop + '</ul></li>' + navLinks + '</ul></nav>' +
+      '<div class="dr-bot"><a href="account.html">' + ICO.user + ' Sign in</a><button type="button" id="drSearch">' + ICO.search + ' Search</button></div></aside>';
     paintCart();
     document.addEventListener('cart:change', paintCart);
+
+    var shop = document.getElementById('spShop'), sb = shop.querySelector('.sp-shopbtn'), hoverT;
+    function ddSet(o) { sb.setAttribute('aria-expanded', o ? 'true' : 'false'); shop.classList.toggle('open', o); }
+    sb.addEventListener('click', function () { if (matchMedia('(min-width:992px)').matches && shop.matches(':hover')) { ddSet(true); return; } ddSet(sb.getAttribute('aria-expanded') !== 'true'); }); // hover already opened it: a click keeps it open
+    shop.addEventListener('mouseenter', function () { if (matchMedia('(min-width:992px)').matches) { clearTimeout(hoverT); ddSet(true); } });
+    shop.addEventListener('mouseleave', function () { hoverT = setTimeout(function () { ddSet(false); }, 120); });
+
+    var sBtn = document.getElementById('spSearchBtn'), sBox = document.getElementById('spSearchBox'), q = document.getElementById('spQ'), res = document.getElementById('spRes');
+    function sSet(o) { sBox.hidden = !o; sBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) q.focus(); }
+    sBtn.addEventListener('click', function () { sSet(sBox.hidden); });
+    q.addEventListener('input', function () {
+      var t = q.value.trim().toLowerCase();
+      var hits = t ? (S.products || []).filter(function (p) { return clean(p.name).toLowerCase().indexOf(t) > -1; }).slice(0, 6) : [];
+      res.innerHTML = t && !hits.length ? '<li class="none">No matches</li>' : hits.map(function (p) { return '<li><a href="designs/c-spines/product.html?id=' + encodeURIComponent(p.id) + '">' + esc(clean(p.name)) + '</a></li>'; }).join('');
+    });
+
+    var dr = document.getElementById('spDrawer'), sc = document.getElementById('spScrim'), bg = document.getElementById('spBurger');
+    function drSet(o) { dr.hidden = !o; sc.hidden = !o; bg.setAttribute('aria-expanded', o ? 'true' : 'false'); document.body.style.overflow = o ? 'hidden' : ''; if (o) document.getElementById('spClose').focus(); else bg.focus(); }
+    bg.addEventListener('click', function () { drSet(true); });
+    document.getElementById('spClose').addEventListener('click', function () { drSet(false); });
+    sc.addEventListener('click', function () { drSet(false); });
+    var ds = document.getElementById('drShop'), dl = document.getElementById('drShopList');
+    ds.addEventListener('click', function () { var o = ds.getAttribute('aria-expanded') !== 'true'; ds.setAttribute('aria-expanded', o ? 'true' : 'false'); dl.hidden = !o; });
+    document.getElementById('drSearch').addEventListener('click', function () { drSet(false); sSet(true); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!dr.hidden) { drSet(false); return; }
+      if (shop.classList.contains('open')) { ddSet(false); sb.focus(); }
+      if (!sBox.hidden) { sSet(false); sBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!shop.contains(e.target)) ddSet(false);
+      if (!document.getElementById('spSearch').contains(e.target) && !e.target.closest('#drSearch')) sBox.hidden = true, sBtn.setAttribute('aria-expanded', 'false');
+    });
   }
 
   /* ---------- footer ---------- */

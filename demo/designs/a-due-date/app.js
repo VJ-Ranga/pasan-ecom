@@ -25,23 +25,59 @@
   function cartN() { var n = window.Cart ? Cart.count() : 0; return pad(n); }
   var hdr = document.getElementById('lib-header');
   if (hdr) {
+    var cols = S.collections || [];
+    var ddItems = cols.map(function (c) { return '<li><a href="' + DIR + 'index.html#cat">' + esc(strip(c.name)) + '</a></li>'; }).join('') + '<li><a href="shop.html">Shop all</a></li>';
+    var cur = function (k) { return page === k ? ' class="here" aria-current="page"' : ''; };
+    var navLinks =
+      '<li class="has-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Shop <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><ul class="dd-menu">' + ddItems + '</ul></li>' +
+      '<li><a href="' + DIR + 'product.html?id=book-brew-box"' + cur('product') + '>Book &amp; Brew Box</a></li>' +
+      '<li><a href="subscriptions.html">Subscriptions</a></li>' +
+      '<li><a href="' + DIR + 'index.html#gift">Gifts</a></li>' +
+      '<li><a href="about.html">About</a></li>' +
+      '<li><a href="' + DIR + 'index.html#faq">FAQ</a></li>';
     hdr.innerHTML = inkSvg +
+      '<div class="ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
       '<div class="lib-in">' +
-      '<a class="pocket" href="' + DIR + 'index.html" aria-label="Chapter &amp; Cup, home"><span class="logo-stamp"><b>Chapter &amp; Cup</b><span>Book + brew lending library</span></span></a>' +
-      '<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="cardNav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Card</button>' +
-      '<div class="head-cart"><a class="stamp-cart" href="cart.html" aria-label="Cart"><span>Cart</span><b class="cn">' + cartN() + '</b></a></div>' +
-      '<nav class="card-nav" id="cardNav" aria-label="Main"><div class="head"><span>Borrower\'s card</span><span>No. ' + pad(C.boxNo) + '</span></div><ul class="rows">' +
-      '<li><a href="account.html"><small>Borrower</small>Sign in</a></li>' +
-      '<li><a href="' + DIR + 'product.html?id=book-brew-box"' + (page === 'product' ? ' class="here"' : '') + '><small>Box</small>Book &amp; Brew</a></li>' +
-      '<li><a href="shop.html"><small>Shelf</small>Everything</a></li>' +
-      '<li><a href="' + DIR + 'index.html#due"><small>Due</small>' + C.cut.getDate() + ' ' + MON3[C.m] + '</a></li>' +
-      '<li class="cart"><a class="stamp-cart" href="cart.html" aria-label="Cart"><span>Cart</span><b class="cn">' + cartN() + '</b></a></li></ul></nav></div>';
-    var btn = document.getElementById('menuBtn'), nav = document.getElementById('cardNav');
-    btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+      '<button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
+      '<a class="logo" href="' + DIR + 'index.html" aria-label="Chapter &amp; Cup, home"><b>Chapter &amp; Cup</b></a>' +
+      '<nav class="main-nav" id="mainNav" aria-label="Main"><button type="button" class="tool m-close m-only" id="menuClose" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><ul class="nav-list">' + navLinks + '</ul>' +
+      '<div class="m-bottom"><button type="button" id="mSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button><a href="account.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Sign in</a></div></nav>' +
+      '<div class="tools"><button type="button" class="tool" id="searchBtn" aria-expanded="false" aria-controls="searchBox" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>' +
+      '<a class="tool" href="account.html" aria-label="Sign in"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="t-txt">Sign in</span></a>' +
+      '<a class="tool stamp-cart" href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="t-txt">Cart</span><b class="cn">' + Number(cartN()) + '</b></a></div></div>' +
+      '<div class="search-box" id="searchBox"><div class="in"><label class="lab" for="searchIn">Search the catalogue</label><input id="searchIn" type="search" autocomplete="off" placeholder="Search products"><ul class="s-res" id="searchRes"></ul></div></div>' +
+      '<div class="scrim" id="scrim"></div>';
+    var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav'), scrim = document.getElementById('scrim');
+    var sBtn = document.getElementById('searchBtn'), sBox = document.getElementById('searchBox'), sIn = document.getElementById('searchIn'), sRes = document.getElementById('searchRes');
+    var dd = hdr.querySelector('.has-dd'), ddb = dd.querySelector('.dd-btn');
+    function setMenu(o) { nav.classList.toggle('open', o); scrim.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) { document.getElementById('menuClose').focus(); } else { btn.focus(); } }
+    function setDD(o) { dd.classList.toggle('open', o); ddb.setAttribute('aria-expanded', o); }
+    function setSearch(o) { sBox.classList.toggle('open', o); sBtn.setAttribute('aria-expanded', o); if (o) sIn.focus(); }
+    btn.addEventListener('click', function () { setMenu(true); });
+    document.getElementById('menuClose').addEventListener('click', function () { setMenu(false); });
+    scrim.addEventListener('click', function () { setMenu(false); });
+    ddb.addEventListener('click', function () { setDD(!dd.classList.contains('open')); });
+    sBtn.addEventListener('click', function () { setSearch(!sBox.classList.contains('open')); });
+    document.getElementById('mSearch').addEventListener('click', function () { setMenu(false); setSearch(true); });
+    dd.addEventListener('mouseenter', function () { ddb.setAttribute('aria-expanded', 'true'); });
+    dd.addEventListener('mouseleave', function () { ddb.setAttribute('aria-expanded', dd.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDD(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (dd.classList.contains('open')) { setDD(false); ddb.focus(); }
+      if (sBox.classList.contains('open')) { setSearch(false); sBtn.focus(); }
+      if (nav.classList.contains('open')) setMenu(false);
+    });
+    sIn.addEventListener('input', function () {
+      var q = sIn.value.trim().toLowerCase();
+      if (!q) { sRes.innerHTML = ''; return; }
+      var hits = (S.products || []).filter(function (p) { return strip(p.name).toLowerCase().indexOf(q) > -1; }).slice(0, 6);
+      sRes.innerHTML = hits.length ? hits.map(function (p) { return '<li><a href="' + DIR + 'product.html?id=' + encodeURIComponent(p.id) + '">' + esc(strip(p.name)) + '<span>A$' + p.price.toFixed(2) + '</span></a></li>'; }).join('') : '<li class="lab" style="padding:10px 4px">No matches</li>';
+    });
     var updCart = function () {
-      var n = cartN();
+      var n = Cart.count();
       Array.prototype.forEach.call(document.querySelectorAll('.stamp-cart'), function (a) {
-        a.querySelector('.cn').textContent = n; a.setAttribute('aria-label', 'Cart, ' + Number(n) + (Number(n) === 1 ? ' item' : ' items'));
+        a.querySelector('.cn').textContent = n; a.setAttribute('aria-label', 'Cart, ' + n + (n === 1 ? ' item' : ' items'));
       });
     };
     document.addEventListener('cart:change', updCart); updCart();

@@ -49,6 +49,15 @@
   shelf.addEventListener('click', function (e) { var b = e.target.closest('.tbook'); if (b) pick(+b.getAttribute('data-i')); });
   pick(1);
 
+  /* ---- collection shelf ---- */
+  (function () {
+    var cc = new URLSearchParams(location.search).get('c');
+    document.getElementById('colShelf').innerHTML = (S.collections || []).map(function (c, i) {
+      var p = SP.pal(i + 1);
+      return '<li><a class="spine" href="designs/c-spines/index.html?c=' + encodeURIComponent(c.id) + '#range" style="--c:' + p.c + ';--h:' + SP.HS[i % SP.HS.length] + 'px;--w:' + SP.WS[i % SP.WS.length] + 'px"' + (p.dark ? ' data-dark' : '') + (cc === c.id ? ' aria-current="page"' : '') + '>' + esc(c.name) + '</a></li>';
+    }).join('');
+  })();
+
   /* ---- range ---- */
   var cid = new URLSearchParams(location.search).get('c');
   var col = (S.collections || []).filter(function (c) { return c.id === cid; })[0];
