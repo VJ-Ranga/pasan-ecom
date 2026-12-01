@@ -20,20 +20,25 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <img class="hero-bg" id="collImg" src="../../assets/img/stock/latte-3.jpg" alt="" width="1600" height="700">
-    <div class="container"><h1 id="collTitle">Shop all</h1><p class="lead" id="collBlurb">Bookish Bundles, hand-wrapped and posted Australia-wide.</p></div>
-  </section>
-  <section class="section-sm">
-    <div class="container">
-      <div class="shop-bar">
-        <div class="shop-chips" id="shopChips" role="group" aria-label="Filter by collection"></div>
-        <div class="shop-sort"><label for="shopSort" class="form-label mb-0">Sort by</label>
-          <select id="shopSort" class="form-select"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rated">Best rated</option></select></div>
-      </div>
-      <p class="shop-count" id="shopCount" aria-live="polite"></p>
-      <div class="gh-grid" id="shopGrid"></div>
+  <section class="sb-banner" aria-labelledby="collTitle">
+    <img id="collImg" src="../../assets/img/hero/hero-subscribe.jpg" alt="" width="1920" height="1080">
+    <div class="sb-copy">
+      <nav class="sb-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span id="collCrumb">Shop</span></nav>
+      <p class="gh-script" id="collScript">all our bundles</p>
+      <h1 id="collTitle">Shop all</h1>
+      <p id="collBlurb">Bookish Bundles, hand-wrapped and posted Australia-wide.</p>
     </div>
+  </section>
+  <div class="sb-bar-wrap">
+    <div class="sb-bar gh-wide">
+      <div class="shop-chips" id="shopChips" role="group" aria-label="Filter by collection"></div>
+      <div class="sb-right"><p class="shop-count" id="shopCount" aria-live="polite"></p>
+        <div class="shop-sort"><label for="shopSort">Sort by</label>
+          <select id="shopSort" class="form-select"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rated">Best rated</option></select></div></div>
+    </div>
+  </div>
+  <section class="gh-wide gh-sec sb-results">
+    <div class="gh-grid" id="shopGrid"></div>
   </section>
 </main>
 

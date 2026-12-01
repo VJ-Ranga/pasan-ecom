@@ -223,3 +223,22 @@ body .gh-btn.gh-btn-ghost:hover{background:#fff!important}
 .gh-review-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
 @media(max-width:1099px){.gh-love-grid{grid-template-columns:1fr}.gh-love-intro{text-align:center}.gh-love-score{justify-content:center}}
 @media(max-width:767px){.gh-love-cards{grid-template-columns:1fr}}
+
+/* ---------- shop: collection banner + sticky filter bar ---------- */
+.sb-banner{position:relative;height:clamp(300px,45vh,460px);overflow:hidden;background:var(--c30b)}
+.sb-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sb-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,247,.95) 0%,rgba(255,250,247,.82) 38%,rgba(255,250,247,0) 70%)}
+.sb-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:620px;padding:0 clamp(16px,4vw,64px)}
+.sb-crumbs{display:flex;gap:8px;font-size:13px;letter-spacing:.8px;color:var(--ink-soft);margin-bottom:14px}
+.sb-crumbs a{color:var(--ink-soft)!important;text-decoration:none}.sb-crumbs a:hover{color:var(--c10)!important}
+.sb-copy h1{font-family:var(--g-head);font-size:clamp(2.2rem,4.5vw,3.6rem)!important;line-height:1.02;color:var(--ink)!important;margin:2px 0 12px}
+.sb-copy p:last-child{font-size:17px;color:var(--ink-soft);max-width:480px;margin:0}
+.sb-bar-wrap{position:sticky;top:var(--hdr-h,126px);z-index:20;background:#fff;border-bottom:1px solid var(--c30line)}
+.sb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.sb-bar .shop-chips{display:flex;gap:8px;flex-wrap:wrap}
+.sb-bar .chip{padding:9px 16px;font-size:14px;font-weight:600;letter-spacing:.6px}
+.sb-right{display:flex;align-items:center;gap:20px}
+.sb-right .shop-count{margin:0;font-size:14px;color:var(--ink-soft)}
+.sb-right .form-select{min-width:200px;padding:9px 34px 9px 12px;font-size:14px}
+.sb-results{padding-top:clamp(24px,3vw,40px)}
+@media(max-width:767px){.sb-banner::after{background:linear-gradient(0deg,rgba(255,250,247,.96) 0%,rgba(255,250,247,.8) 45%,rgba(255,250,247,0) 80%)}.sb-copy{justify-content:flex-end;padding-bottom:24px}.sb-bar-wrap{position:static}.sb-bar{flex-direction:column;align-items:stretch}.sb-right{justify-content:space-between}.sb-right .form-select{min-width:0}}

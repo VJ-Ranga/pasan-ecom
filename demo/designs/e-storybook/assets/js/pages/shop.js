@@ -14,7 +14,19 @@
       '<p class="gh-card-price">' + (sale ? '<span class="now">' + money(p.price) + '</span> <s>' + money(p.compareAt) + '</s>' : money(p.price)) + '</p><p class="gh-card-sub">or subscribe &amp; save up to 15%</p></article>';
   }
   function renderChips() { var list = [{ id: 'all', name: 'All bundles' }].concat(S.seasons || []); chipsEl.innerHTML = list.map(function (x) { return '<button type="button" class="chip" data-season="' + x.id + '" aria-pressed="' + (x.id === season) + '">' + esc(x.name) + '</button>'; }).join(''); }
-  function render() { var list = products.filter(function (p) { return season === 'all' || p.season === season; }); if (sortEl.value === 'low') list.sort(function (a, b) { return a.price - b.price; }); if (sortEl.value === 'high') list.sort(function (a, b) { return b.price - a.price; }); if (sortEl.value === 'rated') list.sort(function (a, b) { return b.rating - a.rating; }); count.textContent = list.length + (list.length === 1 ? ' bundle' : ' bundles'); grid.innerHTML = list.map(card).join(''); }
+  var BANNER = {
+    all: ['Shop all', 'all our bundles', 'Every Bookish Bundle, hand-wrapped and posted Australia-wide. Pick a genre and a drink, then buy once or subscribe.', '../../assets/img/hero/hero-subscribe.jpg'],
+    christmas: ['Christmas Bundles', 'merry & bookish', 'Gift-ready bundles for the bookworm on your list, wrapped in pink and posted by the 28th.', '../../assets/img/hero/hero-christmas.jpg'],
+    summer: ['Summer Reads', 'long sunny days', 'Light, bright bundles for beach bags, hammocks and slow afternoons.', '../../assets/img/hero/hero-summer.jpg'],
+    everyday: ['Everyday Favourites', 'our most loved', 'The bundles readers come back to all year round.', '../../assets/img/products/tile-everyday.jpg']
+  };
+  function banner() { var b = BANNER[season] || BANNER.all; document.getElementById('collTitle').textContent = b[0]; document.getElementById('collScript').textContent = b[1]; document.getElementById('collBlurb').textContent = b[2]; document.getElementById('collImg').src = b[3]; document.getElementById('collCrumb').textContent = b[0]; document.title = b[0] + ' | Chapter & Cup'; }
+  function render() { banner(); var list = products.filter(function (p) { return season === 'all' || p.season === season; }); if (sortEl.value === 'low') list.sort(function (a, b) { return a.price - b.price; }); if (sortEl.value === 'high') list.sort(function (a, b) { return b.price - a.price; }); if (sortEl.value === 'rated') list.sort(function (a, b) { return b.rating - a.rating; }); count.textContent = list.length + (list.length === 1 ? ' bundle' : ' bundles'); grid.innerHTML = list.map(card).join(''); }
   chipsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-season]'); if (!b) return; season = b.getAttribute('data-season'); var u = new URL(location.href); if (season === 'all') u.searchParams.delete('season'); else u.searchParams.set('season', season); history.replaceState(null, '', u); renderChips(); render(); });
   sortEl.addEventListener('change', render); renderChips(); render();
+})();
+/* keep the sticky filter bar right under the sticky header */
+(function () {
+  function setH() { var h = document.querySelector('.site-header'); if (h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight + 'px'); }
+  window.addEventListener('load', setH); window.addEventListener('resize', setH); setTimeout(setH, 300);
 })();
