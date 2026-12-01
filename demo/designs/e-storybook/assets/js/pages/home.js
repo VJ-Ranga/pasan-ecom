@@ -10,15 +10,15 @@
 
   /* ---------- hero ---------- */
   var slides = [
-    { img: 'gift-4.jpg', tag: 'Christmas Bundles', title: 'Wrapped up for the book lover in your life', text: 'A blind date with a book, a cosy drink and little bookish treats, ready to gift.', href: 'shop.html?season=christmas' },
-    { img: 'flowers-2.jpg', tag: 'Summer Reads', title: 'Your summer reading, sorted', text: 'Pick romance, mystery or fantasy and a drink you love. We wrap the rest.', href: 'shop.html?season=summer' },
-    { img: 'cozy-1.jpg', tag: 'Subscribe & save', title: 'One-off treat or every month', text: 'Any bundle can be a 3, 6 or 12 month subscription with free postage.', href: 'shop.html' }
+    { img: '../hero/hero-christmas.jpg', tag: 'Christmas Bundles', title: 'Wrapped up for the book lover in your life', text: 'A blind date with a book, a cosy drink and little bookish treats, ready to gift.', href: 'shop.html?season=christmas' },
+    { img: '../hero/hero-summer.jpg', tag: 'Summer Reads', title: 'Your summer reading, sorted', text: 'Pick romance, mystery or fantasy and a drink you love. We wrap the rest.', href: 'shop.html?season=summer' },
+    { img: '../hero/hero-subscribe.jpg', tag: 'Subscribe & save', title: 'One-off treat or every month', text: 'Any bundle can be a 3, 6 or 12 month subscription with free postage.', href: 'shop.html' }
   ];
   $('heroSlides').innerHTML = slides.map(function (s, i) {
     return '<div class="gh-slide' + (i ? '' : ' is-on') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + slides.length + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
       '<img src="' + IMG + s.img + '" alt="" width="1920" height="1200"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
       '<div class="gh-slide-copy"><span class="gh-tag">' + esc(s.tag) + '</span><h1>' + esc(s.title) + '</h1><p>' + esc(s.text) + '</p>' +
-      '<div class="gh-slide-btns"><a class="gh-btn gh-btn-white" href="' + s.href + '"' + (i ? ' tabindex="-1"' : '') + '>Shop now</a><a class="gh-btn gh-btn-ghost" href="shop.html"' + (i ? ' tabindex="-1"' : '') + '>All bundles</a></div></div></div>';
+      '<div class="gh-slide-btns"><a class="gh-btn" href="' + s.href + '"' + (i ? ' tabindex="-1"' : '') + '>Shop now</a><a class="gh-btn gh-btn-ghost" href="shop.html"' + (i ? ' tabindex="-1"' : '') + '>All bundles</a></div></div></div>';
   }).join('');
   $('heroDots').innerHTML = slides.map(function (s, i) { return '<button type="button" aria-label="Show slide ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('');
   var cur = 0, timer = null, slideEls = $('heroSlides').children, dotEls = $('heroDots').children;
@@ -50,11 +50,11 @@
   $('marquee').innerHTML = '<div>' + line + '</div><div aria-hidden="true">' + line + '</div>';
 
   /* ---------- season tiles ---------- */
-  var tileImg = { christmas: 'candle-5.jpg', summer: 'flowers-1.jpg', everyday: 'bookcoffee-2.jpg' };
+  var tileImg = { christmas: '../products/tile-christmas.jpg', summer: '../products/tile-summer.jpg', everyday: '../products/tile-everyday.jpg' };
   var tileList = (S.seasons || []).map(function (s) {
     return { name: s.name, href: 'shop.html?season=' + s.id, img: tileImg[s.id] || 'books-1.jpg', n: products.filter(function (p) { return p.season === s.id; }).length };
   });
-  tileList.push({ name: 'All Bundles', href: 'shop.html', img: 'tea-1.jpg', n: products.length });
+  tileList.push({ name: 'All Bundles', href: 'shop.html', img: '../products/tile-all.jpg', n: products.length });
   $('tiles').innerHTML = tileList.map(function (t) {
     return '<a class="gh-tile" href="' + t.href + '"><img src="' + IMG + t.img + '" alt="" width="800" height="1000" loading="lazy"><span class="gh-tile-label">' + esc(t.name) + ' <small>' + t.n + ' bundles</small><i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></a>';
   }).join('');

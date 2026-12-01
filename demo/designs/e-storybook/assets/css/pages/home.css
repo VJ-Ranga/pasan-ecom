@@ -139,3 +139,35 @@
 .gh-news-form input{flex:1;min-width:0;padding:14px 16px;border:0!important;font-size:16px}
 .gh-news-form button{border:0;background:var(--g-ink);color:#fff;padding:0 26px;font-weight:600;letter-spacing:1px}
 .gh-news-form button:hover{background:#3d1c30}
+
+/* 60-30-10: big bands use the secondary blush, not the accent */
+.gh-marquee{background:var(--c30)}
+.gh-marquee span{color:var(--ink)}
+.gh-marquee i{color:var(--c10)}
+.gh-news{background:var(--c30)}
+.gh-news h2{color:var(--ink)!important}
+.gh-news p{color:var(--ink-soft)}
+.gh-news-form button{background:var(--c10)}
+.gh-news-form button:hover{background:var(--c10-dark)}
+.gh-news-form input{border:1px solid var(--c30line)!important}
+.gh-soft,.gh-blush{background:var(--c30b)}
+.gh-sub{background:var(--c30b)}
+.gh-tile-label{color:var(--ink)}
+.gh-tile-label i{color:var(--c10)}
+.gh-plans strong{color:var(--ink)}
+.gh-num{background:var(--c30);color:var(--ink)}
+.gh-review blockquote{color:var(--ink)}
+.gh-ig a::after{background:rgba(74,35,56,.28)}
+
+/* hero on bright AI photos: plum text on a soft cream fade (no dark overlay) */
+.gh-slide::after{background:linear-gradient(0deg,rgba(255,250,247,.92) 0%,rgba(255,250,247,.65) 28%,rgba(255,250,247,0) 58%)}
+.gh-slide-copy{color:var(--ink)}
+.gh-slide-copy h1{color:var(--ink)!important;text-shadow:none}
+.gh-slide-copy p{color:var(--ink-soft)}
+.gh-btn-ghost{border:1px solid var(--ink)!important;color:var(--ink)!important;background:rgba(255,255,255,.6)!important}
+.gh-btn-ghost:hover{background:#fff!important}
+.gh-dots button{background:rgba(74,35,56,.25)}
+.gh-dots button[aria-current="true"]{background:var(--c10)}
+.gh-arrow{color:var(--ink)}
+body .gh-btn.gh-btn-ghost{background:rgba(255,255,255,.7)!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
+body .gh-btn.gh-btn-ghost:hover{background:#fff!important}

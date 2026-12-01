@@ -93,3 +93,50 @@ body :checked + .purchase-pill,body .purchase-pill.is-on{border-color:var(--g-pi
 /* ---------- shop grid: 4 per row from tablet up, 2 on phones ---------- */
 body.shop-page #shopGrid,body .shop-page #shopGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.6vw,24px)!important}
 @media(max-width:767px){body.shop-page #shopGrid,body .shop-page #shopGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+
+/* =====================================================================
+   60-30-10 COLOUR SYSTEM (overrides everything above)
+   60%  base      : white #FFFFFF / warm off-white #FFFAF7  (page, cards)
+   30%  secondary : blush #FCE4EE / #FFF2F7 (bands, footer, tiles) + plum ink #4A2338 (headings, text)
+   10%  accent    : hot pink #E8458F (CTA buttons, prices, badges, active, small script words)
+   ===================================================================== */
+:root{
+  --c60:#FFFFFF; --c60b:#FFFAF7;
+  --c30:#FCE4EE; --c30b:#FFF2F7; --c30line:#F3CFDF; --ink:#4A2338; --ink-soft:#6E4A5E;
+  --c10:#E8458F; --c10-dark:#C9307A;
+  --g-pink:var(--c10); --g-pink-dark:var(--c10-dark); --g-soft:var(--c30b); --g-blush:var(--c30); --g-line:var(--c30line);
+  --g-text:var(--ink-soft); --g-ink:var(--ink);
+}
+html body{background:var(--c60);color:var(--ink-soft)}
+/* headings + titles = plum ink (secondary), not accent */
+body h1,body h2,body h3,body .pd-info h1,body .gh-head h2,body .gh-row-head h2,body .gh-sub-copy h2{color:var(--ink)!important}
+body .product-card .pc-title,body .gh-card-title,body .gh-card-title a,body legend{color:var(--ink)!important}
+body a{color:var(--ink)} body a:hover{color:var(--c10)}
+body strong{color:var(--ink)}
+/* accent only where it means "act" or "price" */
+body .gh-card-price,body .product-card .pc-price,body .pd-price,body .pd-price-large,body .gh-stars,body .stars{color:var(--c10)!important}
+body .gh-script,body .eyebrow{color:var(--c10)!important}
+body .btn-cc-primary,body .gh-btn,body .gh-pill,body .gh-card-cta,body .gh-tag,body .pc-badge,body .gh-badge{background:var(--c10)!important;border-color:var(--c10)!important;color:#fff!important}
+body .btn-cc-primary:hover,body .gh-btn:hover,body .gh-pill:hover{background:var(--c10-dark)!important;border-color:var(--c10-dark)!important}
+body .btn-cc-outline,body .btn-cc-secondary{color:var(--ink)!important;border-color:var(--ink)!important;background:#fff!important}
+/* header: base white, plum text, accent only on active + cart badge */
+body .site-header,body header.site-header{background:var(--c60)!important;border-bottom:1px solid var(--c30line)!important}
+body .site-header .brand,body .brand{color:var(--ink)!important}
+body .site-header a,body .site-header button,body .nav-links a,body .site-header .icon-btn{color:var(--ink)!important}
+body .nav-links a.active,body .nav-links a:hover{color:var(--c10)!important}
+/* announcement: secondary, not accent */
+body .announce,body [class*="announce"]{background:var(--c30)!important}
+body .announce,body .announce *,body [class*="announce"] *{color:var(--ink)!important}
+/* footer: secondary band */
+body .site-footer,body footer{background:var(--c30b)!important;color:var(--ink-soft)!important}
+body .site-footer h2,body .site-footer h3,body .site-footer h4,body .site-footer h5,body footer h4{color:var(--ink)!important}
+body .site-footer a,body footer a{color:var(--ink-soft)!important} body .site-footer a:hover{color:var(--c10)!important}
+/* option pills: neutral until chosen, chosen = accent */
+body .choice-pill{color:var(--ink)!important;border-color:var(--c30line)!important;background:#fff!important}
+body input:checked + .choice-pill,body .choice-pill:has(input:checked){background:var(--c10)!important;border-color:var(--c10)!important;color:#fff!important}
+body .choice-pill:has(input:checked) span{color:#fff!important}
+body .purchase-pill{color:var(--ink)!important}
+body .purchase-pill:has(input:checked){border-color:var(--c10)!important;background:var(--c30b)!important}
+body .chip{color:var(--ink)!important;border-color:var(--c30line)!important}
+body .chip.active,body .chip[aria-pressed="true"],body .chip.is-active{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+body .cart-badge{background:var(--c10)!important}
