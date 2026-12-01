@@ -19,11 +19,6 @@
   }
   tick(); setInterval(tick, 60000);
 
-  /* ---- hero book (title hidden) ---- */
-  var hb = document.getElementById('heroBook');
-  hb.innerHTML = SP.bookHTML('') + '<div class="floor"></div><p class="cap">Sprayed edges on the special edition. Title revealed on ship day.</p>';
-  SP.setBook(hb, { title: 'Title hidden', sub: 'This month', cover: '#A9C9A4', spray: true, foil: false, e1: '#F29AB6', e2: '#B8A4E3', depth: 44, rib: '#B3264B' });
-
   /* ---- trope shelf ---- */
   var T = [
     ['enemies-to-lovers', 'Enemies to lovers', 'They start by insulting each other in a lift. It ends with one of them rewriting their will.', ['The Rival Clause', 'Salt and Spite'], 4],
@@ -59,9 +54,9 @@
   var col = (S.collections || []).filter(function (c) { return c.id === cid; })[0];
   var list = (S.products || []).filter(function (p) { return !col || p.collection === col.id; });
   document.getElementById('rangeNote').innerHTML = col ? 'Showing ' + esc(col.name) + ' (' + list.length + '). <a href="designs/c-spines/index.html#range">Show everything</a>' : 'Everything we sell, ' + list.length + ' things.';
-  document.getElementById('plist').innerHTML = list.map(function (p, i) {
+  document.getElementById('plist').innerHTML = list.map(function (p) {
     var ci = (S.collections || []).map(function (c) { return c.id; }).indexOf(p.collection);
-    return '<li><a class="prow" href="designs/c-spines/product.html?id=' + encodeURIComponent(p.id) + '" style="--c:' + SP.pal(ci + 1).c + '"><i aria-hidden="true"></i><span><strong>' + esc(SP.clean(p.name)) + '</strong><span class="d">' + esc(p.short) + '</span></span><span class="pr">' + (p.options.length || p.subscription ? 'from ' : '') + formatAUD(p.price) + '</span></a></li>';
+    return '<li><a class="pcard" href="designs/c-spines/product.html?id=' + encodeURIComponent(p.id) + '" style="--c:' + SP.pal(ci + 1).c + '"><span class="ph"><img src="' + esc(p.images[0]) + '" alt="" width="400" height="400" loading="lazy"></span><strong>' + esc(SP.clean(p.name)) + '</strong><span class="pr">' + (p.options.length || p.subscription ? 'from ' : '') + formatAUD(p.price) + '</span></a></li>';
   }).join('');
   if (col) { var r = document.getElementById('range'); if (r && !location.hash) r.scrollIntoView(); }
 })();

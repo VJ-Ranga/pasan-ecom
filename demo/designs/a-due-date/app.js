@@ -74,7 +74,45 @@
     var coll = (S.collections || []).filter(function (c) { return c.id === p.collection; })[0];
     return '<a class="ic" href="' + DIR + 'product.html?id=' + encodeURIComponent(p.id) + '" data-tab="' + esc(coll ? coll.name : 'Catalogue') + '"><span class="no">' + window.DueDate.callNo(p) + '</span><h3>' + esc(strip(p.name)) + '</h3>' +
       (photo ? '<span class="ph"><img src="' + esc(p.images[0]) + '" alt="" width="360" height="240" loading="lazy"></span>' : '') +
-      '<span class="pr"><span>' + (p.subscription ? 'from ' : '') + 'A$' + p.price.toFixed(2) + '</span><span>Borrow</span></span></a>';
+      '<span class="pr"><span>' + (p.subscription ? 'from ' : '') + 'A$' + p.price.toFixed(2) + '</span><span>View</span></span></a>';
+  };
+
+  /* ---------- shared blocks (home + product) ---------- */
+  var DD = window.DueDate;
+  DD.stars = function (n) {
+    var r = Math.round(n), t = '';
+    for (var i = 1; i <= 5; i++) t += i <= r ? '\u2605' : '\u2606';
+    return '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + t + '</span>';
+  };
+  DD.REVIEWS = [
+    ['Jess M.', 'Fitzroy VIC', 'The Lighthouse Keeper\'s Rival', 'Cried on the 86 tram, no regrets. The chai was better than the one I make at home, which I resent.', 5],
+    ['Priya S.', 'Parramatta NSW', 'Salt and Second Chances', 'I ticked spice 3 and got spice 3. Finally a shop that reads the form.', 5],
+    ['Hannah T.', 'Fremantle WA', 'A Cold Case for Mrs Pettigrew', 'Named the culprit by page 90, was wrong, was thrilled. The tabs in the annotation kit got a workout.', 5],
+    ['Mel K.', 'Hobart TAS', 'The Thorn Between Crowns', 'Sprayed edges. I gasped out loud in the lounge room. I am thirty-four.', 5]
+  ];
+  DD.reviewsHTML = function (list) {
+    return list.map(function (r) {
+      return '<article class="cm"><div class="meta">' + esc(r[0]) + '<span>' + esc(r[1]) + '</span>' + DD.stars(r[4]) + '</div><div><cite>' + esc(r[2]) + '</cite><p>' + esc(r[3]) + '</p></div></article>';
+    }).join('');
+  };
+  DD.howHTML = function () {
+    var st = [['Choose', 'Pick your book style and your drink. Not sure? Tick "Surprise me".'], ['We pack', 'We pick the book, pack it with the drink and a handwritten note, and post it on the 28th.'], ['It arrives', 'It lands by the end of the month. Skip, pause or cancel any time before the 20th.']];
+    return '<ol class="how">' + st.map(function (x, i) { return '<li><span class="lab">Step ' + (i + 1) + '</span><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('') + '</ol>';
+  };
+  DD.deliveryHTML = function () {
+    var r = (S.shipping && S.shipping.rates) || { standardMetro: 9.95, standardRegional: 12.95 };
+    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on monthly and prepaid plans.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
+  };
+  DD.faqHTML = function () {
+    var q = [
+      ['What is in a box?', 'One brand-new book in your style and format, a drink (coffee, tea or hot chocolate), a small sweet treat, a bookmark and a handwritten note. Extras like the annotation kit are optional.'],
+      ['Can I choose the book?', 'You choose the style, tropes, spice level and what to avoid, and we choose the actual book so it stays a surprise. Add titles you have read and we will skip them.'],
+      ['Can I skip, pause or cancel?', 'Yes. Skip, pause or cancel any month before the 20th from your account. No fee and no phone call. Prepaid plans do not renew on their own.'],
+      ['How long does delivery take?', 'We post on the 28th. Australia Post then takes 2 to 6 business days, depending on where you live.'],
+      ['What if I have already read it?', 'List your read books or paste your StoryGraph or Goodreads link when you personalise your box. If a repeat still slips through, message us and we will swap it.'],
+      ['Can I send it as a gift?', 'Yes. Open "Make it a gift" on the box page, add their name, a note and a send date. You can also buy 3, 6 or 12 months prepaid.']
+    ];
+    return '<div class="faq">' + q.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('') + '</div>';
   };
 
   if (page !== 'home') return;
@@ -123,14 +161,9 @@
   }).join('');
 
   /* comments */
-  var rv = [
-    ['Jess M.', 'Fitzroy VIC', 'The Lighthouse Keeper\'s Rival', 'Cried on the 86 tram, no regrets. The chai was better than the one I make at home, which I resent.'],
-    ['Priya S.', 'Parramatta NSW', 'Salt and Second Chances', 'I ticked spice 3 and got spice 3. Finally a shop that reads the form.'],
-    ['Hannah T.', 'Fremantle WA', 'A Cold Case for Mrs Pettigrew', 'Named the culprit by page 90, was wrong, was thrilled. The tabs in the annotation kit got a workout.'],
-    ['Mel K.', 'Hobart TAS', 'The Thorn Between Crowns', 'Sprayed edges. I gasped out loud in the lounge room. I am thirty-four.']
-  ];
   var cm = document.getElementById('comments');
-  if (cm) cm.innerHTML = rv.map(function (r, i) {
-    return '<article class="cm"><div class="meta">' + esc(r[0]) + '<span>' + esc(r[1]) + '</span><span>5 out of 5</span></div><div><cite>' + esc(r[2]) + '</cite><p>' + esc(r[3]) + '</p></div></article>';
-  }).join('');
+  if (cm) cm.innerHTML = DD.reviewsHTML(DD.REVIEWS);
+  var hm = document.getElementById('howMount'); if (hm) hm.innerHTML = DD.howHTML();
+  var dm = document.getElementById('deliveryMount'); if (dm) dm.insertAdjacentHTML('beforeend', DD.deliveryHTML());
+  var fm = document.getElementById('faqMount'); if (fm) fm.insertAdjacentHTML('beforeend', DD.faqHTML());
 })();

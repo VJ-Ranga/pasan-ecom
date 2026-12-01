@@ -19,26 +19,27 @@
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <span class="hl">Book and brew subscription, Australia</span>
+      <span class="hl">Book and drink box, posted Australia-wide</span>
       <h1 id="h1">One paperback, one warm drink, <u>posted on the 28th.</u></h1>
-      <p class="lead">Tell us what you like to read and what you like to sip. We choose the book, pack it with the drink and a note, and post it. You can skip a month any time. You'll never owe us a late fee.</p>
-      <a class="btn" href="designs/a-due-date/product.html?id=book-brew-box">Fill in a request slip</a>
-      <p class="fine">Box from A$59.95, postage free on subscriptions. One-off boxes from A$9.95 postage.</p>
+      <p class="lead">A monthly book + drink box, A$59.95, or subscribe and save. You tell us what you like to read and sip, we choose the book, pack it and post it. Skip a month any time.</p>
+      <p class="cta-row"><a class="btn big" href="designs/a-due-date/product.html?id=book-brew-box">Build your box</a><a class="btn alt" href="designs/a-due-date/product.html?id=book-brew-box#gift">Gift a box</a></p>
+      <p class="fine">One-time A$59.95 plus postage from A$9.95. Subscribe from A$47.42 a box with free postage.</p>
     </div>
     <div class="slot" aria-label="This month's check-out card">
       <div class="co">
-        <div class="top"><span>Check-out card</span><span id="hNo">No. 00</span></div>
+        <div class="top"><span>This month's box</span><span id="hNo">No. 00</span></div>
         <h2>Hot Weather, Slow Burn</h2>
         <dl>
           <dt>Month</dt><dd id="hMonth">December</dd>
           <dt>Book</dt><dd>Small town, a borrowed ute, one very old grudge.</dd>
           <dt>Drink</dt><dd>Something with cardamom. Hot or iced, your call.</dd>
           <dt>Tucked in</dt><dd>A pressed-flower bookmark. A biscuit.</dd>
-          <dt>Heat</dt><dd>2 of 5. Cosy pick is closed door.</dd>
+          <dt>Spice</dt><dd>2 of 5 (a bit of heat). Closed door if you'd rather. 1 is fade to black, 5 is very steamy.</dd>
         </dl>
       </div>
       <div class="front"><span class="lbl">Property of the<br>Chapter &amp; Cup<br>lending library</span><span class="no" id="slotNo">BOX 00</span></div>
       <div class="due-stamp" aria-hidden="true"><small>Order by</small><strong id="hDue">20</strong><em id="hShip">SHIPS 28</em></div>
+      <figure class="polaroid"><img src="assets/img/stock/gift-4.jpg" alt="A wrapped gift box with a ribbon, like the one we post" width="300" height="220"><figcaption>A box, packed. (Stock photo until we shoot our own.)</figcaption></figure>
     </div>
   </div>
   <div class="due-band" id="due">
@@ -49,10 +50,18 @@
   </div>
 </section>
 
-<section class="s" aria-labelledby="past-h">
+<section class="s tight" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="s-head"><span class="lab">Previously borrowed</span><h2 id="past-h">The last four boxes</h2><p>Every title is spoiler-free in the lead-up and fair game after.</p></div>
-    <table class="ledger"><thead><tr><th scope="col">Out</th><th scope="col">Title</th><th scope="col">In the cup</th><th scope="col">Notes</th></tr></thead><tbody id="pastRows"></tbody></table>
+    <div class="s-head"><span class="lab">How it works</span><h2 id="how-h">Three steps, no forms to sign</h2></div>
+    <div id="howMount"></div>
+  </div>
+</section>
+
+<section class="s shelf" aria-labelledby="cat-h">
+  <div class="wrap">
+    <div class="s-head"><span class="lab">Shop the range</span><h2 id="cat-h">Boxes, bundles and little extras</h2><p>Photos are stock for now. Every price is in AUD, GST included.</p></div>
+    <div class="cat" id="cat"></div>
+    <p class="more"><a class="btn alt" href="shop.html">See everything in the shop</a></p>
   </div>
 </section>
 
@@ -62,10 +71,10 @@
       <span class="lab">What's inside</span>
       <h2 id="in-h" style="margin:8px 0 18px">About A$65 of stuff for A$59.95</h2>
       <p>The book is a brand-new copy in the format you ask for, not a remainder or a surprise second-hand. Prices on the right are what each thing costs on its own at a normal shop.</p>
-      <p>Annotation kit (tabs, a pen that won't bleed, highlighters) is a A$12 extra you can tick on the slip.</p>
+      <p>The annotation kit (tabs, a pen that won't bleed, highlighters) is a A$12 extra you can tick when you build your box.</p>
     </div>
     <div class="slipbox" role="group" aria-labelledby="slip-h">
-      <h3 id="slip-h">Accession slip &middot; Box contents (A$)</h3>
+      <h3 id="slip-h">Box contents (A$)</h3>
       <ul id="insideList"></ul>
       <div class="tot"><span>Bought separately</span><span id="insTot">A$0.00</span></div>
       <div class="tot big"><span>Your box</span><span id="insPrice">A$59.95</span></div>
@@ -74,11 +83,34 @@
   </div>
 </section>
 
-<section class="s shelf" aria-labelledby="cat-h">
+<section class="s tight" aria-labelledby="r-h" style="background:var(--card);border-top:2px solid var(--plum);border-bottom:2px solid var(--plum)">
   <div class="wrap">
-    <div class="s-head"><span class="lab">The catalogue</span><h2 id="cat-h">What else is on the shelf</h2></div>
-    <div class="cat" id="cat"></div>
-    <p class="more"><a class="btn alt" href="shop.html">Browse the full catalogue</a></p>
+    <div class="s-head"><span class="lab">Returned with comments</span><h2 id="r-h">What readers wrote on the back</h2></div>
+    <div class="comments" id="comments"></div>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="g-h" id="gift">
+  <div class="wrap giftcard">
+    <div>
+      <span class="lab">Gifts</span>
+      <h2 id="g-h" style="margin:8px 0 14px">Gift a box, or a 3, 6 or 12 month subscription</h2>
+      <p>Pick the book style and drink for them (or tick "Surprise me"), add a handwritten note and a send date. We pack it and post it straight to them. Prepaid plans are a single payment and don't renew on their own.</p>
+      <p><a class="btn" href="designs/a-due-date/product.html?id=book-brew-box#gift">Gift a box</a> <a class="btn alt" href="designs/a-due-date/product.html?id=gift-card">Or a gift card</a></p>
+    </div>
+    <ul class="giftlist">
+      <li><span>One box</span><span>A$59.95</span></li>
+      <li><span>3 months prepaid</span><span>A$159</span></li>
+      <li><span>6 months prepaid</span><span>A$299</span></li>
+      <li><span>12 months prepaid</span><span>A$569</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="past-h">
+  <div class="wrap">
+    <div class="s-head"><span class="lab">Previously borrowed</span><h2 id="past-h">The last four boxes</h2><p>Every title is spoiler-free in the lead-up and fair game after.</p></div>
+    <table class="ledger"><thead><tr><th scope="col">Out</th><th scope="col">Title</th><th scope="col">In the cup</th><th scope="col">Notes</th></tr></thead><tbody id="pastRows"></tbody></table>
   </div>
 </section>
 
@@ -96,14 +128,7 @@
   </div>
 </section>
 
-<section class="s tight" aria-labelledby="r-h" style="background:var(--card);border-top:2px solid var(--plum);border-bottom:2px solid var(--plum)">
-  <div class="wrap">
-    <div class="s-head"><span class="lab">Returned with comments</span><h2 id="r-h">What readers wrote on the back</h2></div>
-    <div class="comments" id="comments"></div>
-  </div>
-</section>
-
-<section class="s" aria-labelledby="t-h">
+<section class="s tight" aria-labelledby="t-h">
   <div class="wrap two">
     <div class="club">
       <span class="lab">Book club</span>
@@ -111,7 +136,7 @@
       <p>We talk about the latest box for an hour on the first Sunday of the month at 4pm AEST. Bring a cup and an opinion. Nobody has to have finished, and spoilers get a short warning first.</p>
     </div>
     <div>
-      <span class="lab">Loan terms</span>
+      <span class="lab">Skip, pause, cancel</span>
       <dl class="terms" style="margin-top:12px">
         <div><dt>Skip</dt><dd>Up to 5 days before we pack. One click in your account.</dd></div>
         <div><dt>Pause</dt><dd>As long as you like. Nothing is charged while paused.</dd></div>
@@ -120,6 +145,13 @@
         <div><dt>Tax</dt><dd>GST is already in the price.</dd></div>
       </dl>
     </div>
+  </div>
+</section>
+
+<section class="s shelf" aria-labelledby="d-h">
+  <div class="wrap two">
+    <div id="deliveryMount"><span class="lab">Delivery and postage</span><h2 id="d-h" style="margin:8px 0 14px">When it arrives</h2></div>
+    <div id="faqMount"><span class="lab">Questions</span><h2 style="margin:8px 0 14px">Quick answers</h2></div>
   </div>
 </section>
 
