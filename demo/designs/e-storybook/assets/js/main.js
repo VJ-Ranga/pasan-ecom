@@ -264,7 +264,7 @@
       tt.addEventListener('click', function () {
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-        var target = document.querySelector('a[href="#main"], header a, a'); if (target) target.focus({ preventScroll: true });
+        var target = document.querySelector('.eh-logo'); if (target) target.focus({ preventScroll: true });
       });
       document.body.appendChild(tt);
       var onTT = function () { tt.hidden = window.scrollY < 600; };

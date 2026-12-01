@@ -86,3 +86,16 @@ body .addon-choice input{accent-color:var(--c10)}
 /* one border only: the inner text of each option had its own rounded border from an old theme */
 body .choice-pill span{border:0!important;border-radius:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 body .choice-pill:has(input:checked) span{color:#fff!important}
+
+/* purchase options: one box only, readable text (the inner span had its own bordered pink box) */
+body .purchase-pill span{border:0!important;background:none!important;padding:0!important;border-radius:0!important;color:var(--ink)!important;box-shadow:none!important}
+body .purchase-pill span strong{color:var(--ink-soft)!important;font-weight:400!important}
+body .purchase-pill{border:1px solid var(--c30line)!important;background:#fff!important;padding:16px 44px 16px 18px!important}
+body .purchase-pill:has(input:checked){border:2px solid var(--c10)!important;background:var(--c30b)!important;padding:15px 43px 15px 17px!important}
+/* no leftover offset "page edge" shadows */
+body .pd-qty,body .pd-sticky{box-shadow:none!important}
+body .pd-qty{background:#fff!important}
+/* breathing room between option groups */
+body .pd-group{padding:20px 0 12px!important;margin:0 0 4px!important}
+body .pd-group legend{margin-bottom:14px!important}
+body .addon-list,body .purchase-pills{gap:10px!important}
