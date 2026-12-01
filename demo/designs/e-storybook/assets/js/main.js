@@ -362,6 +362,9 @@
 
   function init() {
     renderHeader(); renderFooter(); updateBadge(); bindNewsletter(); initReveal(); initCartDrawer();
+    /* real header height for sticky bars/columns (var --hdr-h) */
+    var setH = function () { var h = document.querySelector('.site-header'); if (h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight + 'px'); };
+    setH(); window.addEventListener('load', setH); window.addEventListener('resize', setH);
     // keep badge in sync across tabs
     window.addEventListener('storage', function (e) { if (e.key === KEY) { memory = null; updateBadge(); } });
   }

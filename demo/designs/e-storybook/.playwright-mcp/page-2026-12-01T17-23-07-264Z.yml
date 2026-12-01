@@ -1,0 +1,232 @@
+- generic [active] [ref=f36e1]:
+  - generic [ref=f36e2]:
+    - region "Shop information" [ref=f36e3]:
+      - generic [ref=f36e4]:
+        - generic [ref=f36e5]:
+          - generic [ref=f36e6]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f36e7]: 
+          - generic [ref=f36e8]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f36e9]: 
+          - generic [ref=f36e10]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f36e11]: 
+          - generic [ref=f36e12]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f36e13]: 
+        - generic [aria-hidden] [ref=f36e14]:
+          - generic [ref=f36e15]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f36e16]: 
+          - generic [ref=f36e17]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f36e18]: 
+          - generic [ref=f36e19]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f36e20]: 
+          - generic [ref=f36e21]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f36e22]: 
+    - banner [ref=f36e23]:
+      - generic [ref=f36e24]:
+        - generic [ref=f36e25]:
+          - button "Open menu" [ref=f36e26] [cursor=pointer]:
+            - generic [ref=f36e27]: 
+          - button [ref=f36e28] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f36e29]: 
+        - link "Chapter & Cup home" [ref=f36e30] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f36e31]: Chapter & Cup
+          - generic [ref=f36e32]: bookish bundles
+        - generic [ref=f36e33]:
+          - text: 
+          - link "Cart" [ref=f36e34] [cursor=pointer]:
+            - /url: cart.html
+            - generic [aria-hidden] [ref=f36e35]: 
+            - generic [ref=f36e36]: "3"
+      - text: 
+    - text:  
+  - main [ref=f36e37]:
+    - generic [ref=f36e39]:
+      - navigation "Breadcrumb" [ref=f36e40]:
+        - link "Home" [ref=f36e41] [cursor=pointer]:
+          - /url: index.html
+        - generic [aria-hidden] [ref=f36e42]: /
+        - generic [ref=f36e43]: About us
+      - paragraph [ref=f36e44]: our story
+      - heading "About Bookish Bundles" [level=1] [ref=f36e45]
+      - paragraph [ref=f36e46]: "A small Australian shop with one idea: a book, a warm drink and an hour away from the screen."
+    - generic [ref=f36e48]:
+      - img "Bookish Bundles wrapped and ready to post" [ref=f36e50]
+      - generic [ref=f36e51]:
+        - paragraph [ref=f36e52]: our story
+        - heading "Hi, I’m [Founder name]" [level=1] [ref=f36e53]
+        - paragraph [ref=f36e54]: I started Bookish Bundles because I missed reading for the joy of it. Between emails and endless scrolling, a whole evening with a book had become a rare treat.
+        - paragraph [ref=f36e55]: So I wrapped a mystery book, a favourite drink and a few cosy things in a box, gave it to a friend, and she read all weekend. Now we do the same for readers all over Australia.
+        - link "Shop bundles" [ref=f36e56] [cursor=pointer]:
+          - /url: shop.html
+    - generic [ref=f36e57]:
+      - generic [ref=f36e58]:
+        - paragraph [ref=f36e59]: why we do it
+        - heading "Less screen time, more slow reading" [level=2] [ref=f36e60]
+      - paragraph [ref=f36e62]: "We believe in the slow reading hour: phone in another room, a hot drink in your hands and a story you cannot guess. Every bundle is built to make that hour feel like a gift to yourself, or to someone you love."
+    - generic [ref=f36e63]:
+      - generic [ref=f36e64]:
+        - paragraph [ref=f36e65]: what we care about
+        - heading "Our values" [level=2] [ref=f36e66]
+      - generic [ref=f36e67]:
+        - generic [ref=f36e68]:
+          - generic [aria-hidden] [ref=f36e69]: 
+          - heading "Made with care" [level=3] [ref=f36e70]
+          - paragraph [ref=f36e71]: Every bundle is hand-wrapped in Australia, with a note of love tucked inside.
+        - generic [ref=f36e72]:
+          - generic [aria-hidden] [ref=f36e73]: 
+          - heading "Reading for joy" [level=3] [ref=f36e74]
+          - paragraph [ref=f36e75]: No pressure, no homework. Just a good story and the time to enjoy it.
+        - generic [ref=f36e76]:
+          - generic [aria-hidden] [ref=f36e77]: 
+          - heading "Fair and friendly" [level=3] [ref=f36e78]
+          - paragraph [ref=f36e79]: Simple pricing, fair postage, and easy skips or cancels.
+    - generic [ref=f36e80]:
+      - generic [ref=f36e81]:
+        - paragraph [ref=f36e82]: behind the ribbon
+        - heading "How bundles are packed" [level=2] [ref=f36e83]
+      - generic [ref=f36e84]:
+        - img "A packed Bookish Bundle" [ref=f36e85]
+        - img "A packed Bookish Bundle" [ref=f36e86]
+        - img "A packed Bookish Bundle" [ref=f36e87]
+        - img "A packed Bookish Bundle" [ref=f36e88]
+      - paragraph [ref=f36e90]: We pick your book, wrap it so the title stays secret, add your drink and the matching merch, then tie it all up and post it by the 28th.
+    - generic [ref=f36e91]:
+      - generic [ref=f36e92]:
+        - paragraph [ref=f36e93]: happy readers
+        - heading "What our readers say" [level=2] [ref=f36e94]
+      - generic [ref=f36e95]:
+        - figure "Jess M. · Fitzroy, VIC Just One More Chapter Bundle" [ref=f36e96]:
+          - generic [aria-hidden] [ref=f36e97]:
+            - generic [ref=f36e98]: 
+            - generic [ref=f36e99]: 
+            - generic [ref=f36e100]: 
+            - generic [ref=f36e101]: 
+            - generic [ref=f36e102]: 
+          - blockquote [ref=f36e103]: “Picked romance and tea. The Just One More Chapter Bundle was wrapped so prettily and the sweatshirt is already my favourite.”
+          - generic [ref=f36e104]:
+            - strong [ref=f36e105]: Jess M.
+            - text: · Fitzroy, VIC
+            - link "Just One More Chapter Bundle" [ref=f36e106] [cursor=pointer]:
+              - /url: product.html?id=just-one-more-chapter
+        - figure "Mia T. · Newtown, NSW Christmas Bookworm Bundle" [ref=f36e107]:
+          - generic [aria-hidden] [ref=f36e108]:
+            - generic [ref=f36e109]: 
+            - generic [ref=f36e110]: 
+            - generic [ref=f36e111]: 
+            - generic [ref=f36e112]: 
+            - generic [ref=f36e113]: 
+          - blockquote [ref=f36e114]: “Gifted the Christmas Bookworm Bundle to my sister and she loved it. Arrived in three days.”
+          - generic [ref=f36e115]:
+            - strong [ref=f36e116]: Mia T.
+            - text: · Newtown, NSW
+            - link "Christmas Bookworm Bundle" [ref=f36e117] [cursor=pointer]:
+              - /url: product.html?id=christmas-bookworm
+        - figure "Sophie N. · New Farm, QLD Beach Read & Iced Latte Bundle" [ref=f36e118]:
+          - generic [aria-hidden] [ref=f36e119]:
+            - generic [ref=f36e120]: 
+            - generic [ref=f36e121]: 
+            - generic [ref=f36e122]: 
+            - generic [ref=f36e123]: 
+            - generic [ref=f36e124]: 
+          - blockquote [ref=f36e125]: “The Beach Read & Iced Latte Bundle came to Bribie with me. That cup keeps drinks cold for hours.”
+          - generic [ref=f36e126]:
+            - strong [ref=f36e127]: Sophie N.
+            - text: · New Farm, QLD
+            - link "Beach Read & Iced Latte Bundle" [ref=f36e128] [cursor=pointer]:
+              - /url: product.html?id=beach-read-iced-latte
+    - generic [ref=f36e129]:
+      - generic [ref=f36e130]:
+        - paragraph [ref=f36e131]: join us
+        - heading "Find your next favourite read" [level=2] [ref=f36e132]
+      - paragraph [ref=f36e133]: Pick a bundle and let us surprise you.
+      - generic [ref=f36e134]:
+        - link "Shop bundles" [ref=f36e135] [cursor=pointer]:
+          - /url: shop.html
+        - link "How it works" [ref=f36e136] [cursor=pointer]:
+          - /url: how-it-works.html
+  - contentinfo [ref=f36e138]:
+    - generic [ref=f36e139]:
+      - generic [ref=f36e140]:
+        - generic [aria-hidden] [ref=f36e141]: 
+        - generic [ref=f36e142]: Posted Australia-wide with Australia Post
+      - generic [ref=f36e143]:
+        - generic [aria-hidden] [ref=f36e144]: 
+        - generic [ref=f36e145]: Hand-wrapped in Australia
+      - generic [ref=f36e146]:
+        - generic [aria-hidden] [ref=f36e147]: 
+        - generic [ref=f36e148]: Pay in 4 with Afterpay
+      - generic [ref=f36e149]:
+        - generic [aria-hidden] [ref=f36e150]: 
+        - generic [ref=f36e151]: Skip or cancel before the 20th
+    - generic [ref=f36e152]:
+      - generic [ref=f36e153]:
+        - link "Chapter & Cup bookish bundles" [ref=f36e154] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f36e155]: Chapter & Cup
+          - generic [ref=f36e156]: bookish bundles
+        - paragraph [ref=f36e157]: A wrapped blind-date book, a drink you love and cosy little extras, posted Australia-wide. One-off or every month.
+        - generic [ref=f36e158]:
+          - link "Instagram" [ref=f36e159] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f36e160]: 
+          - link "Facebook" [ref=f36e161] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f36e162]: 
+          - link "TikTok" [ref=f36e163] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f36e164]: 
+          - link "Pinterest" [ref=f36e165] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f36e166]: 
+      - generic [ref=f36e167]:
+        - heading "Shop" [level=4] [ref=f36e168]
+        - list [ref=f36e169]:
+          - listitem [ref=f36e170]:
+            - link "All bundles" [ref=f36e171] [cursor=pointer]:
+              - /url: shop.html
+          - listitem [ref=f36e172]:
+            - link "Christmas" [ref=f36e173] [cursor=pointer]:
+              - /url: shop.html?season=christmas
+          - listitem [ref=f36e174]:
+            - link "Summer Reads" [ref=f36e175] [cursor=pointer]:
+              - /url: shop.html?season=summer
+          - listitem [ref=f36e176]:
+            - link "Everyday Favourites" [ref=f36e177] [cursor=pointer]:
+              - /url: shop.html?season=everyday
+      - generic [ref=f36e178]:
+        - heading "Help" [level=4] [ref=f36e179]
+        - list [ref=f36e180]:
+          - listitem [ref=f36e181]:
+            - link "How it works" [ref=f36e182] [cursor=pointer]:
+              - /url: how-it-works.html
+          - listitem [ref=f36e183]:
+            - link "FAQ" [ref=f36e184] [cursor=pointer]:
+              - /url: faq.html
+          - listitem [ref=f36e185]:
+            - link "Contact us" [ref=f36e186] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=f36e187]:
+            - link "My account" [ref=f36e188] [cursor=pointer]:
+              - /url: account.html
+          - listitem [ref=f36e189]:
+            - link "About us" [ref=f36e190] [cursor=pointer]:
+              - /url: about.html
+      - generic [ref=f36e191]:
+        - heading "Get 10% off" [level=4] [ref=f36e192]
+        - paragraph [ref=f36e193]: New bundles, reading lists and the odd giveaway.
+        - generic [ref=f36e194]:
+          - generic [ref=f36e195]: Email address
+          - textbox "Email address" [ref=f36e196]:
+            - /placeholder: Your email
+          - button "Join" [ref=f36e197] [cursor=pointer]
+    - generic [ref=f36e198]:
+      - generic [ref=f36e199]: © 2026 Chapter & Cup · Prices in AUD incl. GST · ABN 00 000 000 000 (placeholder)
+      - generic "Accepted payment methods" [ref=f36e200]:
+        - generic [ref=f36e201]: Visa
+        - generic [ref=f36e202]: Mastercard
+        - generic [ref=f36e203]: Amex
+        - generic [ref=f36e204]: PayPal
+        - generic [ref=f36e205]: Apple Pay
+        - generic [ref=f36e206]: Afterpay
+        - generic [ref=f36e207]: Zip
+      - generic [ref=f36e208]: Demo site · no real orders

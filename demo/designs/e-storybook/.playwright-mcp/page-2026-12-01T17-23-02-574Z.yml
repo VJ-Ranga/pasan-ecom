@@ -1,0 +1,444 @@
+- generic [active] [ref=f29e1]:
+  - generic [ref=f29e2]:
+    - region "Shop information" [ref=f29e3]:
+      - generic [ref=f29e4]:
+        - generic [ref=f29e5]:
+          - generic [ref=f29e6]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f29e7]: 
+          - generic [ref=f29e8]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f29e9]: 
+          - generic [ref=f29e10]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f29e11]: 
+          - generic [ref=f29e12]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f29e13]: 
+        - generic [aria-hidden] [ref=f29e14]:
+          - generic [ref=f29e15]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f29e16]: 
+          - generic [ref=f29e17]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f29e18]: 
+          - generic [ref=f29e19]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f29e20]: 
+          - generic [ref=f29e21]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f29e22]: 
+    - banner [ref=f29e23]:
+      - generic [ref=f29e24]:
+        - generic [ref=f29e25]:
+          - button "Open menu" [ref=f29e26] [cursor=pointer]:
+            - generic [ref=f29e27]: 
+          - button [ref=f29e28] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f29e29]: 
+        - link "Chapter & Cup home" [ref=f29e30] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f29e31]: Chapter & Cup
+          - generic [ref=f29e32]: bookish bundles
+        - generic [ref=f29e33]:
+          - text: 
+          - link "Cart" [ref=f29e34] [cursor=pointer]:
+            - /url: cart.html
+            - generic [aria-hidden] [ref=f29e35]: 
+            - generic [ref=f29e36]: "3"
+      - text: 
+    - text:  
+  - main [ref=f29e37]:
+    - generic [ref=f29e38]:
+      - navigation "Breadcrumb" [ref=f29e39]:
+        - link "Home" [ref=f29e40] [cursor=pointer]:
+          - /url: index.html
+        - generic [aria-hidden] [ref=f29e41]: 
+        - link "Shop" [ref=f29e42] [cursor=pointer]:
+          - /url: shop.html
+        - generic [aria-hidden] [ref=f29e43]: 
+        - generic [ref=f29e44]: Romance Era Bundle
+      - generic [ref=f29e46]:
+        - generic [ref=f29e48]:
+          - img "Romance Era Bundle" [ref=f29e49]
+          - generic [ref=f29e50]:
+            - button "View image 1" [ref=f29e51] [cursor=pointer]
+            - button "View image 2" [ref=f29e52] [cursor=pointer]
+            - button "View image 3" [ref=f29e53] [cursor=pointer]
+        - generic [ref=f29e54]:
+          - generic [ref=f29e55]: Bookish Bundle
+          - heading "Romance Era Bundle 💕" [level=1] [ref=f29e56]
+          - generic [ref=f29e57]: ★★★★★ (88 reviews)
+          - paragraph [ref=f29e58]: A$99.95
+          - paragraph [ref=f29e59]: Postage calculated at checkout.
+          - paragraph [ref=f29e60]: or 4 interest-free payments with Afterpay
+          - generic [ref=f29e61]:
+            - group "Book genre" [ref=f29e62]:
+              - generic [ref=f29e64]:
+                - generic [ref=f29e65] [cursor=pointer]:
+                  - radio "Romance" [ref=f29e66]
+                  - generic [ref=f29e67]: Romance
+                - generic [ref=f29e68] [cursor=pointer]:
+                  - radio "Dark Romance" [ref=f29e69]
+                  - generic [ref=f29e70]: Dark Romance
+                - generic [ref=f29e71] [cursor=pointer]:
+                  - radio "Fantasy & Romantasy" [ref=f29e72]
+                  - generic [ref=f29e73]: Fantasy & Romantasy
+                - generic [ref=f29e74] [cursor=pointer]:
+                  - radio "Mystery / Thriller" [ref=f29e75]
+                  - generic [ref=f29e76]: Mystery / Thriller
+                - generic [ref=f29e77] [cursor=pointer]:
+                  - radio "Cosy & Feel-good" [ref=f29e78]
+                  - generic [ref=f29e79]: Cosy & Feel-good
+                - generic [ref=f29e80] [cursor=pointer]:
+                  - radio "Fiction" [ref=f29e81]
+                  - generic [ref=f29e82]: Fiction
+                - generic [ref=f29e83] [cursor=pointer]:
+                  - radio "Historical" [ref=f29e84]
+                  - generic [ref=f29e85]: Historical
+                - generic [ref=f29e86] [cursor=pointer]:
+                  - radio "Horror" [ref=f29e87]
+                  - generic [ref=f29e88]: Horror
+                - generic [ref=f29e89] [cursor=pointer]:
+                  - radio "Non-fiction" [ref=f29e90]
+                  - generic [ref=f29e91]: Non-fiction
+                - generic [ref=f29e92] [cursor=pointer]:
+                  - radio "Personal Development" [ref=f29e93]
+                  - generic [ref=f29e94]: Personal Development
+                - generic [ref=f29e95] [cursor=pointer]:
+                  - radio "True Crime" [ref=f29e96]
+                  - generic [ref=f29e97]: True Crime
+                - generic [ref=f29e98] [cursor=pointer]:
+                  - radio "Surprise me" [ref=f29e99]
+                  - generic [ref=f29e100]: Surprise me
+              - paragraph [ref=f29e101]
+            - group "Your cosy drink" [ref=f29e102]:
+              - generic [ref=f29e104]:
+                - generic [ref=f29e105] [cursor=pointer]:
+                  - radio "Hot Chocolate" [ref=f29e106]
+                  - generic [ref=f29e107]: Hot Chocolate
+                - generic [ref=f29e108] [cursor=pointer]:
+                  - radio "Black Coffee" [ref=f29e109]
+                  - generic [ref=f29e110]: Black Coffee
+                - generic [ref=f29e111] [cursor=pointer]:
+                  - radio "Flavoured Coffee" [ref=f29e112]
+                  - generic [ref=f29e113]: Flavoured Coffee
+                - generic [ref=f29e114] [cursor=pointer]:
+                  - radio "Tea" [ref=f29e115]
+                  - generic [ref=f29e116]: Tea
+                - generic [ref=f29e117] [cursor=pointer]:
+                  - radio "Surprise me" [ref=f29e118]
+                  - generic [ref=f29e119]: Surprise me
+              - paragraph [ref=f29e120]
+            - group "Size" [ref=f29e121]:
+              - generic [ref=f29e123]:
+                - generic [ref=f29e124] [cursor=pointer]:
+                  - radio "S" [ref=f29e125]
+                  - generic [ref=f29e126]: S
+                - generic [ref=f29e127] [cursor=pointer]:
+                  - radio "M" [ref=f29e128]
+                  - generic [ref=f29e129]: M
+                - generic [ref=f29e130] [cursor=pointer]:
+                  - radio "L" [ref=f29e131]
+                  - generic [ref=f29e132]: L
+                - generic [ref=f29e133] [cursor=pointer]:
+                  - radio "XL" [ref=f29e134]
+                  - generic [ref=f29e135]: XL
+                - generic [ref=f29e136] [cursor=pointer]:
+                  - radio "2XL" [ref=f29e137]
+                  - generic [ref=f29e138]: 2XL
+                - generic [ref=f29e139] [cursor=pointer]:
+                  - radio "3XL" [ref=f29e140]
+                  - generic [ref=f29e141]: 3XL
+              - paragraph [ref=f29e142]
+            - group "Add-ons" [ref=f29e143]:
+              - generic [ref=f29e145]:
+                - generic [ref=f29e146] [cursor=pointer]:
+                  - checkbox "Annotation kit +A$12.00" [ref=f29e147]
+                  - generic [ref=f29e148]: Annotation kit
+                  - strong [ref=f29e149]: +A$12.00
+                - generic [ref=f29e150] [cursor=pointer]:
+                  - checkbox "Soy candle +A$14.00" [ref=f29e151]
+                  - generic [ref=f29e152]: Soy candle
+                  - strong [ref=f29e153]: +A$14.00
+                - generic [ref=f29e154] [cursor=pointer]:
+                  - checkbox "Gift wrap & note +A$5.00" [ref=f29e155]
+                  - generic [ref=f29e156]: Gift wrap & note
+                  - strong [ref=f29e157]: +A$5.00
+            - group "How would you like it?" [ref=f29e158]:
+              - generic [ref=f29e160]:
+                - generic [ref=f29e161] [cursor=pointer]:
+                  - radio "One-time purchase A$99.95 + postage ✓" [checked] [ref=f29e162]
+                  - generic [ref=f29e163]:
+                    - text: One-time purchase
+                    - strong [ref=f29e164]: A$99.95 + postage
+                  - text: ✓
+                - generic [ref=f29e165] [cursor=pointer]:
+                  - radio "Subscribe & save Save up to 15% · postage applies to each box" [ref=f29e166]
+                  - generic [ref=f29e167]:
+                    - text: Subscribe & save
+                    - strong [ref=f29e168]: Save up to 15% · postage applies to each box
+            - generic [ref=f29e169]:
+              - generic [ref=f29e170]: Total
+              - strong [ref=f29e171]: A$99.95
+              - generic [ref=f29e172]: incl. GST
+            - generic [ref=f29e173]:
+              - button "Decrease quantity" [ref=f29e174] [cursor=pointer]: −
+              - status [ref=f29e175]: "1"
+              - button "Increase quantity" [ref=f29e176] [cursor=pointer]: +
+            - paragraph [ref=f29e177]
+            - button "Add to cart" [ref=f29e178] [cursor=pointer]
+            - button "Buy it now" [ref=f29e179] [cursor=pointer]
+    - generic [ref=f29e181]:
+      - generic [ref=f29e182]:
+        - paragraph [ref=f29e183]: about this bundle
+        - heading "Romance Era Bundle" [level=2] [ref=f29e184]
+        - paragraph [ref=f29e185]: For anyone currently in their romance era. A soft slogan tee, a rose and vanilla candle and a set of floral bookmarks to keep your place in the good bits.
+        - paragraph [ref=f29e186]: Choose your spice level, from none at all to very spicy, and we match the book.
+        - generic [ref=f29e187]:
+          - group [ref=f29e188]:
+            - generic "Shipping in Australia" [ref=f29e189] [cursor=pointer]:
+              - text: Shipping in Australia
+              - generic [aria-hidden] [ref=f29e190]: 
+            - paragraph [ref=f29e191]: One-time orders post from A$9.95 (metro) or A$12.95 (regional). Subscriptions pay postage on each box. Boxes post on the 28th and arrive in 2 to 6 business days with Australia Post.
+          - group [ref=f29e192]:
+            - generic "How subscriptions work" [ref=f29e193] [cursor=pointer]:
+              - text: How subscriptions work
+              - generic [aria-hidden] [ref=f29e194]: 
+          - group [ref=f29e195]:
+            - generic "Already read the book?" [ref=f29e196] [cursor=pointer]:
+              - text: Already read the book?
+              - generic [aria-hidden] [ref=f29e197]: 
+          - group [ref=f29e198]:
+            - generic "Returns" [ref=f29e199] [cursor=pointer]:
+              - text: Returns
+              - generic [aria-hidden] [ref=f29e200]: 
+      - complementary [ref=f29e201]:
+        - heading "This bundle includes" [level=3] [ref=f29e202]
+        - list [ref=f29e203]:
+          - listitem [ref=f29e204]:
+            - generic [aria-hidden] [ref=f29e205]: 
+            - text: Romance Era tee
+          - listitem [ref=f29e206]:
+            - generic [aria-hidden] [ref=f29e207]: 
+            - text: Rose and vanilla soy candle
+          - listitem [ref=f29e208]:
+            - generic [aria-hidden] [ref=f29e209]: 
+            - text: Floral bookmark set
+          - listitem [ref=f29e210]:
+            - generic [aria-hidden] [ref=f29e211]: 
+            - text: Mini annotation tabs
+          - listitem [ref=f29e212]:
+            - generic [aria-hidden] [ref=f29e213]: 
+            - text: Blind Date with a Book, wrapped
+          - listitem [ref=f29e214]:
+            - generic [aria-hidden] [ref=f29e215]: 
+            - text: Your choice of drink
+        - generic [ref=f29e216]:
+          - strong [ref=f29e217]: Make it a subscription
+          - generic [ref=f29e218]: 3, 6 or 12 months · save up to 15% · postage applies to each box
+    - generic [ref=f29e220]:
+      - generic [ref=f29e221]:
+        - paragraph [ref=f29e222]: happy readers
+        - heading "Reader reviews" [level=2] [ref=f29e223]
+      - generic [ref=f29e224]:
+        - figure "Chloe W. · Glenelg, SA Romance Era Bundle" [ref=f29e225]:
+          - generic [aria-hidden] [ref=f29e226]:
+            - generic [ref=f29e227]: 
+            - generic [ref=f29e228]: 
+            - generic [ref=f29e229]: 
+            - generic [ref=f29e230]: 
+            - generic [ref=f29e231]: 
+          - blockquote [ref=f29e232]: “Very spicy, very good, and the 18+ check was clear at checkout. Romance Era Bundle is a keeper.”
+          - generic [ref=f29e233]:
+            - strong [ref=f29e234]: Chloe W.
+            - text: · Glenelg, SA
+            - link "Romance Era Bundle" [ref=f29e235] [cursor=pointer]:
+              - /url: product.html?id=romance-era
+        - figure "Jess M. · Fitzroy, VIC Just One More Chapter Bundle" [ref=f29e236]:
+          - generic [aria-hidden] [ref=f29e237]:
+            - generic [ref=f29e238]: 
+            - generic [ref=f29e239]: 
+            - generic [ref=f29e240]: 
+            - generic [ref=f29e241]: 
+            - generic [ref=f29e242]: 
+          - blockquote [ref=f29e243]: “Picked romance and tea. The Just One More Chapter Bundle was wrapped so prettily and the sweatshirt is already my favourite.”
+          - generic [ref=f29e244]:
+            - strong [ref=f29e245]: Jess M.
+            - text: · Fitzroy, VIC
+            - link "Just One More Chapter Bundle" [ref=f29e246] [cursor=pointer]:
+              - /url: product.html?id=just-one-more-chapter
+        - figure "Mia T. · Newtown, NSW Christmas Bookworm Bundle" [ref=f29e247]:
+          - generic [aria-hidden] [ref=f29e248]:
+            - generic [ref=f29e249]: 
+            - generic [ref=f29e250]: 
+            - generic [ref=f29e251]: 
+            - generic [ref=f29e252]: 
+            - generic [ref=f29e253]: 
+          - blockquote [ref=f29e254]: “Gifted the Christmas Bookworm Bundle to my sister and she loved it. Arrived in three days.”
+          - generic [ref=f29e255]:
+            - strong [ref=f29e256]: Mia T.
+            - text: · Newtown, NSW
+            - link "Christmas Bookworm Bundle" [ref=f29e257] [cursor=pointer]:
+              - /url: product.html?id=christmas-bookworm
+    - generic [ref=f29e258]:
+      - generic [ref=f29e259]:
+        - generic [ref=f29e260]:
+          - heading "You may also like" [level=2] [ref=f29e261]
+          - paragraph [ref=f29e262]: More bundles readers are loving right now.
+        - link "View all" [ref=f29e263] [cursor=pointer]:
+          - /url: shop.html
+          - text: View all
+          - generic [aria-hidden] [ref=f29e264]: 
+      - generic [ref=f29e265]:
+        - article [ref=f29e266]:
+          - link [aria-hidden] [ref=f29e267] [cursor=pointer]:
+            - /url: product.html?id=midnight-mystery
+            - generic [ref=f29e268]: Choose options
+          - heading [level=3] [ref=f29e269]:
+            - link "Midnight Mystery Bundle" [ref=f29e270] [cursor=pointer]:
+              - /url: product.html?id=midnight-mystery
+          - paragraph [ref=f29e271]:
+            - generic [aria-hidden] [ref=f29e272]:
+              - generic [ref=f29e273]: 
+              - generic [ref=f29e274]: 
+              - generic [ref=f29e275]: 
+              - generic [ref=f29e276]: 
+              - generic [ref=f29e277]: 
+            - generic [ref=f29e278]: (52)
+          - paragraph [ref=f29e279]: A$84.95
+          - paragraph [ref=f29e280]: or subscribe & save up to 15%
+        - article [ref=f29e281]:
+          - link [aria-hidden] [ref=f29e282] [cursor=pointer]:
+            - /url: product.html?id=fairy-tale-forest
+            - generic [ref=f29e283]: Choose options
+          - heading [level=3] [ref=f29e284]:
+            - link "Fairy Tale Forest Bundle" [ref=f29e285] [cursor=pointer]:
+              - /url: product.html?id=fairy-tale-forest
+          - paragraph [ref=f29e286]:
+            - generic [aria-hidden] [ref=f29e287]:
+              - generic [ref=f29e288]: 
+              - generic [ref=f29e289]: 
+              - generic [ref=f29e290]: 
+              - generic [ref=f29e291]: 
+              - generic [ref=f29e292]: 
+            - generic [ref=f29e293]: (61)
+          - paragraph [ref=f29e294]: A$92.00
+          - paragraph [ref=f29e295]: or subscribe & save up to 15%
+        - article [ref=f29e296]:
+          - link [aria-hidden] [ref=f29e297] [cursor=pointer]:
+            - /url: product.html?id=self-care-sunday
+            - generic [ref=f29e298]: Choose options
+          - heading [level=3] [ref=f29e299]:
+            - link "Self-Care Sunday Bundle" [ref=f29e300] [cursor=pointer]:
+              - /url: product.html?id=self-care-sunday
+          - paragraph [ref=f29e301]:
+            - generic [aria-hidden] [ref=f29e302]:
+              - generic [ref=f29e303]: 
+              - generic [ref=f29e304]: 
+              - generic [ref=f29e305]: 
+              - generic [ref=f29e306]: 
+              - generic [ref=f29e307]: 
+            - generic [ref=f29e308]: (64)
+          - paragraph [ref=f29e309]: A$104.95
+          - paragraph [ref=f29e310]: or subscribe & save up to 15%
+        - article [ref=f29e311]:
+          - link [aria-hidden] [ref=f29e312] [cursor=pointer]:
+            - /url: product.html?id=just-one-more-chapter
+            - generic [ref=f29e313]: Bestseller
+            - generic [ref=f29e314]: Choose options
+          - heading [level=3] [ref=f29e315]:
+            - link "Just One More Chapter Bundle" [ref=f29e316] [cursor=pointer]:
+              - /url: product.html?id=just-one-more-chapter
+          - paragraph [ref=f29e317]:
+            - generic [aria-hidden] [ref=f29e318]:
+              - generic [ref=f29e319]: 
+              - generic [ref=f29e320]: 
+              - generic [ref=f29e321]: 
+              - generic [ref=f29e322]: 
+              - generic [ref=f29e323]: 
+            - generic [ref=f29e324]: (312)
+          - paragraph [ref=f29e325]: A$99.00
+          - paragraph [ref=f29e326]: or subscribe & save up to 15%
+  - generic [ref=f29e328]:
+    - generic [ref=f29e329]:
+      - text: Romance Era Bundle
+      - strong
+    - button "Add to cart" [ref=f29e330] [cursor=pointer]
+  - contentinfo [ref=f29e332]:
+    - generic [ref=f29e333]:
+      - generic [ref=f29e334]:
+        - generic [aria-hidden] [ref=f29e335]: 
+        - generic [ref=f29e336]: Posted Australia-wide with Australia Post
+      - generic [ref=f29e337]:
+        - generic [aria-hidden] [ref=f29e338]: 
+        - generic [ref=f29e339]: Hand-wrapped in Australia
+      - generic [ref=f29e340]:
+        - generic [aria-hidden] [ref=f29e341]: 
+        - generic [ref=f29e342]: Pay in 4 with Afterpay
+      - generic [ref=f29e343]:
+        - generic [aria-hidden] [ref=f29e344]: 
+        - generic [ref=f29e345]: Skip or cancel before the 20th
+    - generic [ref=f29e346]:
+      - generic [ref=f29e347]:
+        - link "Chapter & Cup bookish bundles" [ref=f29e348] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f29e349]: Chapter & Cup
+          - generic [ref=f29e350]: bookish bundles
+        - paragraph [ref=f29e351]: A wrapped blind-date book, a drink you love and cosy little extras, posted Australia-wide. One-off or every month.
+        - generic [ref=f29e352]:
+          - link "Instagram" [ref=f29e353] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f29e354]: 
+          - link "Facebook" [ref=f29e355] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f29e356]: 
+          - link "TikTok" [ref=f29e357] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f29e358]: 
+          - link "Pinterest" [ref=f29e359] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f29e360]: 
+      - generic [ref=f29e361]:
+        - heading "Shop" [level=4] [ref=f29e362]
+        - list [ref=f29e363]:
+          - listitem [ref=f29e364]:
+            - link "All bundles" [ref=f29e365] [cursor=pointer]:
+              - /url: shop.html
+          - listitem [ref=f29e366]:
+            - link "Christmas" [ref=f29e367] [cursor=pointer]:
+              - /url: shop.html?season=christmas
+          - listitem [ref=f29e368]:
+            - link "Summer Reads" [ref=f29e369] [cursor=pointer]:
+              - /url: shop.html?season=summer
+          - listitem [ref=f29e370]:
+            - link "Everyday Favourites" [ref=f29e371] [cursor=pointer]:
+              - /url: shop.html?season=everyday
+      - generic [ref=f29e372]:
+        - heading "Help" [level=4] [ref=f29e373]
+        - list [ref=f29e374]:
+          - listitem [ref=f29e375]:
+            - link "How it works" [ref=f29e376] [cursor=pointer]:
+              - /url: how-it-works.html
+          - listitem [ref=f29e377]:
+            - link "FAQ" [ref=f29e378] [cursor=pointer]:
+              - /url: faq.html
+          - listitem [ref=f29e379]:
+            - link "Contact us" [ref=f29e380] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=f29e381]:
+            - link "My account" [ref=f29e382] [cursor=pointer]:
+              - /url: account.html
+          - listitem [ref=f29e383]:
+            - link "About us" [ref=f29e384] [cursor=pointer]:
+              - /url: about.html
+      - generic [ref=f29e385]:
+        - heading "Get 10% off" [level=4] [ref=f29e386]
+        - paragraph [ref=f29e387]: New bundles, reading lists and the odd giveaway.
+        - generic [ref=f29e388]:
+          - generic [ref=f29e389]: Email address
+          - textbox "Email address" [ref=f29e390]:
+            - /placeholder: Your email
+          - button "Join" [ref=f29e391] [cursor=pointer]
+    - generic [ref=f29e392]:
+      - generic [ref=f29e393]: © 2026 Chapter & Cup · Prices in AUD incl. GST · ABN 00 000 000 000 (placeholder)
+      - generic "Accepted payment methods" [ref=f29e394]:
+        - generic [ref=f29e395]: Visa
+        - generic [ref=f29e396]: Mastercard
+        - generic [ref=f29e397]: Amex
+        - generic [ref=f29e398]: PayPal
+        - generic [ref=f29e399]: Apple Pay
+        - generic [ref=f29e400]: Afterpay
+        - generic [ref=f29e401]: Zip
+      - generic [ref=f29e402]: Demo site · no real orders

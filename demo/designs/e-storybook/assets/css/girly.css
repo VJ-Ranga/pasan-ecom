@@ -22,7 +22,7 @@ body a{color:var(--g-pink)}
 body strong{color:var(--g-pink);font-weight:700}
 
 /* square everything (the reference uses 0 radius) */
-body *:not(.g-round):not(.choice-pill):not(.choice-pill *):not(.wa-float):not(.cart-badge):not([class*="dot"]):not(.form-check-input){border-radius:0!important}
+body *:not(.g-round):not(.to-top):not(.choice-pill):not(.choice-pill *):not(.wa-float):not(.cart-badge):not([class*="dot"]):not(.form-check-input){border-radius:0!important}
 body .choice-pill{border-radius:40px!important}
 
 /* ---------- buttons ---------- */

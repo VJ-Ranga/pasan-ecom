@@ -1,0 +1,64 @@
+/* =====================================================================
+   E Storybook polish pass (from the 2026-12-01 audit: Claude visual review
+   + DeepSeek CSS review). Loaded LAST on every page.
+   ===================================================================== */
+
+/* 1. One left edge everywhere: header, page hero, sections, footer */
+.pg-hero-in{padding-left:clamp(16px,3vw,48px)!important;padding-right:clamp(16px,3vw,48px)!important;width:100%}
+@media(max-width:991px){.eh-top{padding-left:clamp(16px,3vw,48px)!important;padding-right:clamp(16px,3vw,48px)!important}}
+.gh-news .container{max-width:none;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+
+/* 2. Same hero height on every inner page (plain and photo) */
+.pg-hero{min-height:clamp(210px,19vw,280px);display:flex;align-items:center}
+.pg-hero--img{min-height:clamp(210px,19vw,280px)}
+@media(max-width:767px){.pg-hero{min-height:0}.pg-hero--img{min-height:300px}}
+
+/* 3. Photo hero legible on tablets too (fade covers the text column) */
+@media(min-width:768px) and (max-width:991px){
+  .pg-hero--img::after{background:linear-gradient(90deg,rgba(255,250,247,.97) 0%,rgba(255,250,247,.9) 50%,rgba(255,250,247,.2) 85%)}
+  .pg-hero--img .pg-hero-in{max-width:62%}
+}
+@media(max-width:767px){
+  .pg-hero--img::after{background:linear-gradient(0deg,rgba(255,250,247,.98) 0%,rgba(255,250,247,.92) 60%,rgba(255,250,247,.35) 100%)}
+}
+
+/* 4. Single divider line under the hero, and breathing room after it */
+.pg-hero{border-bottom:1px solid var(--c30line)!important;box-shadow:none!important}
+.sb-bar-wrap{border-top:0}
+.pg-hero + .gh-sec,.pg-hero + .gh-wide,.pg-hero + .sf-body,.pg-hero + section,.pg-hero + .pg-tools{padding-top:clamp(28px,3.5vw,48px)!important}
+.pg-hero + .sb-bar-wrap{padding-top:0!important}
+
+/* 5. Pre-footer rule: the last block before the footer is always a soft band,
+   then the white trust strip (lined top and bottom), then the blush footer, then plum. */
+.ef-trust{border-top:1px solid var(--c30line)!important;border-bottom:1px solid var(--c30line)!important}
+.sb-results{background:var(--c30b)}
+#pdReviewsSec{background:#fff!important}
+#pdRelatedSec{background:var(--c30b);padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+.pre-foot{background:var(--c30b);border-top:1px solid var(--c30line)}
+.pre-foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:clamp(24px,3vw,36px) clamp(16px,3vw,48px)}
+.pre-foot h2{font-family:var(--g-head);font-size:1.25rem!important;color:var(--ink)!important;margin:0}
+.pre-foot p{margin:4px 0 0;color:var(--ink-soft)}
+.pre-foot-links{display:flex;flex-wrap:wrap;gap:10px}
+.pre-foot-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--c30line);background:#fff;color:var(--ink)!important;text-decoration:none;font-weight:600;letter-spacing:.6px}
+.pre-foot-links a:hover{border-color:var(--c10);color:var(--c10)!important}
+.pre-foot-links i{color:var(--c10)}
+
+/* 6. Back-to-top: round, and above the mobile Add to cart bar */
+body .to-top{border-radius:50%!important}
+body.sbar-on .to-top,body.has-mobile-bar .to-top{bottom:96px!important}
+
+/* 7. Sticky elements follow the real header height (set by main.js) */
+.sf-sum,.acct-nav{top:calc(var(--hdr-h,126px) + 12px)!important}
+.pd-inc{top:calc(var(--hdr-h,126px) + 20px)!important}
+@media(min-width:992px){body .pd-layout>div:first-child{top:calc(var(--hdr-h,126px) + 20px)!important}}
+
+/* 8. Tap targets on phones */
+@media(max-width:767px){
+  .eh-act,.cd-close,.btn-close,.pd-qty button,.qty button{min-width:44px;min-height:44px}
+  .in-chip,.chip,.choice-pill{min-height:44px}
+  .pg-crumbs a,.cd-remove,.cart-remove{display:inline-block;padding:8px 0}
+  .ef-col li a{display:inline-block;padding:6px 0}
+}
+
+/* product page: reviews (white) follow the white about section, so divide them with a line */
+#pdReviewsSec{border-top:1px solid var(--c30line)}

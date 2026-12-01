@@ -1,0 +1,363 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - region "Shop information" [ref=f21e3]:
+      - generic [ref=f21e4]:
+        - generic [ref=f21e5]:
+          - generic [ref=f21e6]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f21e7]: 
+          - generic [ref=f21e8]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f21e9]: 
+          - generic [ref=f21e10]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f21e11]: 
+          - generic [ref=f21e12]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f21e13]: 
+        - generic [aria-hidden] [ref=f21e14]:
+          - generic [ref=f21e15]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f21e16]: 
+          - generic [ref=f21e17]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f21e18]: 
+          - generic [ref=f21e19]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f21e20]: 
+          - generic [ref=f21e21]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f21e22]: 
+    - banner [ref=f21e23]:
+      - generic [ref=f21e24]:
+        - generic [ref=f21e25]:
+          - button "Open menu" [ref=f21e26] [cursor=pointer]:
+            - generic [ref=f21e27]: 
+          - button [ref=f21e28] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f21e29]: 
+        - link "Chapter & Cup home" [ref=f21e30] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f21e31]: Chapter & Cup
+          - generic [ref=f21e32]: bookish bundles
+        - generic [ref=f21e33]:
+          - text: 
+          - link "Cart" [ref=f21e34] [cursor=pointer]:
+            - /url: cart.html
+            - generic [aria-hidden] [ref=f21e35]: 
+            - generic [ref=f21e36]: "3"
+      - text: 
+    - text:  
+  - main [ref=f21e37]:
+    - generic [ref=f21e39]:
+      - navigation "Breadcrumb" [ref=f21e40]:
+        - link "Home" [ref=f21e41] [cursor=pointer]:
+          - /url: index.html
+        - generic [aria-hidden] [ref=f21e42]: /
+        - generic [ref=f21e43]: Shop all
+      - paragraph [ref=f21e44]: all our bundles
+      - heading "Shop all" [level=1] [ref=f21e45]
+      - paragraph [ref=f21e46]: Every Bookish Bundle, hand-wrapped and posted Australia-wide. Pick a genre and a drink, then buy once or subscribe.
+    - generic [ref=f21e48]:
+      - group "Filter by collection" [ref=f21e49]:
+        - button "All bundles" [pressed] [ref=f21e50] [cursor=pointer]
+        - button "Christmas" [ref=f21e51] [cursor=pointer]
+        - button "Summer Reads" [ref=f21e52] [cursor=pointer]
+        - button "Everyday Favourites" [ref=f21e53] [cursor=pointer]
+      - generic [ref=f21e54]:
+        - paragraph [ref=f21e55]: 12 bundles
+        - generic [ref=f21e56]:
+          - generic [ref=f21e57]: Sort by
+          - combobox "Sort by" [ref=f21e58]:
+            - option "Featured" [selected]
+            - 'option "Price: low to high"'
+            - 'option "Price: high to low"'
+            - option "Best rated"
+    - generic [ref=f21e60]:
+      - article [ref=f21e61]:
+        - link [aria-hidden] [ref=f21e62] [cursor=pointer]:
+          - /url: product.html?id=just-one-more-chapter
+          - generic [ref=f21e63]: Bestseller
+          - generic [ref=f21e64]: Choose options
+        - heading [level=2] [ref=f21e65]:
+          - link "Just One More Chapter Bundle" [ref=f21e66] [cursor=pointer]:
+            - /url: product.html?id=just-one-more-chapter
+        - paragraph [ref=f21e67]:
+          - generic [aria-hidden] [ref=f21e68]:
+            - generic [ref=f21e69]: 
+            - generic [ref=f21e70]: 
+            - generic [ref=f21e71]: 
+            - generic [ref=f21e72]: 
+            - generic [ref=f21e73]: 
+          - generic [ref=f21e74]: (312)
+        - paragraph [ref=f21e75]: A$99.00
+        - paragraph [ref=f21e76]: or subscribe & save up to 15%
+      - article [ref=f21e77]:
+        - link [aria-hidden] [ref=f21e78] [cursor=pointer]:
+          - /url: product.html?id=summer-reading-hammock
+          - generic [ref=f21e79]: New
+          - generic [ref=f21e80]: Choose options
+        - heading [level=2] [ref=f21e81]:
+          - link "Summer Reading Hammock Bundle" [ref=f21e82] [cursor=pointer]:
+            - /url: product.html?id=summer-reading-hammock
+        - paragraph [ref=f21e83]:
+          - generic [aria-hidden] [ref=f21e84]:
+            - generic [ref=f21e85]: 
+            - generic [ref=f21e86]: 
+            - generic [ref=f21e87]: 
+            - generic [ref=f21e88]: 
+            - generic [ref=f21e89]: 
+          - generic [ref=f21e90]: (96)
+        - paragraph [ref=f21e91]: A$89.00
+        - paragraph [ref=f21e92]: or subscribe & save up to 15%
+      - article [ref=f21e93]:
+        - link [aria-hidden] [ref=f21e94] [cursor=pointer]:
+          - /url: product.html?id=christmas-bookworm
+          - generic [ref=f21e95]: Christmas
+          - generic [ref=f21e96]: Choose options
+        - heading [level=2] [ref=f21e97]:
+          - link "Christmas Bookworm Bundle" [ref=f21e98] [cursor=pointer]:
+            - /url: product.html?id=christmas-bookworm
+        - paragraph [ref=f21e99]:
+          - generic [aria-hidden] [ref=f21e100]:
+            - generic [ref=f21e101]: 
+            - generic [ref=f21e102]: 
+            - generic [ref=f21e103]: 
+            - generic [ref=f21e104]: 
+            - generic [ref=f21e105]: 
+          - generic [ref=f21e106]: (187)
+        - paragraph [ref=f21e107]: A$109.00
+        - paragraph [ref=f21e108]: or subscribe & save up to 15%
+      - article [ref=f21e109]:
+        - link [aria-hidden] [ref=f21e110] [cursor=pointer]:
+          - /url: product.html?id=beach-read-iced-latte
+          - generic [ref=f21e111]: Sale
+          - generic [ref=f21e112]: Choose options
+        - heading [level=2] [ref=f21e113]:
+          - link "Beach Read & Iced Latte Bundle" [ref=f21e114] [cursor=pointer]:
+            - /url: product.html?id=beach-read-iced-latte
+        - paragraph [ref=f21e115]:
+          - generic [aria-hidden] [ref=f21e116]:
+            - generic [ref=f21e117]: 
+            - generic [ref=f21e118]: 
+            - generic [ref=f21e119]: 
+            - generic [ref=f21e120]: 
+            - generic [ref=f21e121]: 
+          - generic [ref=f21e122]: (74)
+        - paragraph [ref=f21e123]: A$79.95 A$94.95
+        - paragraph [ref=f21e124]: or subscribe & save up to 15%
+      - article [ref=f21e125]:
+        - link [aria-hidden] [ref=f21e126] [cursor=pointer]:
+          - /url: product.html?id=cosy-rainy-day
+          - generic [ref=f21e127]: Choose options
+        - heading [level=2] [ref=f21e128]:
+          - link "Cosy Rainy Day Bundle" [ref=f21e129] [cursor=pointer]:
+            - /url: product.html?id=cosy-rainy-day
+        - paragraph [ref=f21e130]:
+          - generic [aria-hidden] [ref=f21e131]:
+            - generic [ref=f21e132]: 
+            - generic [ref=f21e133]: 
+            - generic [ref=f21e134]: 
+            - generic [ref=f21e135]: 
+            - generic [ref=f21e136]: 
+          - generic [ref=f21e137]: (121)
+        - paragraph [ref=f21e138]: A$94.95
+        - paragraph [ref=f21e139]: or subscribe & save up to 15%
+      - article [ref=f21e140]:
+        - link [aria-hidden] [ref=f21e141] [cursor=pointer]:
+          - /url: product.html?id=romance-era
+          - generic [ref=f21e142]: Bestseller
+          - generic [ref=f21e143]: Choose options
+        - heading [level=2] [ref=f21e144]:
+          - link "Romance Era Bundle" [ref=f21e145] [cursor=pointer]:
+            - /url: product.html?id=romance-era
+        - paragraph [ref=f21e146]:
+          - generic [aria-hidden] [ref=f21e147]:
+            - generic [ref=f21e148]: 
+            - generic [ref=f21e149]: 
+            - generic [ref=f21e150]: 
+            - generic [ref=f21e151]: 
+            - generic [ref=f21e152]: 
+          - generic [ref=f21e153]: (88)
+        - paragraph [ref=f21e154]: A$99.95
+        - paragraph [ref=f21e155]: or subscribe & save up to 15%
+      - article [ref=f21e156]:
+        - link [aria-hidden] [ref=f21e157] [cursor=pointer]:
+          - /url: product.html?id=midnight-mystery
+          - generic [ref=f21e158]: Choose options
+        - heading [level=2] [ref=f21e159]:
+          - link "Midnight Mystery Bundle" [ref=f21e160] [cursor=pointer]:
+            - /url: product.html?id=midnight-mystery
+        - paragraph [ref=f21e161]:
+          - generic [aria-hidden] [ref=f21e162]:
+            - generic [ref=f21e163]: 
+            - generic [ref=f21e164]: 
+            - generic [ref=f21e165]: 
+            - generic [ref=f21e166]: 
+            - generic [ref=f21e167]: 
+          - generic [ref=f21e168]: (52)
+        - paragraph [ref=f21e169]: A$84.95
+        - paragraph [ref=f21e170]: or subscribe & save up to 15%
+      - article [ref=f21e171]:
+        - link [aria-hidden] [ref=f21e172] [cursor=pointer]:
+          - /url: product.html?id=fairy-tale-forest
+          - generic [ref=f21e173]: Choose options
+        - heading [level=2] [ref=f21e174]:
+          - link "Fairy Tale Forest Bundle" [ref=f21e175] [cursor=pointer]:
+            - /url: product.html?id=fairy-tale-forest
+        - paragraph [ref=f21e176]:
+          - generic [aria-hidden] [ref=f21e177]:
+            - generic [ref=f21e178]: 
+            - generic [ref=f21e179]: 
+            - generic [ref=f21e180]: 
+            - generic [ref=f21e181]: 
+            - generic [ref=f21e182]: 
+          - generic [ref=f21e183]: (61)
+        - paragraph [ref=f21e184]: A$92.00
+        - paragraph [ref=f21e185]: or subscribe & save up to 15%
+      - article [ref=f21e186]:
+        - link [aria-hidden] [ref=f21e187] [cursor=pointer]:
+          - /url: product.html?id=book-club-besties
+          - generic [ref=f21e188]: Choose options
+        - heading [level=2] [ref=f21e189]:
+          - link "Book Club Besties Bundle" [ref=f21e190] [cursor=pointer]:
+            - /url: product.html?id=book-club-besties
+        - paragraph [ref=f21e191]:
+          - generic [aria-hidden] [ref=f21e192]:
+            - generic [ref=f21e193]: 
+            - generic [ref=f21e194]: 
+            - generic [ref=f21e195]: 
+            - generic [ref=f21e196]: 
+            - generic [ref=f21e197]: 
+          - generic [ref=f21e198]: (109)
+        - paragraph [ref=f21e199]: A$119.00
+        - paragraph [ref=f21e200]: or subscribe & save up to 15%
+      - article [ref=f21e201]:
+        - link [aria-hidden] [ref=f21e202] [cursor=pointer]:
+          - /url: product.html?id=self-care-sunday
+          - generic [ref=f21e203]: Choose options
+        - heading [level=2] [ref=f21e204]:
+          - link "Self-Care Sunday Bundle" [ref=f21e205] [cursor=pointer]:
+            - /url: product.html?id=self-care-sunday
+        - paragraph [ref=f21e206]:
+          - generic [aria-hidden] [ref=f21e207]:
+            - generic [ref=f21e208]: 
+            - generic [ref=f21e209]: 
+            - generic [ref=f21e210]: 
+            - generic [ref=f21e211]: 
+            - generic [ref=f21e212]: 
+          - generic [ref=f21e213]: (64)
+        - paragraph [ref=f21e214]: A$104.95
+        - paragraph [ref=f21e215]: or subscribe & save up to 15%
+      - article [ref=f21e216]:
+        - link [aria-hidden] [ref=f21e217] [cursor=pointer]:
+          - /url: product.html?id=christmas-eve-reading
+          - generic [ref=f21e218]: Sale
+          - generic [ref=f21e219]: Choose options
+        - heading [level=2] [ref=f21e220]:
+          - link "Christmas Eve Reading Bundle" [ref=f21e221] [cursor=pointer]:
+            - /url: product.html?id=christmas-eve-reading
+        - paragraph [ref=f21e222]:
+          - generic [aria-hidden] [ref=f21e223]:
+            - generic [ref=f21e224]: 
+            - generic [ref=f21e225]: 
+            - generic [ref=f21e226]: 
+            - generic [ref=f21e227]: 
+            - generic [ref=f21e228]: 
+          - generic [ref=f21e229]: (91)
+        - paragraph [ref=f21e230]: A$89.00 A$104.00
+        - paragraph [ref=f21e231]: or subscribe & save up to 15%
+      - article [ref=f21e232]:
+        - link [aria-hidden] [ref=f21e233] [cursor=pointer]:
+          - /url: product.html?id=well-read-caffeinated
+          - generic [ref=f21e234]: Choose options
+        - heading [level=2] [ref=f21e235]:
+          - link "Well Read & Caffeinated Bundle" [ref=f21e236] [cursor=pointer]:
+            - /url: product.html?id=well-read-caffeinated
+        - paragraph [ref=f21e237]:
+          - generic [aria-hidden] [ref=f21e238]:
+            - generic [ref=f21e239]: 
+            - generic [ref=f21e240]: 
+            - generic [ref=f21e241]: 
+            - generic [ref=f21e242]: 
+            - generic [ref=f21e243]: 
+          - generic [ref=f21e244]: (38)
+        - paragraph [ref=f21e245]: A$74.95
+        - paragraph [ref=f21e246]: or subscribe & save up to 15%
+  - contentinfo [ref=f21e248]:
+    - generic [ref=f21e249]:
+      - generic [ref=f21e250]:
+        - generic [aria-hidden] [ref=f21e251]: 
+        - generic [ref=f21e252]: Posted Australia-wide with Australia Post
+      - generic [ref=f21e253]:
+        - generic [aria-hidden] [ref=f21e254]: 
+        - generic [ref=f21e255]: Hand-wrapped in Australia
+      - generic [ref=f21e256]:
+        - generic [aria-hidden] [ref=f21e257]: 
+        - generic [ref=f21e258]: Pay in 4 with Afterpay
+      - generic [ref=f21e259]:
+        - generic [aria-hidden] [ref=f21e260]: 
+        - generic [ref=f21e261]: Skip or cancel before the 20th
+    - generic [ref=f21e262]:
+      - generic [ref=f21e263]:
+        - link "Chapter & Cup bookish bundles" [ref=f21e264] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f21e265]: Chapter & Cup
+          - generic [ref=f21e266]: bookish bundles
+        - paragraph [ref=f21e267]: A wrapped blind-date book, a drink you love and cosy little extras, posted Australia-wide. One-off or every month.
+        - generic [ref=f21e268]:
+          - link "Instagram" [ref=f21e269] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f21e270]: 
+          - link "Facebook" [ref=f21e271] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f21e272]: 
+          - link "TikTok" [ref=f21e273] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f21e274]: 
+          - link "Pinterest" [ref=f21e275] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f21e276]: 
+      - generic [ref=f21e277]:
+        - heading "Shop" [level=4] [ref=f21e278]
+        - list [ref=f21e279]:
+          - listitem [ref=f21e280]:
+            - link "All bundles" [ref=f21e281] [cursor=pointer]:
+              - /url: shop.html
+          - listitem [ref=f21e282]:
+            - link "Christmas" [ref=f21e283] [cursor=pointer]:
+              - /url: shop.html?season=christmas
+          - listitem [ref=f21e284]:
+            - link "Summer Reads" [ref=f21e285] [cursor=pointer]:
+              - /url: shop.html?season=summer
+          - listitem [ref=f21e286]:
+            - link "Everyday Favourites" [ref=f21e287] [cursor=pointer]:
+              - /url: shop.html?season=everyday
+      - generic [ref=f21e288]:
+        - heading "Help" [level=4] [ref=f21e289]
+        - list [ref=f21e290]:
+          - listitem [ref=f21e291]:
+            - link "How it works" [ref=f21e292] [cursor=pointer]:
+              - /url: how-it-works.html
+          - listitem [ref=f21e293]:
+            - link "FAQ" [ref=f21e294] [cursor=pointer]:
+              - /url: faq.html
+          - listitem [ref=f21e295]:
+            - link "Contact us" [ref=f21e296] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=f21e297]:
+            - link "My account" [ref=f21e298] [cursor=pointer]:
+              - /url: account.html
+          - listitem [ref=f21e299]:
+            - link "About us" [ref=f21e300] [cursor=pointer]:
+              - /url: about.html
+      - generic [ref=f21e301]:
+        - heading "Get 10% off" [level=4] [ref=f21e302]
+        - paragraph [ref=f21e303]: New bundles, reading lists and the odd giveaway.
+        - generic [ref=f21e304]:
+          - generic [ref=f21e305]: Email address
+          - textbox "Email address" [ref=f21e306]:
+            - /placeholder: Your email
+          - button "Join" [ref=f21e307] [cursor=pointer]
+    - generic [ref=f21e308]:
+      - generic [ref=f21e309]: © 2026 Chapter & Cup · Prices in AUD incl. GST · ABN 00 000 000 000 (placeholder)
+      - generic "Accepted payment methods" [ref=f21e310]:
+        - generic [ref=f21e311]: Visa
+        - generic [ref=f21e312]: Mastercard
+        - generic [ref=f21e313]: Amex
+        - generic [ref=f21e314]: PayPal
+        - generic [ref=f21e315]: Apple Pay
+        - generic [ref=f21e316]: Afterpay
+        - generic [ref=f21e317]: Zip
+      - generic [ref=f21e318]: Demo site · no real orders

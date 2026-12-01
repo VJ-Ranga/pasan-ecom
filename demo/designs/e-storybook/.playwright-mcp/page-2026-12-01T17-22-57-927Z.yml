@@ -1,0 +1,216 @@
+- generic [active] [ref=f22e1]:
+  - generic [ref=f22e2]:
+    - region "Shop information" [ref=f22e3]:
+      - generic [ref=f22e4]:
+        - generic [ref=f22e5]:
+          - generic [ref=f22e6]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f22e7]: 
+          - generic [ref=f22e8]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f22e9]: 
+          - generic [ref=f22e10]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f22e11]: 
+          - generic [ref=f22e12]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f22e13]: 
+        - generic [aria-hidden] [ref=f22e14]:
+          - generic [ref=f22e15]: Handmade with love · processing time 7–14 days
+          - generic [aria-hidden] [ref=f22e16]: 
+          - generic [ref=f22e17]: Delivery Australia-wide with Australia Post
+          - generic [aria-hidden] [ref=f22e18]: 
+          - generic [ref=f22e19]: "Every bundle: a one-off gift or a 3, 6 or 12 month subscription"
+          - generic [aria-hidden] [ref=f22e20]: 
+          - generic [ref=f22e21]: Pay in 4 with Afterpay or Zip
+          - generic [aria-hidden] [ref=f22e22]: 
+    - banner [ref=f22e23]:
+      - generic [ref=f22e24]:
+        - generic [ref=f22e25]:
+          - button "Open menu" [ref=f22e26] [cursor=pointer]:
+            - generic [ref=f22e27]: 
+          - button [ref=f22e28] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f22e29]: 
+        - link "Chapter & Cup home" [ref=f22e30] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f22e31]: Chapter & Cup
+          - generic [ref=f22e32]: bookish bundles
+        - generic [ref=f22e33]:
+          - text: 
+          - link "Cart" [ref=f22e34] [cursor=pointer]:
+            - /url: cart.html
+            - generic [aria-hidden] [ref=f22e35]: 
+            - generic [ref=f22e36]: "3"
+      - text: 
+    - text:  
+  - main [ref=f22e37]:
+    - generic [ref=f22e39]:
+      - navigation "Breadcrumb" [ref=f22e40]:
+        - link "Home" [ref=f22e41] [cursor=pointer]:
+          - /url: index.html
+        - generic [aria-hidden] [ref=f22e42]: /
+        - generic [ref=f22e43]: Cart
+      - paragraph [ref=f22e44]: your bag
+      - heading "Your cart" [level=1] [ref=f22e45]
+      - paragraph [ref=f22e46]: Check your bundles, then head to checkout. Postage is worked out from your postcode.
+    - generic [ref=f22e48]:
+      - generic [ref=f22e49]:
+        - 'article "Book & Brew Box: Romantasy" [ref=f22e50]':
+          - link [aria-hidden] [ref=f22e51] [cursor=pointer]:
+            - /url: product.html?id=
+          - generic [ref=f22e52]:
+            - heading [level=3] [ref=f22e53]:
+              - 'link "Book & Brew Box: Romantasy" [ref=f22e54] [cursor=pointer]':
+                - /url: product.html?id=
+            - generic [ref=f22e55]: A$59.95 each incl. GST
+            - list [ref=f22e56]:
+              - listitem [ref=f22e57]: "Genre: Romantasy"
+              - listitem [ref=f22e58]: "Drink: Oat latte"
+            - generic [ref=f22e59]: One-time purchase
+          - generic [ref=f22e60]:
+            - 'group "Quantity for Book & Brew Box: Romantasy" [ref=f22e61]':
+              - button "Decrease quantity" [ref=f22e62] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f22e63]: 
+              - generic [ref=f22e64]: "1"
+              - button "Increase quantity" [ref=f22e65] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f22e66]: 
+            - generic [ref=f22e67]: A$59.95
+            - button "Remove" [ref=f22e68] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f22e69]: 
+              - text: Remove
+        - article "Blind Date with a Book" [ref=f22e70]:
+          - link [aria-hidden] [ref=f22e71] [cursor=pointer]:
+            - /url: product.html?id=
+          - generic [ref=f22e72]:
+            - heading [level=3] [ref=f22e73]:
+              - link "Blind Date with a Book" [ref=f22e74] [cursor=pointer]:
+                - /url: product.html?id=
+            - generic [ref=f22e75]: A$29.00 each incl. GST
+            - list [ref=f22e76]:
+              - listitem [ref=f22e77]: "Genre: Surprise me"
+            - generic [ref=f22e78]: Subscribe & save 10% (monthly)
+          - generic [ref=f22e79]:
+            - generic [ref=f22e80]: Qty 1
+            - generic [ref=f22e81]: A$58.00
+            - button "Remove" [ref=f22e82] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f22e83]: 
+              - text: Remove
+        - link "Continue shopping" [ref=f22e84] [cursor=pointer]:
+          - /url: shop.html
+          - generic [aria-hidden] [ref=f22e85]: 
+          - text: Continue shopping
+      - complementary "Order summary" [ref=f22e86]:
+        - heading "Order summary" [level=3] [ref=f22e87]
+        - generic [ref=f22e88]:
+          - generic [ref=f22e89]: Subtotal
+          - generic [ref=f22e90]: A$117.95
+        - generic [ref=f22e91]:
+          - generic [ref=f22e92]: Shipping
+          - generic [ref=f22e93]: Enter postcode
+        - generic [ref=f22e94]:
+          - generic [ref=f22e95]: Total
+          - generic [ref=f22e96]: A$117.95
+        - generic [ref=f22e97]: Includes GST of A$10.72
+        - generic [ref=f22e98]:
+          - generic [ref=f22e99]: Promo code
+          - generic [ref=f22e100]:
+            - textbox "Promo code" [ref=f22e101]:
+              - /placeholder: Enter code
+            - button "Apply" [ref=f22e102] [cursor=pointer]
+          - status
+        - generic [ref=f22e103]:
+          - generic [ref=f22e104]: Estimate shipping (AU postcode)
+          - generic [ref=f22e105]:
+            - textbox "Estimate shipping (AU postcode)" [ref=f22e106]:
+              - /placeholder: e.g. 3000
+            - button "Check" [ref=f22e107] [cursor=pointer]
+          - status
+        - link "Checkout" [ref=f22e108] [cursor=pointer]:
+          - /url: checkout.html
+          - text: Checkout
+          - generic [aria-hidden] [ref=f22e109]: 
+        - paragraph [ref=f22e110]:
+          - generic [aria-hidden] [ref=f22e111]: 
+          - text: Demo store, no payment is taken.
+  - contentinfo [ref=f22e113]:
+    - generic [ref=f22e114]:
+      - generic [ref=f22e115]:
+        - generic [aria-hidden] [ref=f22e116]: 
+        - generic [ref=f22e117]: Posted Australia-wide with Australia Post
+      - generic [ref=f22e118]:
+        - generic [aria-hidden] [ref=f22e119]: 
+        - generic [ref=f22e120]: Hand-wrapped in Australia
+      - generic [ref=f22e121]:
+        - generic [aria-hidden] [ref=f22e122]: 
+        - generic [ref=f22e123]: Pay in 4 with Afterpay
+      - generic [ref=f22e124]:
+        - generic [aria-hidden] [ref=f22e125]: 
+        - generic [ref=f22e126]: Skip or cancel before the 20th
+    - generic [ref=f22e127]:
+      - generic [ref=f22e128]:
+        - link "Chapter & Cup bookish bundles" [ref=f22e129] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=f22e130]: Chapter & Cup
+          - generic [ref=f22e131]: bookish bundles
+        - paragraph [ref=f22e132]: A wrapped blind-date book, a drink you love and cosy little extras, posted Australia-wide. One-off or every month.
+        - generic [ref=f22e133]:
+          - link "Instagram" [ref=f22e134] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f22e135]: 
+          - link "Facebook" [ref=f22e136] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f22e137]: 
+          - link "TikTok" [ref=f22e138] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f22e139]: 
+          - link "Pinterest" [ref=f22e140] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f22e141]: 
+      - generic [ref=f22e142]:
+        - heading "Shop" [level=4] [ref=f22e143]
+        - list [ref=f22e144]:
+          - listitem [ref=f22e145]:
+            - link "All bundles" [ref=f22e146] [cursor=pointer]:
+              - /url: shop.html
+          - listitem [ref=f22e147]:
+            - link "Christmas" [ref=f22e148] [cursor=pointer]:
+              - /url: shop.html?season=christmas
+          - listitem [ref=f22e149]:
+            - link "Summer Reads" [ref=f22e150] [cursor=pointer]:
+              - /url: shop.html?season=summer
+          - listitem [ref=f22e151]:
+            - link "Everyday Favourites" [ref=f22e152] [cursor=pointer]:
+              - /url: shop.html?season=everyday
+      - generic [ref=f22e153]:
+        - heading "Help" [level=4] [ref=f22e154]
+        - list [ref=f22e155]:
+          - listitem [ref=f22e156]:
+            - link "How it works" [ref=f22e157] [cursor=pointer]:
+              - /url: how-it-works.html
+          - listitem [ref=f22e158]:
+            - link "FAQ" [ref=f22e159] [cursor=pointer]:
+              - /url: faq.html
+          - listitem [ref=f22e160]:
+            - link "Contact us" [ref=f22e161] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=f22e162]:
+            - link "My account" [ref=f22e163] [cursor=pointer]:
+              - /url: account.html
+          - listitem [ref=f22e164]:
+            - link "About us" [ref=f22e165] [cursor=pointer]:
+              - /url: about.html
+      - generic [ref=f22e166]:
+        - heading "Get 10% off" [level=4] [ref=f22e167]
+        - paragraph [ref=f22e168]: New bundles, reading lists and the odd giveaway.
+        - generic [ref=f22e169]:
+          - generic [ref=f22e170]: Email address
+          - textbox "Email address" [ref=f22e171]:
+            - /placeholder: Your email
+          - button "Join" [ref=f22e172] [cursor=pointer]
+    - generic [ref=f22e173]:
+      - generic [ref=f22e174]: © 2026 Chapter & Cup · Prices in AUD incl. GST · ABN 00 000 000 000 (placeholder)
+      - generic "Accepted payment methods" [ref=f22e175]:
+        - generic [ref=f22e176]: Visa
+        - generic [ref=f22e177]: Mastercard
+        - generic [ref=f22e178]: Amex
+        - generic [ref=f22e179]: PayPal
+        - generic [ref=f22e180]: Apple Pay
+        - generic [ref=f22e181]: Afterpay
+        - generic [ref=f22e182]: Zip
+      - generic [ref=f22e183]: Demo site · no real orders
