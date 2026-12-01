@@ -50,22 +50,22 @@
 @media(prefers-reduced-motion:reduce){.gh-marquee-track{animation:none}.gh-slide,.gh-slide img{transition:none}}
 
 /* ---------- season tiles ---------- */
-.gh-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gh-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .gh-tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;text-decoration:none}
 .gh-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .gh-tile:hover img{transform:scale(1.04)}
 .gh-tile-label{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;color:var(--g-pink);font-family:var(--g-head);font-size:1.15rem;line-height:1.2;padding:14px 48px 14px 18px;display:block}
 .gh-tile-label small{display:block;font-family:var(--g-body);font-size:13px;color:var(--g-text);letter-spacing:.6px;margin-top:2px}
 .gh-tile-label i{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
-@media(max-width:767px){.gh-tiles{grid-template-columns:1fr;gap:10px}.gh-tile{aspect-ratio:16/10}}
+@media(max-width:767px){.gh-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gh-tile-label{left:8px;right:8px;bottom:8px;font-size:.95rem;padding:10px 34px 10px 12px}.gh-tile-label i{right:10px}}
 
 /* ---------- product rows ---------- */
 .gh-row-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .gh-row-head p{margin:6px 0 0;color:var(--g-text)}
 .gh-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;text-decoration:none;white-space:nowrap}
 .gh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-@media(min-width:1700px){.gh-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:991px){.gh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:991px) and (min-width:768px){.gh-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 @media(max-width:767px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-row-head{align-items:flex-start;flex-direction:column}}
 
 /* product card, plain like the reference */

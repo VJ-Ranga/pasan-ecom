@@ -89,3 +89,7 @@ body .chip.active,body .chip[aria-pressed="true"],body .chip.is-active,body .chi
 body .pd-info .pd-price,body .pd-price{color:var(--g-pink)!important;font-size:22px!important;letter-spacing:1px}
 body .purchase-pill{border:1px solid var(--g-line)!important;background:#fff!important}
 body :checked + .purchase-pill,body .purchase-pill.is-on{border-color:var(--g-pink)!important;background:var(--g-soft)!important}
+
+/* ---------- shop grid: 4 per row from tablet up, 2 on phones ---------- */
+body.shop-page #shopGrid,body .shop-page #shopGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.6vw,24px)!important}
+@media(max-width:767px){body.shop-page #shopGrid,body .shop-page #shopGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}

@@ -51,9 +51,12 @@
 
   /* ---------- season tiles ---------- */
   var tileImg = { christmas: 'candle-5.jpg', summer: 'flowers-1.jpg', everyday: 'bookcoffee-2.jpg' };
-  $('tiles').innerHTML = (S.seasons || []).map(function (s) {
-    var n = products.filter(function (p) { return p.season === s.id; }).length;
-    return '<a class="gh-tile" href="shop.html?season=' + s.id + '"><img src="' + IMG + (tileImg[s.id] || 'books-1.jpg') + '" alt="" width="800" height="1000" loading="lazy"><span class="gh-tile-label">' + esc(s.name) + ' <small>' + n + ' bundles</small><i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></a>';
+  var tileList = (S.seasons || []).map(function (s) {
+    return { name: s.name, href: 'shop.html?season=' + s.id, img: tileImg[s.id] || 'books-1.jpg', n: products.filter(function (p) { return p.season === s.id; }).length };
+  });
+  tileList.push({ name: 'All Bundles', href: 'shop.html', img: 'tea-1.jpg', n: products.length });
+  $('tiles').innerHTML = tileList.map(function (t) {
+    return '<a class="gh-tile" href="' + t.href + '"><img src="' + IMG + t.img + '" alt="" width="800" height="1000" loading="lazy"><span class="gh-tile-label">' + esc(t.name) + ' <small>' + t.n + ' bundles</small><i class="ph-light ph-arrow-right" aria-hidden="true"></i></span></a>';
   }).join('');
 
   /* ---------- product cards + rows ---------- */
