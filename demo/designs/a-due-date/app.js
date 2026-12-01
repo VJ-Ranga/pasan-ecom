@@ -205,3 +205,19 @@
   var dm = document.getElementById('deliveryMount'); if (dm) dm.insertAdjacentHTML('beforeend', DD.deliveryHTML());
   var fm = document.getElementById('faqMount'); if (fm) fm.insertAdjacentHTML('beforeend', DD.faqHTML());
 })();
+
+/* In-page "#" links: pages use <base href="../../">, which would send "#id" links to the
+   demo root. Handle them here so they scroll within the current page instead. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  var t = document.getElementById(id);
+  if (!t) return;
+  if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t.tagName) && !t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  t.focus({ preventScroll: true });
+  try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch (err) {}
+});
