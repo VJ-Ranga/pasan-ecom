@@ -367,7 +367,7 @@
   var base = (S.img(1, 1, 'book', 1).indexOf('../../') === 0) ? '../../assets/img/' : 'assets/img/';
   S.products.forEach(function (p) {
     var own = base + 'products/' + p.id + '.jpg';
-    p.images = [own, base + 'products/tile-' + (p.season || 'all') + '.jpg', base + 'products/tile-all.jpg'];
+    p.images = [own, base + 'products/' + p.id + '-2.jpg', base + 'products/' + p.id + '-3.jpg'];
   });
   S.instagram = S.products.slice(0, 6).map(function (p) { return p.images[0]; });
 })();
