@@ -147,3 +147,7 @@ body .announce.eh-ann{display:block!important;overflow:hidden;white-space:nowrap
 @media(prefers-reduced-motion:reduce){.eh-ann-track{animation:none}}
 .eh-logo-name{white-space:nowrap}
 @media(max-width:420px){.eh-logo-name{font-size:1.3rem}.eh-logo-sub{font-size:11px}.eh-top{gap:8px}}
+
+/* old book-theme "spine" strips on hidden panels (dropdown, search, toast, modals) */
+body .sub-menu::before,body .sub-menu::after,body .eh-mega::before,body .eh-mega::after,body .search-box::before,body .search-box::after,body .toast-cc::before,body .modal-content::before{display:none!important;content:none!important}
+.eh-mega li{overflow:visible}.eh-mega-tile span{white-space:normal;line-height:1.25;font-size:13px}.eh-mega-tile{overflow:hidden}
