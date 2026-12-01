@@ -7,8 +7,7 @@
   var STATES = [['ACT', 'Australian Capital Territory'], ['NSW', 'New South Wales'], ['NT', 'Northern Territory'], ['QLD', 'Queensland'], ['SA', 'South Australia'], ['TAS', 'Tasmania'], ['VIC', 'Victoria'], ['WA', 'Western Australia']];
   var form, ship = 'standard', pay = 'card';
 
-  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType && i.meta.planType !== 'one-off'; }); }
-  function hasRolling() { return Cart.get().some(function (i) { return i.meta && (i.meta.purchase === 'rolling' || i.meta.planType === 'rolling'); }); }
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function canP3() { return Cart.get().some(function (i) { return i.meta && i.meta.payInThree; }); }
   function isSpicy() { return Cart.get().some(function (i) { return i.meta && i.meta.ageRestricted; }); }
   function metaTxt(m) {
@@ -47,18 +46,17 @@
   function build() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="co-empty"><h1>Nothing to <em class="accent">check out</em></h1><p>Your cart is empty. Add a box or a bundle first.</p><a class="btn-cc btn-cc-primary" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a> <a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div>';
+      root.innerHTML = '<div class="co-empty"><h1>Nothing to <em class="accent">check out</em></h1><p>Your cart is empty. Add a bundle first.</p><a class="btn-cc btn-cc-primary" href="shop.html">Shop bundles</a></div>';
       return;
     }
-    var roll = hasRolling(), p3 = canP3(), t0 = totals(), pkg = Cart.hasPackage();
-    if (roll && (pay === 'afterpay' || pay === 'zip')) pay = 'card';
+    var p3 = canP3(), t0 = totals(), pkg = Cart.hasPackage();
     if (!p3 && pay === 'pay3') pay = 'card';
     var pays = [
       ['card', 'ph-light ph-credit-card', 'Credit or debit card', 'Visa, Mastercard, Amex'],
       ['wallet', 'ph-light ph-apple-logo', 'Apple Pay / Google Pay', 'Fast checkout with your device wallet'],
       ['paypal', 'ph-light ph-paypal-logo', 'PayPal', 'Pay with your PayPal account']
     ];
-    if (!roll) { pays.push(['afterpay', 'ph-light ph-arrows-clockwise', 'Afterpay', 'Pay in 4 interest-free instalments']); pays.push(['zip', 'ph-light ph-lightning', 'Zip', 'Buy now, pay later with Zip']); }
+    pays.push(['afterpay', 'ph-light ph-arrows-clockwise', 'Afterpay', 'Pay in 4 interest-free instalments']); pays.push(['zip', 'ph-light ph-lightning', 'Zip', 'Buy now, pay later with Zip']);
     if (p3) pays.push(['pay3', 'ph-light ph-calendar-check', 'Pay in 3', 'Split your package into 3 monthly payments']);
     root.innerHTML = '<h1 class="h2 mb-3">Checkout</h1><div class="co-demo" role="note"><i class="ph-light ph-flask" aria-hidden="true"></i> <strong>Demo checkout.</strong> No payment is taken and no real card details should be entered.</div>' +
       '<form id="coForm" novalidate><div class="row g-4"><div class="col-lg-7">' +
@@ -72,7 +70,7 @@
       '<div class="col-6 col-sm-3"><label class="form-label" for="f_postcode">Postcode</label><input class="form-control" id="f_postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required aria-describedby="e_postcode"><div class="invalid-feedback" id="e_postcode">Enter a 4-digit postcode.</div></div>' +
       '<div class="col-12"><label class="form-label" for="f_notes">Delivery notes or allergies (optional)</label><textarea class="form-control" id="f_notes" name="notes" rows="2"></textarea></div></div></section>' +
       '<section class="co-card" aria-labelledby="h3c"><h2 id="h3c"><span class="n">3</span>Shipping method</h2>' +
-      (pkg ? '<p class="small text-success"><i class="ph-light ph-truck" aria-hidden="true"></i> Free shipping on your subscription package.</p>' : '') +
+      (pkg ? '<p class="small text-success"><i class="ph-light ph-truck" aria-hidden="true"></i> Free postage on your prepaid subscription.</p>' : '') +
       opt('ship', 'standard', 'ph-light ph-truck', 'Australia Post Standard', 'Metro 2 to 5 business days, regional 4 to 8', '<span id="pStd"></span>', true) +
       opt('ship', 'express', 'ph-light ph-truck', 'Australia Post Express', '1 to 3 business days', '<span id="pExp"></span>') + '</section>' +
       '<section class="co-card" aria-labelledby="h4c"><h2 id="h4c"><span class="n">4</span>Payment</h2><div role="radiogroup" aria-label="Payment method">' +

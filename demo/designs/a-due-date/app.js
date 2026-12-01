@@ -25,18 +25,18 @@
   function cartN() { var n = window.Cart ? Cart.count() : 0; return pad(n); }
   var hdr = document.getElementById('lib-header');
   if (hdr) {
-    var cols = S.collections || [];
-    var ddItems = cols.map(function (c) { return '<li><a href="' + DIR + 'shop.html?c=' + encodeURIComponent(c.id) + '">' + esc(strip(c.name)) + '</a></li>'; }).join('') + '<li><a href="' + DIR + 'shop.html">Shop all</a></li>';
+    var seasons = S.seasons || [];
+    var ddItems = seasons.map(function (c) { return '<li><a href="' + DIR + 'shop.html?season=' + encodeURIComponent(c.id) + '">' + esc(strip(c.name)) + '</a></li>'; }).join('') + '<li><a href="' + DIR + 'shop.html">All bundles</a></li>';
     var acct = 'Sign in';
     try { if (localStorage.getItem('cc_demo_user')) acct = 'Account'; } catch (e) {}
     var cur = function (k) { return page === k ? ' class="here" aria-current="page"' : ''; };
     var navLinks =
+      '<li><a href="' + DIR + 'index.html"' + cur('home') + '>Home</a></li>' +
       '<li class="has-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Shop <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><ul class="dd-menu">' + ddItems + '</ul></li>' +
-      '<li><a href="' + DIR + 'product.html?id=book-brew-box"' + cur('product') + '>Book &amp; Brew Box</a></li>' +
-      '<li><a href="' + DIR + 'subscriptions.html"' + cur('subscriptions') + '>Subscriptions</a></li>' +
-      '<li><a href="' + DIR + 'index.html#gift">Gifts</a></li>' +
+      '<li><a href="' + DIR + 'how-it-works.html"' + cur('how-it-works') + '>How it works</a></li>' +
       '<li><a href="' + DIR + 'about.html"' + cur('about') + '>About</a></li>' +
-      '<li><a href="' + DIR + 'faq.html"' + cur('faq') + '>FAQ</a></li>';
+      '<li><a href="' + DIR + 'faq.html"' + cur('faq') + '>FAQ</a></li>' +
+      '<li><a href="' + DIR + 'contact.html"' + cur('contact') + '>Contact</a></li>';
     hdr.innerHTML = inkSvg +
       '<div class="ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
       '<div class="lib-in">' +
@@ -94,25 +94,26 @@
     }
     ftr.innerHTML = '<div class="wrap"><div class="grid"><div><h2>Postmarked from [suburb], Australia</h2><p>Packed by hand at [Founder name]\'s dining table, usually with a podcast on and a biscuit going soft. Questions go to a real inbox: <a href="mailto:' + esc(b.email || '') + '">' + esc(b.email || '') + '</a>.</p></div>' +
       '<div><span class="lab">Date due</span><ul class="dues">' + dues + '</ul></div>' +
-      '<div><span class="lab">Reading room</span><ul><li><a href="' + DIR + 'shop.html">The whole catalogue</a></li><li><a href="' + DIR + 'shop.html?c=book-brew">Book &amp; Brew boxes</a></li><li><a href="' + DIR + 'subscriptions.html">Subscriptions</a></li><li><a href="' + DIR + 'how-it-works.html">How it works</a></li><li><a href="' + DIR + 'how-it-works.html#delivery">Delivery</a></li><li><a href="' + DIR + 'faq.html">Questions</a></li><li><a href="' + DIR + 'about.html">About</a></li><li><a href="' + DIR + 'contact.html">Contact</a></li><li><a href="' + esc(((b.socials || [])[0] || {}).url || '#') + '">Instagram</a></li></ul></div></div>' +
+      '<div><span class="lab">Reading room</span><ul><li><a href="' + DIR + 'shop.html">All bundles</a></li>' + (S.seasons || []).map(function (s) { return '<li><a href="' + DIR + 'shop.html?season=' + encodeURIComponent(s.id) + '">' + esc(strip(s.name)) + '</a></li>'; }).join('') + '<li><a href="' + DIR + 'how-it-works.html">How it works</a></li><li><a href="' + DIR + 'how-it-works.html#delivery">Delivery</a></li><li><a href="' + DIR + 'faq.html">Questions</a></li><li><a href="' + DIR + 'about.html">About</a></li><li><a href="' + DIR + 'contact.html">Contact</a></li><li><a href="' + esc(((b.socials || [])[0] || {}).url || '#') + '">Instagram</a></li></ul></div></div>' +
       '<div class="small"><span>Prices in AUD, GST included.</span><span>' + esc(b.abn || '') + '</span><span>Demo site. No real orders. Pictures are stock until the real ones arrive.</span></div></div>';
   }
 
   /* ---------- catalogue card ---------- */
-  var CODE = { 'book-brew': 'ROM 823.92', 'blind-date': 'MYS 823.08', bundles: 'BDL 745.5', 'coffee-tea': 'BEV 641.3', accessories: 'ACC 745.59', 'gift-cards': 'GFT 000.1', subscriptions: 'SUB 658.8' };
-  var PFX = { 'book-brew': 'BB', 'blind-date': 'BD', bundles: 'BU', 'coffee-tea': 'CT', accessories: 'AC', 'gift-cards': 'GC' };
+  var CODE = { christmas: 'ROM 823.92', summer: 'SUM 641.3', everyday: 'EVE 745.5' };
+  var PFX = { christmas: 'XM', summer: 'SR', everyday: 'EV' };
   function strip(s) { return String(s || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); }
   window.DueDate.strip = strip;
+  function seasonName(id) { var f = (S.seasons || []).filter(function (x) { return x.id === id; })[0]; return f ? strip(f.name) : 'Bookish Bundles'; }
   window.DueDate.callNo = function (p) {
-    var list = (S.products || []).filter(function (x) { return x.collection === p.collection; });
+    var list = (S.products || []).filter(function (x) { return x.season === p.season; });
     var n = list.indexOf(p) + 1;
-    return (CODE[p.collection] || 'GEN 000') + ' · ' + (PFX[p.collection] || 'XX') + '-' + pad(n);
+    return (CODE[p.season] || 'GEN 000') + ' · ' + (PFX[p.season] || 'XX') + '-' + pad(n);
   };
   window.DueDate.cardHTML = function (p, photo) {
-    var coll = (S.collections || []).filter(function (c) { return c.id === p.collection; })[0];
-    return '<a class="ic" href="' + DIR + 'product.html?id=' + encodeURIComponent(p.id) + '" data-tab="' + esc(coll ? coll.name : 'Catalogue') + '"><span class="no">' + window.DueDate.callNo(p) + '</span><h3>' + esc(strip(p.name)) + '</h3>' +
+    var tab = seasonName(p.season);
+    return '<a class="ic" href="' + DIR + 'product.html?id=' + encodeURIComponent(p.id) + '" data-tab="' + esc(tab) + '"><span class="no">' + window.DueDate.callNo(p) + '</span><h3>' + esc(strip(p.name)) + '</h3>' +
       (photo ? '<span class="ph"><img src="' + esc(p.images[0]) + '" alt="" width="360" height="240" loading="lazy"></span>' : '') +
-      '<span class="pr"><span>' + (p.subscription ? 'from ' : '') + 'A$' + p.price.toFixed(2) + '</span><span>View</span></span></a>';
+      '<span class="pr"><span>A$' + p.price.toFixed(2) + '</span><span>View</span></span></a>';
   };
 
   /* ---------- shared blocks (home + product) ---------- */
@@ -134,21 +135,21 @@
     }).join('');
   };
   DD.howHTML = function () {
-    var st = [['Choose', 'Pick your book style and your drink. Not sure? Tick "Surprise me".'], ['We pack', 'We pick the book, pack it with the drink and a handwritten note, and post it on the 28th.'], ['It arrives', 'It lands by the end of the month. Skip, pause or cancel any time before the 20th.']];
+    var st = [['Choose', 'Pick your book genre, your drink and how many months if you subscribe. Not sure? Tick "Surprise me".'], ['We pack', 'We pick the book and wrap it with your merch and drink, and post it on the 28th.'], ['It arrives', 'One-off, or a new book and drink each month in the same bundle. Skip or cancel before the 20th.']];
     return '<ol class="how">' + st.map(function (x, i) { return '<li><span class="lab">Step ' + (i + 1) + '</span><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('') + '</ol>';
   };
   DD.deliveryHTML = function () {
     var r = (S.shipping && S.shipping.rates) || { standardMetro: 9.95, standardRegional: 12.95 };
-    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on monthly and prepaid plans.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
+    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on every box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
   };
   DD.faqHTML = function () {
     var q = [
-      ['What is in a box?', 'One brand-new book in your style and format, a drink (coffee, tea or hot chocolate), a small sweet treat, a bookmark and a handwritten note. Extras like the annotation kit are optional.'],
-      ['Can I choose the book?', 'You choose the style, tropes, spice level and what to avoid, and we choose the actual book so it stays a surprise. Add titles you have read and we will skip them.'],
-      ['Can I skip, pause or cancel?', 'Yes. Skip, pause or cancel any month before the 20th from your account. No fee and no phone call. Prepaid plans do not renew on their own.'],
+      ['What is in a bundle?', 'Themed merch (like a mug, tee or candle), a Blind Date with a Book wrapped in your chosen genre, and the drink you pick. Add-ons are optional.'],
+      ['Can I choose the book?', 'You choose the genre and spice level, and we pick the actual book so the title stays a surprise. Not sure? Choose Surprise me.'],
+      ['Can I buy it once or subscribe?', 'Both. Every bundle can be a one-off gift, or a subscription for 3, 6 or 12 months. Subscribe for 3 months to save 5%, 6 months to save 10%, or 12 months to save 15%, with free postage.'],
+      ['Can I skip, pause or cancel?', 'Yes. Skip or cancel from your account before the 20th and it applies to the next month\'s box. Subscriptions do not renew on their own beyond their term.'],
       ['How long does delivery take?', 'We post on the 28th. Australia Post then takes 2 to 6 business days, depending on where you live.'],
-      ['What if I have already read it?', 'List your read books or paste your StoryGraph or Goodreads link when you personalise your box. If a repeat still slips through, message us and we will swap it.'],
-      ['Can I send it as a gift?', 'Yes. Open "Make it a gift" on the box page, add their name, a note and a send date. You can also buy 3, 6 or 12 months prepaid.']
+      ['What if I have already read it?', 'List your read books or paste your StoryGraph or Goodreads link when you order. If a repeat still slips through, message us and we will swap it.']
     ];
     return '<div class="faq">' + q.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('') + '</div>';
   };
@@ -170,12 +171,12 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* past boxes */
+  /* past boxes (this month's bundles, borrowed) */
   var past = [
-    ['The Lighthouse Keeper\'s Rival', 'A. M. Hartigan', 'Chai latte mix, a tin of it', 'Enemies-to-lovers, small-town. Spice 2.'],
-    ['Salt and Second Chances', 'Tessa Bellweather', 'Cinnamon hot chocolate', 'Second chance, forced proximity. Spice 3.'],
-    ['A Cold Case for Mrs Pettigrew', 'R. J. Okonkwo', 'Earl Grey crème, loose-leaf', 'Cosy mystery, a village fete. Closed door.'],
-    ['The Thorn Between Crowns', 'Imogen Vale', 'Vanilla bean latte', 'Romantasy, slow burn, sprayed edges.']
+    ['Just One More Chapter Bundle', 'Everyday Favourites', 'Tea', 'Romance, slow burn. Merch: sweatshirt, mug, bookmark.'],
+    ['Christmas Bookworm Bundle', 'Christmas', 'Hot Chocolate', 'Cosy & Feel-good. Festive tee and candle.'],
+    ['Beach Read & Iced Latte Bundle', 'Summer Reads', 'Flavoured Coffee', 'Romance, beach-ready. Iced cup and tote.'],
+    ['Cosy Rainy Day Bundle', 'Everyday Favourites', 'Black Coffee', 'Fiction, rainy-day read. Socks and candle.']
   ];
   var tb = document.getElementById('pastRows');
   if (tb) tb.innerHTML = past.map(function (r, i) {
@@ -184,14 +185,15 @@
   }).join('');
 
   /* inside + value */
-  var inside = [['One new paperback (your style)', 27.99], ['Drink for two or three cups, your pick', 17.5], ['Something sweet, local where we can', 8], ['Bookmark, printed here in Australia', 6.95], ['Tissue, ribbon, handwritten note', 5]];
-  var total = inside.reduce(function (n, x) { return n + x[1]; }, 0), price = 59.95;
+  var inside = [['One new paperback (your genre)', 27.99], ['Your drink, a tin or sachets', 17.5], ['Something sweet, local where we can', 8], ['Bookmark, printed here in Australia', 6.95], ['Tissue, ribbon, handwritten note', 5]];
+  var total = inside.reduce(function (n, x) { return n + x[1]; }, 0);
+  var price = Math.min.apply(null, (S.products || []).map(function (p) { return p.price; }));
   var ul = document.getElementById('insideList');
   if (ul) ul.innerHTML = inside.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><span>' + x[1].toFixed(2) + '</span></li>'; }).join('');
-  set('insTot', 'A$' + total.toFixed(2)); set('insPrice', 'A$' + price.toFixed(2)); set('insSave', 'A$' + (total - price).toFixed(2));
+  set('insTot', 'A$' + total.toFixed(2)); set('insPrice', 'from A$' + price.toFixed(2)); set('insSave', 'A$' + (total - price).toFixed(2));
 
   /* shelf */
-  var feat = ['book-brew-box', 'blind-date', 'tea-time-tales', 'cozy-night-in', 'romantasy-bundle', 'reading-journal', 'candle', 'gift-card'];
+  var feat = (S.products || []).slice(0, 8).map(function (p) { return p.id; });
   var cat = document.getElementById('cat');
   if (cat) cat.innerHTML = feat.map(function (id) {
     var p = (S.products || []).filter(function (x) { return x.id === id; })[0];

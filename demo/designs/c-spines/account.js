@@ -2,20 +2,27 @@
   'use strict';
   var S = window.SITE || {}, SP = window.SP, esc = SP.esc, root = document.getElementById('acRoot');
   var UK = 'cc_demo_user', KEY = 'cc_account_v1';
-  var DEF = { planId: '6mo', boxNumber: 2, totalBoxes: 6, genreId: 'romance', drinkId: 'vanilla-bean', format: 'beans', status: 'active', skipped: false, pauseMonths: 0,
+  var DEF = { productId: 'just-one-more-chapter', planId: '6mo', boxNumber: 2, totalBoxes: 6, genreId: 'romance', drinkId: 'tea', status: 'active', skipped: false, pauseMonths: 0,
     addr: { first: 'Emma', last: 'Collins', street: '12 Latrobe Terrace', suburb: 'Paddington', state: 'QLD', pc: '4064' } };
   var st, user = null, mode = 'in', tab = 'sub', tmp, confirmCancel = false;
   try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = Object.assign({}, DEF); }
   try { user = JSON.parse(localStorage.getItem(UK) || 'null'); } catch (e) { user = null; }
-  tmp = { genre: st.genreId, drink: st.drinkId, format: st.format };
+  tmp = { genre: st.genreId, drink: st.drinkId };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function by(arr, id) { return (arr || []).filter(function (x) { return x.id === id; })[0] || {}; }
-  function plan() { return by(S.plans, st.planId); }
-  function rolling() { return plan().type === 'rolling'; }
+  function optVals(key) { var s = (S.optionSets || {})[key] || {}; return s.values || []; }
+  function optBy(key, id) { return optVals(key).filter(function (v) { return v.id === id; })[0] || {}; }
+  function product() { return by(S.products, st.productId).name ? by(S.products, st.productId) : ((S.products || [])[0] || { name: 'Bookish Bundle' }); }
+  function plan() { return ((S.subscription || {}).options || []).filter(function (p) { return p.id === st.planId; })[0] || ((S.subscription || {}).options || [])[0] || { id: '6mo', months: 6, label: '6 months', save: 0.1 }; }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fdate(d) { return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
-  function nextShip() { var d = new Date(); d.setDate(28); d.setMonth(d.getMonth() + 1 + (st.skipped ? 1 : 0) + st.pauseMonths); return d; }
-  var ORD = [['CC-10482', new Date(2026, 10, 28), 'Book & Brew Box: Romance, Vanilla Bean', 59.95, 'Delivered'], ['CC-10311', new Date(2026, 9, 28), 'Book & Brew Box: Romance, Vanilla Bean', 59.95, 'Delivered'], ['CC-10198', new Date(2026, 9, 2), 'Book Lover Soy Candle', 24, 'Delivered'], ['CC-10074', new Date(2026, 8, 28), 'Book & Brew Box: Cozy, Chai', 59.95, 'Delivered']];
+  function nextShip() { var d = new Date(); d.setDate(28); d.setMonth(d.getMonth() + 1 + (st.skipped ? 1 : 0) + (st.pauseMonths || 0)); return d; }
+  var ORD = [
+    ['CC-10482', new Date(2026, 10, 28), 'Just One More Chapter Bundle: Romance, Tea', 99, 'Delivered'],
+    ['CC-10311', new Date(2026, 9, 28), 'Christmas Bookworm Bundle: Romance, Hot Chocolate', 109, 'Delivered'],
+    ['CC-10198', new Date(2026, 9, 2), 'Cosy Rainy Day Bundle: Cosy & Feel-good, Black Coffee', 94.95, 'Delivered'],
+    ['CC-10074', new Date(2026, 8, 28), 'Midnight Mystery Bundle: Mystery / Thriller, Black Coffee', 84.95, 'Delivered']
+  ];
   var STATES = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'];
 
   function authHTML() {
@@ -31,34 +38,33 @@
       '<div class="auth-shelf" aria-hidden="true"><span style="--h:150px;--c:#F29AB6"></span><span style="--h:176px;--c:#B8A4E3"></span><span style="--h:140px;--c:#A9C9A4"></span><span style="--h:164px;--c:#B3264B"></span><span style="--h:154px;--c:#F6B98A"></span></div></div>';
   }
   function overview() {
-    var p = plan(), g = by(S.genres, st.genreId), d = by(S.drinks, st.drinkId), pct = rolling() ? 33 : Math.round(st.boxNumber / st.totalBoxes * 100);
+    var p = product(), pl = plan(), g = optBy('genre', st.genreId), d = optBy('drink', st.drinkId);
+    var total = st.totalBoxes || pl.months || 1, pct = Math.round(Math.min(st.boxNumber, total) / total * 100);
     var lbl = st.status === 'cancelled' ? 'Ends after this box' : st.pauseMonths ? 'Paused ' + st.pauseMonths + ' mo' : st.skipped ? 'Next box skipped' : 'Active';
     var ship = st.status === 'cancelled' ? 'No further boxes' : fdate(nextShip());
-    return '<div class="sub-card"><div class="sub-top"><div><p class="kicker">Your subscription</p><h2>' + esc(p.name) + '</h2></div><span class="pill">' + esc(lbl) + '</span></div>' +
-      '<p class="prog-l"><b>' + (rolling() ? 'Box ' + st.boxNumber + ' (rolling)' : 'Box ' + st.boxNumber + ' of ' + st.totalBoxes) + '</b>' + (rolling() ? '' : ' &middot; ' + (st.totalBoxes - st.boxNumber) + ' to come') + '</p>' +
+    var subline = SP.clean(p.name) + ' · ' + pl.label + ' · box ' + st.boxNumber + ' of ' + total + ' · ' + (g.label || '') + ' · ' + (d.label || '');
+    return '<div class="sub-card"><div class="sub-top"><div><p class="kicker">Your subscription</p><h2>' + esc(SP.clean(p.name)) + '</h2></div><span class="pill">' + esc(lbl) + '</span></div>' +
+      '<p class="prog-l"><b id="subLine">' + esc(subline) + '</b></p>' +
       '<div class="prog" role="progressbar" aria-label="Boxes received" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
-      '<dl class="facts"><div><dt>Next box posts</dt><dd class="foil">' + esc(ship) + '</dd></div><div><dt>Book style</dt><dd>' + esc(SP.clean(g.name)) + '</dd></div><div><dt>Drink</dt><dd>' + esc(SP.clean(d.name)) + '</dd></div>' + (d.type === 'coffee' ? '<div><dt>Coffee format</dt><dd>' + esc(by(S.coffeeFormats, st.format).name || '') + '</dd></div>' : '') + '</dl>' +
-      '<p class="btns"><button class="btn" type="button" data-tab="next">Change next box</button><button class="btn alt" type="button" data-tab="manage">Skip or pause</button></p></div>';
+      '<dl class="facts"><div><dt>Next box posts</dt><dd class="foil">' + esc(ship) + '</dd></div><div><dt>Length</dt><dd>' + esc(pl.label) + '</dd></div><div><dt>Book genre</dt><dd>' + esc(g.label || '') + '</dd></div><div><dt>Drink</dt><dd>' + esc(d.label || '') + '</dd></div></dl>' +
+      '<p class="btns"><button class="btn" type="button" data-tab="next">Change next box</button><button class="btn alt" type="button" data-tab="manage">Skip or cancel</button></p></div>';
   }
-  function pills(group, arr, sel, sub) {
+  function pills(group, arr, sel) {
     return '<div class="pills" role="radiogroup" aria-label="' + group + '">' + arr.map(function (x) {
-      return '<button type="button" class="pill-opt" role="radio" aria-checked="' + (x.id === sel) + '" data-g="' + group + '" data-id="' + esc(x.id) + '">' + esc(SP.clean(x.name)) + '</button>';
+      return '<button type="button" class="pill-opt" role="radio" aria-checked="' + (x.id === sel) + '" data-g="' + group + '" data-id="' + esc(x.id) + '">' + esc(SP.clean(x.label)) + '</button>';
     }).join('') + '</div>';
   }
   function nextBox() {
-    return '<div class="panel"><h2>Change your next box</h2><p>For box ' + (st.boxNumber + 1) + (rolling() ? '' : ' of ' + st.totalBoxes) + '. Changes apply before the 20th.</p>' +
-      '<h3>Book style</h3>' + pills('genre', S.genres, tmp.genre) + '<h3>Drink</h3>' + pills('drink', S.drinks, tmp.drink) +
-      (by(S.drinks, tmp.drink).type === 'coffee' ? '<h3>Coffee format</h3>' + pills('format', S.coffeeFormats, tmp.format) : '') +
+    return '<div class="panel"><h2>Change your next box</h2><p>For box ' + (st.boxNumber + 1) + ' of ' + (st.totalBoxes || plan().months) + '. Changes apply before the 20th.</p>' +
+      '<h3>Book genre</h3>' + pills('genre', optVals('genre'), tmp.genre) + '<h3>Drink</h3>' + pills('drink', optVals('drink'), tmp.drink) +
       '<p class="btns"><button class="btn" type="button" id="savePrefs">Save changes</button></p></div>';
   }
   function manage() {
-    var p = plan(), h = '<div class="panel"><h2>Skip, pause or cancel</h2>';
+    var pl = plan(), h = '<div class="panel"><h2>Skip or cancel</h2>';
     if (st.status === 'cancelled') h += '<p>Your subscription ends after the current box.</p><button class="btn" type="button" id="restart">Restart subscription</button>';
-    else if (rolling()) {
-      h += '<div class="mrow"><div><h3>Skip next month</h3><p>' + (st.skipped ? 'Next box skipped. Posting resumes ' + fdate(nextShip()) + '.' : 'Skip one month at no charge, any time before the 20th.') + '</p></div><button class="btn alt sm" type="button" id="skip">' + (st.skipped ? 'Undo skip' : 'Skip next box') + '</button></div>' +
-        '<div class="mrow"><div><h3>Pause</h3><p>' + (st.pauseMonths ? 'Paused for ' + st.pauseMonths + ' month(s).' : 'Take a break for 1 to 3 months.') + '</p></div><div class="inl">' + (st.pauseMonths ? '<button class="btn alt sm" type="button" id="resume">Resume now</button>' : '<label class="vh" for="pauseLen">Pause length</label><select id="pauseLen"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option></select><button class="btn alt sm" type="button" id="pause">Pause</button>') + '</div></div>' +
-        '<div class="mrow"><div><h3>Cancel</h3><p>No fees, no lock-in. Cancel before the 20th to skip the next box.</p></div>' + (confirmCancel ? '<div class="inl" role="alert"><span>Cancel for sure?</span><button class="btn sm" type="button" id="cancelYes">Yes, cancel</button><button class="btn alt sm" type="button" id="cancelNo">Keep it</button></div>' : '<button class="btn alt sm" type="button" id="cancel">Cancel subscription</button>') + '</div>';
-    } else h += '<p><b>' + esc(p.name) + '</b> is prepaid, with <b>' + (st.totalBoxes - st.boxNumber) + ' boxes to come</b> out of ' + st.totalBoxes + '. Prepaid plans cannot be skipped, paused or cancelled, but you can change the book style and drink for each box.</p><button class="btn" type="button" data-tab="next">Change next box</button>';
+    else h += '<div class="mrow"><div><h3>Skip next box</h3><p>' + (st.skipped ? 'Next box skipped. Posting resumes ' + fdate(nextShip()) + '.' : 'Skip one box at no charge, any time before the 20th. It moves to the end of your term.') + '</p></div><button class="btn alt sm" type="button" id="skip">' + (st.skipped ? 'Undo skip' : 'Skip next box') + '</button></div>' +
+      '<div class="mrow"><div><h3>Pause</h3><p>' + (st.pauseMonths ? 'Paused for ' + st.pauseMonths + ' month(s).' : 'Take a break for 1 to 3 months. Your paid term picks up where it left off.') + '</p></div><div class="inl">' + (st.pauseMonths ? '<button class="btn alt sm" type="button" id="resume">Resume now</button>' : '<label class="vh" for="pauseLen">Pause length</label><select id="pauseLen"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option></select><button class="btn alt sm" type="button" id="pause">Pause</button>') + '</div></div>' +
+      '<div class="mrow"><div><h3>Cancel</h3><p>No fees, no lock-in. Cancel before the 20th; a paid term runs to its last box.</p></div>' + (confirmCancel ? '<div class="inl" role="alert"><span>Cancel for sure?</span><button class="btn sm" type="button" id="cancelYes">Yes, cancel</button><button class="btn alt sm" type="button" id="cancelNo">Keep it</button></div>' : '<button class="btn alt sm" type="button" id="cancel">Cancel subscription</button>') + '</div>';
     return h + '</div>';
   }
   function orders() {
@@ -86,7 +92,7 @@
     var id = t.id;
     if (id === 'forgot') { document.getElementById('forgotMsg').hidden = false; }
     else if (id === 'signout') { user = null; try { localStorage.removeItem(UK); } catch (x) {} mode = 'in'; render('input'); showToast('Signed out'); }
-    else if (id === 'savePrefs') { st.genreId = tmp.genre; st.drinkId = tmp.drink; st.format = tmp.format; save(); showToast('Next box saved'); }
+    else if (id === 'savePrefs') { st.genreId = tmp.genre; st.drinkId = tmp.drink; save(); showToast('Next box saved'); }
     else if (id === 'skip') { st.skipped = !st.skipped; save(); render('#skip'); showToast(st.skipped ? 'Next box skipped' : 'Skip undone'); }
     else if (id === 'pause') { st.pauseMonths = parseInt(document.getElementById('pauseLen').value, 10); save(); render('#resume'); showToast('Paused for ' + st.pauseMonths + ' month(s)'); }
     else if (id === 'resume') { st.pauseMonths = 0; save(); render('#pause'); showToast('Subscription resumed'); }

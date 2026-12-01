@@ -4,108 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Assistant:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<title>Chapter &amp; Cup | Book &amp; Brew Boxes Australia</title>
-<meta name="description" content="Pick a book genre and a drink. We post your cosy box Australia-wide. Unplug, sip and turn the page.">
-<link rel="stylesheet" href="assets/css/pages/index.css">
+<link rel="stylesheet" href="assets/css/pages/home.css">
+<title>Chapter &amp; Cup | Bookish Bundles Australia</title>
+<meta name="description" content="Bookish Bundles posted Australia-wide: a wrapped blind date with a book, your favourite drink and cosy extras. Buy once or subscribe for 3, 6 or 12 months.">
+<link rel="stylesheet" href="assets/css/girly.css">
 </head>
-<body>
+<body class="gh-home">
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
-  <!-- BANNER SLIDESHOW -->
-  <section class="banner" id="banner" aria-roledescription="carousel" aria-label="Featured collections">
-    <div class="banner-track" id="bannerTrack"></div>
-    <button class="banner-arrow prev" type="button" id="bnPrev" aria-label="Previous slide"><i class="ph-light ph-caret-left"></i></button>
-    <button class="banner-arrow next" type="button" id="bnNext" aria-label="Next slide"><i class="ph-light ph-caret-right"></i></button>
-    <div class="banner-ctrl"><button type="button" id="bnPause" aria-label="Pause slideshow"><i class="ph-light ph-pause"></i></button><div class="banner-dots" id="bnDots"></div></div>
+
+  <!-- FULL-SCREEN HERO SLIDER -->
+  <section class="gh-hero" id="hero" aria-roledescription="carousel" aria-label="Featured bundles">
+    <div class="gh-slides" id="heroSlides"></div>
+    <button class="gh-arrow gh-prev" type="button" id="heroPrev" aria-label="Previous slide"><i class="ph-light ph-caret-left"></i></button>
+    <button class="gh-arrow gh-next" type="button" id="heroNext" aria-label="Next slide"><i class="ph-light ph-caret-right"></i></button>
+    <div class="gh-dots" id="heroDots"></div>
   </section>
 
-  <!-- PROMO TEXT -->
-  <section class="promo-block"><div class="container reveal">
-    <h1 class="promo-title">Cosy book &amp; brew boxes, <em class="accent">posted with love</em> &#128140;</h1>
-    <p class="mb-0">Free shipping on all subscription boxes Australia-wide &middot; Pay in 4 with Afterpay or Zip &middot; 18+ spicy options available</p>
-  </div></section>
+  <!-- MOVING STRIP -->
+  <div class="gh-marquee" aria-label="Shop information">
+    <div class="gh-marquee-track" id="marquee"></div>
+  </div>
 
-  <div id="collectionRows"></div>
+  <!-- COLLECTION TILES -->
+  <section class="gh-wide gh-sec">
+    <div class="gh-head gh-head-center">
+      <p class="gh-script">pick your season</p>
+      <h2>Shop the Bookish Bundles</h2>
+    </div>
+    <div class="gh-tiles" id="tiles"></div>
+  </section>
 
-  <!-- SUBSCRIPTION CLUB -->
-  <section class="section">
-    <div class="container"><div class="row align-items-center g-5">
-      <div class="col-lg-6 reveal"><img class="img-round" src="../../assets/img/stock/bookcoffee-2.jpg" alt="A cosy book and a warm drink on a blanket" loading="lazy" width="900" height="700" style="aspect-ratio:9/7"></div>
-      <div class="col-lg-6 reveal reveal-delay-1">
-        <span class="eyebrow">Never run out of cosy</span>
-        <h2>Join the Subscription Club <span aria-hidden="true">&#128257;</span></h2>
-        <p class="lead">A new book and brew at your door every month. Pause or cancel anytime.</p>
-        <ul class="club-list list-unstyled mb-4">
-          <li><span aria-hidden="true">&#128184;</span> Save 10% on every box</li>
-          <li><span aria-hidden="true">&#128666;</span> Free shipping Australia-wide</li>
-          <li><span aria-hidden="true">&#127873;</span> Prepay 3, 6 or 12 months and save more</li>
-          <li><span aria-hidden="true">&#128141;</span> Pay in 3 on prepaid plans</li>
+  <!-- ROW: CHRISTMAS -->
+  <section class="gh-wide gh-sec gh-soft" id="row-christmas"></section>
+
+  <!-- SUBSCRIBE BAND -->
+  <section class="gh-wide gh-sec">
+    <div class="gh-sub">
+      <div class="gh-sub-img"><img src="../../assets/img/stock/tea-2.jpg" alt="A cup of tea next to an open book" width="900" height="900" loading="lazy"></div>
+      <div class="gh-sub-copy">
+        <p class="gh-script">love it every month?</p>
+        <h2>Any bundle can be a subscription</h2>
+        <p>Pick a bundle, choose your book genre and your drink, then choose <strong>Subscribe &amp; save</strong>. A new book and a fresh drink arrive each month in the same bundle style.</p>
+        <ul class="gh-plans">
+          <li><strong>3 months</strong><span>save 5%</span></li>
+          <li><strong>6 months</strong><span>save 10%</span></li>
+          <li><strong>12 months</strong><span>save 15%</span></li>
         </ul>
-        <div class="d-flex flex-wrap gap-3"><a class="btn-cc btn-cc-primary" href="product.html?id=book-brew-box">Start my subscription</a><a class="btn-cc btn-cc-outline" href="subscriptions.html">See plans</a></div>
+        <p class="gh-small">Free postage on every subscription · Pay in 3 at checkout · Skip or cancel before the 20th</p>
+        <a class="gh-btn" href="shop.html">Shop bundles</a>
       </div>
-    </div></div>
-  </section>
-
-  <!-- SHOP BY STYLE -->
-  <section class="section-sm bg-blush-light">
-    <div class="container">
-      <div class="section-head reveal mb-4"><h2>Shop by style <span aria-hidden="true">&#128214;</span></h2><p class="lead mb-0">Pick the kind of story you are in the mood for.</p></div>
-      <div class="style-row" id="styleRow"></div>
     </div>
   </section>
 
-  <div id="goodiesRow"></div>
+  <!-- ROW: SUMMER -->
+  <section class="gh-wide gh-sec" id="row-summer"></section>
+
+  <!-- HOW IT WORKS -->
+  <section class="gh-sec gh-blush">
+    <div class="container">
+      <div class="gh-head gh-head-center">
+        <p class="gh-script">easy as</p>
+        <h2>How it works</h2>
+      </div>
+      <ol class="gh-steps">
+        <li><span class="gh-num">1</span><h3>Choose a bundle</h3><p>Every bundle has its own little theme, with merch to match.</p></li>
+        <li><span class="gh-num">2</span><h3>Pick your genre &amp; drink</h3><p>Romance, mystery, fantasy and more, plus hot choc, coffee or tea. Or tap Surprise me.</p></li>
+        <li><span class="gh-num">3</span><h3>One-off or subscribe</h3><p>Buy it once as a treat or a gift, or get it for 3, 6 or 12 months.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ROW: EVERYDAY -->
+  <section class="gh-wide gh-sec" id="row-everyday"></section>
 
   <!-- REVIEWS -->
-  <section class="section bg-blush-light">
+  <section class="gh-sec gh-soft">
     <div class="container">
-      <div class="section-head reveal"><h2>Readers are smitten <span aria-hidden="true">&#128150;</span></h2><p class="lead mb-0"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Loved by cosy readers across Australia</p></div>
-      <div class="review-strip" id="reviewStrip"></div>
-    </div>
-  </section>
-
-  <!-- OUR STORY -->
-  <section class="section">
-    <div class="container"><div class="row align-items-center g-5">
-      <div class="col-lg-6 order-lg-2 reveal"><img class="img-round" src="../../assets/img/stock/reading-1.jpg" alt="Reading on the sofa with a warm drink" loading="lazy" width="900" height="700" style="aspect-ratio:9/7"></div>
-      <div class="col-lg-6 reveal reveal-delay-1">
-        <span class="eyebrow">Our story</span>
-        <h2>Unplug. Less screen time, <em class="accent">more joy</em> &#129528;</h2>
-        <p class="lead">Chapter &amp; Cup is a little invitation to slow down. Put the phone in another room, light a candle and lose yourself in a story with a warm drink in hand.</p>
-        <a class="btn-cc btn-cc-outline" href="about.html">Read our story</a>
+      <div class="gh-head gh-head-center">
+        <p class="gh-script">happy readers</p>
+        <h2>What our readers say</h2>
+        <p class="gh-rating"><span class="gh-stars" aria-hidden="true"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></span> 4.9 from 1,200+ reviews</p>
       </div>
-    </div></div>
+      <div class="gh-reviews" id="reviews"></div>
+    </div>
   </section>
 
   <!-- INSTAGRAM -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="section-head reveal"><h2>#ChapterAndCup <span aria-hidden="true">&#128248;</span></h2></div>
-      <div class="row g-2 g-md-3 ig-grid" id="igGrid"></div>
+  <section class="gh-sec gh-ig-sec">
+    <div class="gh-head gh-head-center">
+      <p class="gh-script">come say hi</p>
+      <h2>@chapterandcup</h2>
     </div>
+    <div class="gh-ig" id="ig"></div>
   </section>
 
   <!-- NEWSLETTER -->
-  <section class="section bg-lavender-light">
+  <section class="gh-news">
     <div class="container">
-      <div class="newsletter-card reveal">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-6"><span class="eyebrow">The book club letter</span><h2 class="mb-2">Join our <em class="accent">cosy</em> list</h2><p class="mb-0 text-muted-cc">Reading lists, new flavours and 10% off your first order.</p></div>
-          <div class="col-lg-6">
-            <form class="newsletter-form js-newsletter" novalidate>
-              <label class="visually-hidden" for="nl-home">Email address</label>
-              <input class="form-control" id="nl-home" type="email" placeholder="you@email.com" required>
-              <button class="btn-cc btn-cc-primary" type="submit">Subscribe</button>
-            </form>
-          </div>
+      <div class="gh-news-in">
+        <div>
+          <h2>Get 10% off your first bundle</h2>
+          <p>New bundles, reading lists and the odd bookish giveaway. No spam, promise.</p>
         </div>
+        <form class="gh-news-form js-newsletter" novalidate>
+          <label class="visually-hidden" for="nl-home">Email address</label>
+          <input id="nl-home" type="email" placeholder="Your email" required>
+          <button type="submit">Sign me up</button>
+        </form>
       </div>
     </div>
   </section>
@@ -116,6 +129,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/pages/index.js"></script>
+<script src="assets/js/pages/home.js"></script>
 </body>
 </html>

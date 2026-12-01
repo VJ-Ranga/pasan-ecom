@@ -8,7 +8,7 @@
   function find(list, v) { v = String(v == null ? '' : v).toLowerCase(); return (list || []).filter(function (x) { return String(x.id).toLowerCase() === v || String(x.name).toLowerCase() === v; })[0]; }
   function nm(list, v) { var f = find(list, v); return f ? f.name : (typeof v === 'string' ? v : ''); }
 
-  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType && i.meta.planType !== 'one-off'; }); }
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function metaList(m) {
     m = m || {}; var o = [];
     function add(l, v) { if (v) o.push('<li><strong>' + esc(l) + ':</strong> ' + esc(v) + '</li>'); }
@@ -32,7 +32,7 @@
   function render() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="cart-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><h2>Your cart is <em class="accent">empty</em></h2><p>Nothing here yet. Pick a box, choose your book style and your cosy drink, or browse our bundles.</p><div class="cta"><a class="btn-cc btn-cc-primary" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a><a class="btn-cc btn-cc-outline" href="shop.html">Browse the shop</a></div></div>';
+      root.innerHTML = '<div class="cart-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><h2>Your cart is <em class="accent">empty</em></h2><p>Choose a bundle, your book genre and your cosy drink.</p><div class="cta"><a class="btn-cc btn-cc-primary" href="shop.html">Shop bundles</a></div></div>';
       return;
     }
     var sub = Cart.subtotal(), d = discount(sub), sh = ship(), total = sub - d + (sh ? sh.amt : 0);

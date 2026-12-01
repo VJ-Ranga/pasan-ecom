@@ -12,7 +12,7 @@
      Cart.clear()
      Cart.count()            -> total qty
      Cart.subtotal()         -> sum price*qty
-     Cart.hasPackage()       -> true if any box item is a package (free shipping)
+     Cart.hasPackage()       -> true if any item is a prepaid subscription
    Events: document fires 'cart:change' (detail = items) after any change.
    Rendered automatically: #site-header, #site-footer, WhatsApp float,
    announcement bar. Body class "header-transparent" = transparent header
@@ -99,10 +99,10 @@
     clear: function () { write([]); },
     count: function () { return Cart.get().reduce(function (n, i) { return n + i.qty; }, 0); },
     subtotal: function () { return Cart.get().reduce(function (n, i) { return n + i.price * i.qty; }, 0); },
-    /* a "package" = prepaid or rolling plan box (meta.planType !== 'one-off') */
+    /* prepaid subscriptions ship free */
     hasPackage: function () {
       return Cart.get().some(function (i) {
-        return i.meta && i.meta.planType && i.meta.planType !== 'one-off';
+        return i.meta && i.meta.planType === 'prepaid';
       });
     }
   };
@@ -124,22 +124,20 @@
   /* ---------- announcement + header ---------- */
   var NAV = [
     { label: 'Home', href: 'index.html' },
-    { label: 'Book & Brew Boxes', href: 'shop.html?c=book-brew' },
-    { label: 'Blind Date 💌', href: 'shop.html?c=blind-date' },
-    { label: 'Bookish Bundles', href: 'shop.html?c=bundles' },
-    { label: 'Subscription Club 🔁', href: 'subscriptions.html', kids: [
-      { label: 'How it works', href: 'how-it-works.html' }, { label: 'Plans', href: 'subscriptions.html#plans' }] },
-    { label: 'Goodies', href: 'shop.html?c=accessories', kids: [
-      { label: 'Coffee & Tea', href: 'shop.html?c=coffee-tea' }, { label: 'Bookish Goodies', href: 'shop.html?c=accessories' },
-      { label: 'Gift Cards', href: 'shop.html?c=gift-cards' }] },
+    { label: 'Shop', href: 'shop.html', kids: [
+      { label: 'Christmas', href: 'shop.html?season=christmas' },
+      { label: 'Summer Reads', href: 'shop.html?season=summer' },
+      { label: 'Everyday Favourites', href: 'shop.html?season=everyday' },
+      { label: 'All bundles', href: 'shop.html' }] },
+    { label: 'How it works', href: 'how-it-works.html' },
     { label: 'About', href: 'about.html' }, { label: 'FAQ', href: 'faq.html' }, { label: 'Contact', href: 'contact.html' }
   ];
-  var ANNOUNCE = ['Free shipping on subscription boxes Australia-wide 🚚', 'Pay in 4 with Afterpay or Zip 💕', 'Hand-packed with love in Australia 🎀'];
+  var ANNOUNCE = ['Free postage on subscriptions Australia-wide 🚚', 'Every bundle can be one-off or prepaid 💕', 'Hand-packed with love in Australia 🎀'];
   function isActive(href) {
     var parts = href.split('#')[0].split('?'), f = parts[0];
-    var cur = new URLSearchParams(location.search).get('c') || '';
-    var want = (parts[1] || '').replace('c=', '');
-    if (f === 'shop.html') return file === 'shop.html' && want && want === cur;
+    var cur = new URLSearchParams(location.search).get('season') || '';
+    var want = (parts[1] || '').replace('season=', '');
+    if (f === 'shop.html') return file === 'shop.html' && (!want || want === cur);
     if (file === 'product.html') return false;
     return f === activeFile;
   }
@@ -176,7 +174,7 @@
       '<div class="offcanvas-header"><span class="brand" id="mobileMenuLabel">' + esc(S.brand.name) + '</span>' +
       '<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>' +
       '<div class="offcanvas-body"><ul class="mobile-nav">' + NAV.map(mobileItem).join('') + '<li><a href="account.html">My account</a></li></ul>' +
-      '<a class="btn-cc btn-cc-primary btn-cc-block mt-4" href="product.html?id=book-brew-box">Shop the Book &amp; Brew Box</a></div></div>' +
+      '<a class="btn-cc btn-cc-primary btn-cc-block mt-4" href="shop.html">Shop bundles</a></div></div>' +
       '<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search products" hidden><div class="search-box">' +
       '<form role="search" id="searchForm"><label class="visually-hidden" for="searchInput">Search products</label><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i>' +
       '<input id="searchInput" type="search" placeholder="Search boxes, bundles, goodies..." autocomplete="off"><button type="button" class="icon-btn" id="searchClose" aria-label="Close search"><i class="ph-light ph-x"></i></button></form>' +
@@ -249,7 +247,7 @@
         '<p>' + esc(b.tagline) + ' A book, a brew and a little time away from the screen. Proudly Australian.</p>' +
         '<div class="footer-social">' + b.socials.map(function (s) {
           return '<a href="' + s.url + '" aria-label="' + esc(s.name) + '"><i class="' + s.icon + '"></i></a>'; }).join('') + '</div></div>' +
-        col('Explore', [['Build your box', 'build-your-box.html'], ['Subscriptions', 'subscriptions.html'], ['Shop', 'shop.html'], ['How it works', 'how-it-works.html']]) +
+        col('Explore', [['Shop bundles', 'shop.html'], ['Christmas', 'shop.html?season=christmas'], ['Summer Reads', 'shop.html?season=summer'], ['How it works', 'how-it-works.html']]) +
         col('Help', [['FAQ', 'faq.html'], ['Contact', 'contact.html'], ['About us', 'about.html'], ['My account', 'account.html']]) +
         '<div class="col-lg-4"><h5>Join the book club newsletter</h5><p>Reading lists, cosy ideas and 10% off your first order.</p>' +
         '<form class="newsletter-form js-newsletter" novalidate><label class="visually-hidden" for="nl-footer">Email address</label>' +

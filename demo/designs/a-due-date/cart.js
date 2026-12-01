@@ -4,7 +4,7 @@
   function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function save(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   var promo = load('cc_promo'), postcode = load('cc_postcode'), msg = { promo: '', pc: '' };
-  function pkg() { return Cart.hasPackage(); }
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function metaList(m) {
     m = m || {}; var o = [];
     function add(l, v) { if (v) o.push('<li><b>' + esc(l) + '</b> ' + esc(v) + '</li>'); }
@@ -25,7 +25,7 @@
   function render() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="pg-head"><span class="lab">Borrowing slip</span><h1>Nothing on your slip</h1></div><div class="slip empty"><p>Your cart is empty. Start with the box most people borrow first, or have a wander through the catalogue.</p><div class="acts"><a class="btn" href="' + P + 'product.html?id=book-brew-box">Build your box</a><a class="btn alt" href="' + P + 'shop.html">Browse the shop</a></div></div>';
+      root.innerHTML = '<div class="pg-head"><span class="lab">Borrowing slip</span><h1>Nothing on your slip</h1></div><div class="slip empty"><p>Your cart is empty. Start with a Bookish Bundle, or have a wander through the catalogue.</p><div class="acts"><a class="btn" href="' + P + 'shop.html">Shop bundles</a><a class="btn alt" href="' + P + 'shop.html">Browse the shop</a></div></div>';
       return;
     }
     var sub = Cart.subtotal(), d = discount(sub), sh = ship(), total = sub - d + (sh ? sh.amt : 0), pr = promoObj();

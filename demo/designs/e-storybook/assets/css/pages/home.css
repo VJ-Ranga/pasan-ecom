@@ -1,0 +1,141 @@
+/* E Storybook homepage, laid out like the reference (gigiandco.co.uk):
+   full-width image slider, centred pink Archivo Black headings,
+   4-up product grids, square corners. Tokens come from girly.css. */
+
+.gh-home main{background:#fff}
+.gh-wide{padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+.gh-sec{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.gh-soft{background:var(--g-soft)}
+.gh-blush{background:var(--g-soft)}
+
+/* headings: centred, pink, Archivo Black, like the reference */
+.gh-head{margin:0 auto clamp(20px,3vw,36px);text-align:center;max-width:760px}
+.gh-head h2,.gh-row-head h2,.gh-sub-copy h2,.gh-news h2{font-family:var(--g-head);color:var(--g-pink);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;margin:0}
+.gh-script{font-family:'Pacifico',cursive;color:var(--g-pink);opacity:.8;font-size:1.1rem;margin:0 0 4px}
+.gh-rating{margin:10px 0 0;color:var(--g-text)}
+
+/* ---------- full-width hero slider, 85vh ---------- */
+.gh-hero{position:relative;width:100%;height:85vh;min-height:520px;max-height:1000px;overflow:hidden;background:var(--g-soft)}
+.gh-slides{position:absolute;inset:0}
+.gh-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.gh-slide.is-on{opacity:1;visibility:visible}
+.gh-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease}
+.gh-slide.is-on img{transform:scale(1)}
+.gh-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(90,42,69,.55) 0%,rgba(90,42,69,.15) 45%,rgba(90,42,69,0) 70%)}
+.gh-slide-copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(56px,9vh,110px);text-align:center;padding:0 20px;color:#fff}
+.gh-tag{display:inline-block;background:var(--g-pink);color:#fff;font-family:var(--g-body);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;margin-bottom:14px}
+.gh-slide-copy h1{font-family:var(--g-head);color:#fff!important;font-size:clamp(2rem,5vw,4rem);line-height:1.05;max-width:900px;margin:0 auto 12px;text-shadow:0 2px 18px rgba(90,42,69,.35)}
+.gh-slide-copy p{color:#fff;font-size:clamp(1rem,1.4vw,1.2rem);max-width:600px;margin:0 auto 22px}
+.gh-slide-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gh-btn{display:inline-block;padding:14px 32px;text-decoration:none;font-weight:600;letter-spacing:1px}
+.gh-btn-white{background:#fff!important;border-color:#fff!important;color:var(--g-pink)!important}
+.gh-btn-white:hover{background:var(--g-soft)!important;border-color:var(--g-soft)!important}
+.gh-btn-ghost{background:transparent!important;border:1px solid #fff!important;color:#fff!important}
+.gh-btn-ghost:hover{background:rgba(255,255,255,.15)!important}
+.gh-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:48px;height:48px;border:0;background:rgba(255,255,255,.9);color:var(--g-pink);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gh-arrow:hover{background:#fff}
+.gh-prev{left:clamp(10px,2vw,28px)}.gh-next{right:clamp(10px,2vw,28px)}
+.gh-dots{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px}
+.gh-dots button{width:34px;height:4px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+.gh-dots button[aria-current="true"]{background:#fff}
+@media(max-width:600px){.gh-hero{height:80svh}.gh-arrow{display:none}.gh-slide-copy{bottom:64px}}
+
+/* ---------- moving strip ---------- */
+.gh-marquee{background:var(--g-pink);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0}
+.gh-marquee-track{display:flex;width:max-content;animation:gh-marq 32s linear infinite}
+.gh-marquee-track>div{display:flex;align-items:center}
+.gh-marquee span{font-family:var(--g-body);font-weight:600;letter-spacing:1.2px;font-size:14px;text-transform:uppercase;padding:0 18px;color:#fff}
+.gh-marquee i{color:#fff;font-size:13px}
+@keyframes gh-marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.gh-marquee-track{animation:none}.gh-slide,.gh-slide img{transition:none}}
+
+/* ---------- season tiles ---------- */
+.gh-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gh-tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;text-decoration:none}
+.gh-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gh-tile:hover img{transform:scale(1.04)}
+.gh-tile-label{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;color:var(--g-pink);font-family:var(--g-head);font-size:1.15rem;line-height:1.2;padding:14px 48px 14px 18px;display:block}
+.gh-tile-label small{display:block;font-family:var(--g-body);font-size:13px;color:var(--g-text);letter-spacing:.6px;margin-top:2px}
+.gh-tile-label i{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:767px){.gh-tiles{grid-template-columns:1fr;gap:10px}.gh-tile{aspect-ratio:16/10}}
+
+/* ---------- product rows ---------- */
+.gh-row-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.gh-row-head p{margin:6px 0 0;color:var(--g-text)}
+.gh-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;text-decoration:none;white-space:nowrap}
+.gh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+@media(min-width:1700px){.gh-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:991px){.gh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-row-head{align-items:flex-start;flex-direction:column}}
+
+/* product card, plain like the reference */
+.gh-card{min-width:0}
+.gh-card-media{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--g-soft)}
+.gh-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s ease,transform .6s ease}
+.gh-card-alt{opacity:0}
+.gh-card:hover .gh-card-alt{opacity:1}
+.gh-card:hover .gh-card-media img{transform:scale(1.03)}
+.gh-badge{position:absolute;z-index:2;top:12px;left:12px;padding:5px 10px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:600}
+.gh-badge.is-sale{background:var(--g-pink-dark)!important}
+.gh-card-cta{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;background:var(--g-pink);color:#fff;text-align:center;padding:11px;font-weight:600;letter-spacing:1px;font-size:14px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.gh-card:hover .gh-card-cta,.gh-card:focus-within .gh-card-cta{opacity:1;transform:none}
+@media(hover:none){.gh-card-cta{display:none}}
+.gh-card-title{font-family:var(--g-body)!important;font-size:15px!important;font-weight:600;line-height:1.35;margin:12px 0 4px;color:var(--g-pink)}
+.gh-card-title a{color:var(--g-pink);text-decoration:none}
+.gh-card-title a:hover{text-decoration:underline}
+.gh-card-rate{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;color:var(--g-text)}
+.gh-stars{color:var(--g-pink);font-size:13px;letter-spacing:1px}
+.gh-card-price{margin:0;color:var(--g-pink);font-size:16px;letter-spacing:1px}
+.gh-card-price s{color:var(--g-text);opacity:.7;font-size:14px;margin-left:6px}
+.gh-card-price .now{color:var(--g-pink-dark);font-weight:700}
+.gh-card-sub{margin:2px 0 0;font-size:13px;color:var(--g-text)}
+
+/* ---------- subscribe band ---------- */
+.gh-sub{display:grid;grid-template-columns:1fr 1fr;background:var(--g-soft);align-items:stretch}
+.gh-sub-img{min-height:420px}
+.gh-sub-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gh-sub-copy{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gh-sub-copy h2{margin-bottom:14px}
+.gh-sub-copy p{color:var(--g-text);max-width:520px}
+.gh-plans{list-style:none;padding:0;margin:8px 0 14px;display:flex;flex-wrap:wrap;gap:10px}
+.gh-plans li{background:#fff;border:1px solid var(--g-line);padding:12px 18px;display:flex;flex-direction:column;min-width:120px}
+.gh-plans strong{font-family:var(--g-head);font-weight:400;color:var(--g-pink);font-size:1.05rem}
+.gh-plans span{font-size:14px;color:var(--g-text)}
+.gh-small{font-size:14px;margin-bottom:20px}
+@media(max-width:860px){.gh-sub{grid-template-columns:1fr}.gh-sub-img{min-height:280px}}
+
+/* ---------- how it works ---------- */
+.gh-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);text-align:center}
+.gh-num{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;background:var(--g-pink);color:#fff;font-family:var(--g-head);font-size:1.3rem;margin-bottom:14px}
+.gh-steps h3{font-size:1.15rem;margin:0 0 8px}
+.gh-steps p{margin:0 auto;max-width:300px}
+@media(max-width:767px){.gh-steps{grid-template-columns:1fr}}
+
+/* ---------- reviews ---------- */
+.gh-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gh-review{background:#fff;border:1px solid var(--g-line);padding:24px;margin:0;display:flex;flex-direction:column;gap:12px}
+.gh-review blockquote{margin:0;color:var(--g-ink);font-size:16px;line-height:1.6}
+.gh-review figcaption{font-size:14px;color:var(--g-text);margin-top:auto}
+.gh-review figcaption a{display:block;margin-top:4px;font-weight:600;text-decoration:none}
+@media(max-width:860px){.gh-reviews{grid-template-columns:1fr}}
+
+/* ---------- instagram ---------- */
+.gh-ig-sec{padding-bottom:0}
+.gh-ig{display:grid;grid-template-columns:repeat(6,1fr)}
+.gh-ig a{position:relative;display:block;aspect-ratio:1/1;overflow:hidden}
+.gh-ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gh-ig i{position:absolute;inset:0;margin:auto;width:32px;height:32px;font-size:32px;color:#fff;opacity:0;transition:opacity .25s}
+.gh-ig a::after{content:"";position:absolute;inset:0;background:rgba(242,81,161,.35);opacity:0;transition:opacity .25s}
+.gh-ig a:hover::after,.gh-ig a:hover i{opacity:1}
+.gh-ig i{z-index:2}
+@media(max-width:767px){.gh-ig{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- newsletter ---------- */
+.gh-news{background:var(--g-pink);padding:clamp(36px,5vw,56px) 0}
+.gh-news-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.gh-news h2{color:#fff!important;margin-bottom:6px}
+.gh-news p{color:#fff;margin:0}
+.gh-news-form{display:flex;flex:1 1 360px;max-width:520px}
+.gh-news-form input{flex:1;min-width:0;padding:14px 16px;border:0!important;font-size:16px}
+.gh-news-form button{border:0;background:var(--g-ink);color:#fff;padding:0 26px;font-weight:600;letter-spacing:1px}
+.gh-news-form button:hover{background:#3d1c30}

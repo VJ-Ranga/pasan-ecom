@@ -1,0 +1,91 @@
+/* =====================================================================
+   E Storybook: girly look matched to the reference shop (gigiandco.co.uk)
+   Loaded LAST on every page. Square corners, hot-pink type, Archivo Black
+   headings, Assistant body. Only option pills are rounded (as reference).
+   ===================================================================== */
+:root{
+  --g-pink:#F251A1;        /* headings, buttons, prices */
+  --g-pink-dark:#D93A8A;
+  --g-text:rgba(242,81,161,.78);  /* body copy is pink on the reference */
+  --g-ink:#5A2A45;         /* small dark text where pink would be too light */
+  --g-soft:#FFF0F7;        /* soft pink section */
+  --g-blush:#FFD9EB;
+  --g-line:#F7C6DE;
+  --g-white:#FFFFFF;
+  --g-head:'Archivo Black',sans-serif;
+  --g-body:'Assistant',sans-serif;
+}
+html body{background:#fff;color:var(--g-text);font-family:var(--g-body);font-size:16px;letter-spacing:.6px}
+body h1,body h2,body h3,body h4,body h5,body h6,body .h1,body .h2,body .h3{font-family:var(--g-head);font-weight:400;color:var(--g-pink);letter-spacing:.6px}
+body p,body li,body td,body th,body label,body small{color:inherit}
+body a{color:var(--g-pink)}
+body strong{color:var(--g-pink);font-weight:700}
+
+/* square everything (the reference uses 0 radius) */
+body *:not(.g-round):not(.choice-pill):not(.choice-pill *):not(.wa-float):not(.cart-badge):not([class*="dot"]):not(.form-check-input){border-radius:0!important}
+body .choice-pill{border-radius:40px!important}
+
+/* ---------- buttons ---------- */
+body .btn-cc,body .btn,body button.btn-cc,body .gh-btn,body .gh-pill{font-family:var(--g-body);font-size:15px;letter-spacing:1px;font-weight:600;text-transform:none;border-radius:0!important;box-shadow:none!important;transform:none!important}
+body .btn-cc-primary,body .btn-primary,body .gh-btn,body .gh-pill{background:var(--g-pink)!important;border:1px solid var(--g-pink)!important;color:#fff!important}
+body .btn-cc-primary:hover,body .gh-btn:hover,body .gh-pill:hover{background:var(--g-pink-dark)!important;border-color:var(--g-pink-dark)!important}
+body .btn-cc-outline,body .btn-cc-secondary,body .btn-cc-ghost,body .btn-outline-secondary{background:#fff!important;border:1px solid var(--g-pink)!important;color:var(--g-pink)!important}
+body .btn-cc-outline:hover,body .btn-cc-secondary:hover{background:var(--g-soft)!important}
+body :focus-visible{outline:2px solid var(--g-pink)!important;outline-offset:2px}
+
+/* ---------- announcement + header + footer ---------- */
+body .announce,body .announcement,body [class*="announce"]{background:var(--g-pink)!important;color:#fff!important;font-family:var(--g-body);letter-spacing:.6px}
+body .announce *,body [class*="announce"] *{color:#fff!important}
+body .site-header,body header.site-header{background:#fff!important;border-bottom:1px solid var(--g-line)!important;box-shadow:none!important}
+body .site-header .brand,body .brand{font-family:var(--g-head)!important;color:var(--g-pink)!important;letter-spacing:.5px}
+body .site-header a,body .site-header button,body .nav-links a,body .site-header .icon-btn{color:var(--g-pink)!important;font-family:var(--g-body)}
+body .nav-links a{font-size:15px;letter-spacing:.6px;opacity:.85}
+body .nav-links a:hover,body .nav-links a.active,body .nav-links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:6px;background:none!important}
+body .sub-menu,body .dropdown-menu{border:1px solid var(--g-line)!important;box-shadow:0 8px 24px rgba(242,81,161,.12)!important}
+body .cart-badge{background:var(--g-pink)!important;color:#fff!important}
+body .site-footer,body footer{background:var(--g-soft)!important;color:var(--g-text)!important}
+body .site-footer h2,body .site-footer h3,body .site-footer h4,body .site-footer h5,body footer h4{color:var(--g-pink)!important;font-family:var(--g-head)!important}
+body .site-footer a,body footer a{color:var(--g-pink)!important}
+body .site-footer *{border-color:var(--g-line)!important}
+
+/* ---------- forms ---------- */
+body input:not([type=radio]):not([type=checkbox]),body select,body textarea,body .form-control,body .form-select{border:1px solid var(--g-line)!important;color:var(--g-ink);background:#fff;box-shadow:none!important;font-family:var(--g-body)}
+body input:focus,body select:focus,body textarea:focus{border-color:var(--g-pink)!important}
+
+/* ---------- product cards on any page (style.css .product-card) ---------- */
+body .product-card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+body .product-card::before,body .product-card::after{display:none!important}
+body .product-card img{border:0!important}
+body .product-card .pc-title,body .product-card h3{font-family:var(--g-body)!important;font-size:15px!important;font-weight:600;color:var(--g-pink)!important;letter-spacing:.6px}
+body .product-card .pc-price{color:var(--g-pink)!important;font-family:var(--g-body)!important}
+body .pc-badge,body .badge-cc,body .gh-badge{background:var(--g-pink)!important;color:#fff!important;border:0!important;font-family:var(--g-body)!important;font-size:12px!important;letter-spacing:.6px}
+
+/* ---------- product page option pills: rounded, like the reference ---------- */
+body .choice-pill{border:1px solid var(--g-line)!important;color:var(--g-pink)!important;background:#fff!important;font-family:var(--g-body)!important}
+body input:checked + .choice-pill,body .choice-pill.is-on,body .choice-pill[aria-pressed="true"],body :checked + span.choice-pill{background:var(--g-pink)!important;border-color:var(--g-pink)!important;color:#fff!important}
+
+/* ---------- WhatsApp ---------- */
+body .wa-float{border-radius:50%!important}
+
+/* ---------- retire old theme fonts (variables used by older page CSS) ---------- */
+:root{--bk-mono:'Assistant',sans-serif;--bk-serif:'Archivo Black',sans-serif;--bk-ui:'Assistant',sans-serif;--font-display:'Archivo Black',sans-serif;--font-body:'Assistant',sans-serif;--font-meta:'Assistant',sans-serif}
+body h1,body h2,body h3,body .pd-info h1{font-family:var(--g-head)!important;font-weight:400!important;color:var(--g-pink)!important}
+body legend,body label,body .eyebrow,body .lead,body p,body li,body td,body th,body input,body select,body textarea,body button:not([class*="ph-"]),body .btn-cc,body .pc-price,body .pd-price,body .price{font-family:var(--g-body)!important}
+body legend{font-weight:700!important;font-size:15px!important;color:var(--g-pink)!important;letter-spacing:.6px!important;text-transform:none!important}
+body .eyebrow{color:var(--g-pink)!important;letter-spacing:1.5px}
+
+/* ---------- inner page headers: plain like the reference collection page ---------- */
+body .page-hero{background:#fff!important;min-height:0!important;padding:clamp(36px,5vw,60px) 16px clamp(16px,2vw,24px)!important;text-align:center;color:var(--g-text)!important}
+body .page-hero::before,body .page-hero::after{display:none!important}
+body .page-hero img,body .page-hero .hero-bg{display:none!important}
+body .page-hero h1{font-size:clamp(1.8rem,3.4vw,2.6rem)!important;color:var(--g-pink)!important;text-shadow:none!important}
+body .page-hero p,body .page-hero .lead{color:var(--g-text)!important}
+
+/* ---------- chips / filters ---------- */
+body .chip,body .filter-chip{background:#fff!important;border:1px solid var(--g-line)!important;color:var(--g-pink)!important;font-family:var(--g-body)!important}
+body .chip.active,body .chip[aria-pressed="true"],body .chip.is-active,body .chip[aria-current]{background:var(--g-pink)!important;border-color:var(--g-pink)!important;color:#fff!important}
+
+/* ---------- product page bits ---------- */
+body .pd-info .pd-price,body .pd-price{color:var(--g-pink)!important;font-size:22px!important;letter-spacing:1px}
+body .purchase-pill{border:1px solid var(--g-line)!important;background:#fff!important}
+body :checked + .purchase-pill,body .purchase-pill.is-on{border-color:var(--g-pink)!important;background:var(--g-soft)!important}

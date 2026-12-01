@@ -29,7 +29,7 @@
     var href = P + 'product.html?id=' + encodeURIComponent(p.id);
     var name = cleanName(p.name);
     var img = (p.images && p.images[0]) || '';
-    var from = p.subscription ? '<span class="d-from">or subscribe</span>' : '';
+    var from = '<span class="d-from">or subscribe</span>';
     return '<article class="d-card" style="--sp:' + palFor(p) + '">' +
       '<a class="d-card-img" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(img) + '" alt="" width="400" height="400" loading="lazy">' + (p.badge ? '<span class="d-badge">' + esc(p.badge) + '</span>' : '') + '</a>' +
       '<div class="d-card-body"><h3><a href="' + href + '">' + esc(name) + '</a></h3>' +
@@ -56,28 +56,27 @@
 
   function header() {
     var host = document.getElementById('d-header'); if (!host) return;
-    var cols = S.collections || [];
+    var seasons = S.seasons || [];
     var path = location.pathname, pid = new URLSearchParams(location.search).get('id');
     var onProd = /product\.html$/.test(path);
     function cur(on) { return on ? ' aria-current="page"' : ''; }
-    var shopLinks = cols.map(function (c) { return '<li><a href="' + SHOP + '?c=' + encodeURIComponent(c.id) + '">' + esc(cleanName(c.name)) + '</a></li>'; }).join('');
-    var shopOn = /shop\.html$/.test(path) || (onProd && pid !== 'book-brew-box');
+    var shopLinks = seasons.map(function (c) { return '<li><a href="' + SHOP + '?season=' + encodeURIComponent(c.id) + '">' + esc(cleanName(c.name)) + '</a></li>'; }).join('');
+    var shopOn = /shop\.html$/.test(path) || onProd;
     var links = [
-      ['Book &amp; Brew Box', P + 'product.html?id=book-brew-box', onProd && pid === 'book-brew-box'],
-      ['Subscriptions', P + 'subscriptions.html', /subscriptions\.html$/.test(path)],
-      ['Gifts', HOME + '#gifts', false],
+      ['How it works', P + 'how-it-works.html', /how-it-works\.html$/.test(path)],
       ['About', P + 'about.html', /about\.html$/.test(path)],
-      ['FAQ', P + 'faq.html', /faq\.html$/.test(path)]
+      ['FAQ', P + 'faq.html', /faq\.html$/.test(path)],
+      ['Contact', P + 'contact.html', /contact\.html$/.test(path)]
     ];
     var nav = links.map(function (l) { return '<li><a href="' + l[1] + '"' + cur(l[2]) + '>' + l[0] + '</a></li>'; }).join('');
     var acct = signed ? 'Account' : 'Sign in';
     host.innerHTML =
-      '<div class="d-ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
+      '<div class="d-ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s bundle</div>' +
       '<div class="wrap d-bar">' +
       '<button type="button" class="d-ic d-burger" id="dBurger" aria-label="Open menu" aria-expanded="false" aria-controls="dDrawer">' + ICO.menu + '</button>' +
       '<a class="d-logo" href="' + HOME + '" aria-label="Chapter and Cup, home">Chapter <span>&amp;</span> Cup</a>' +
       '<nav class="d-nav" aria-label="Main"><ul>' +
-      '<li class="has-dd" id="dShop"><button type="button" class="d-shopbtn' + (shopOn ? ' is-cur' : '') + '" aria-expanded="false" aria-haspopup="true" aria-controls="dDD">Shop ' + ICO.caret + '</button><ul class="d-dd" id="dDD">' + shopLinks + '<li class="all"><a href="' + SHOP + '">Shop all</a></li></ul></li>' + nav + '</ul></nav>' +
+      '<li class="has-dd" id="dShop"><button type="button" class="d-shopbtn' + (shopOn ? ' is-cur' : '') + '" aria-expanded="false" aria-haspopup="true" aria-controls="dDD">Shop ' + ICO.caret + '</button><ul class="d-dd" id="dDD">' + shopLinks + '<li class="all"><a href="' + SHOP + '">All bundles</a></li></ul></li>' + nav + '</ul></nav>' +
       '<div class="d-right">' +
       '<div class="d-search" id="dSearch"><button type="button" class="d-ic" id="dSearchBtn" aria-label="Search" aria-expanded="false" aria-controls="dSearchBox">' + ICO.search + '</button>' +
       '<div class="d-sbox" id="dSearchBox" hidden><input type="search" id="dQ" placeholder="Search products" aria-label="Search products" autocomplete="off"><ul id="dRes" aria-label="Search results"></ul></div></div>' +
@@ -86,7 +85,7 @@
       '</div></div><div class="d-foil" aria-hidden="true"></div>' +
       '<div class="d-scrim" id="dScrim" hidden></div>' +
       '<aside class="d-drawer" id="dDrawer" aria-label="Menu" hidden><div class="dr-top"><span class="d-logo">Chapter <span>&amp;</span> Cup</span><button type="button" class="d-ic" id="dClose" aria-label="Close menu">' + ICO.close + '</button></div>' +
-      '<nav aria-label="Mobile"><ul class="dr-list"><li><button type="button" class="dr-shop" id="drShop" aria-expanded="false" aria-controls="drShopList">Shop ' + ICO.caret + '</button><ul id="drShopList" hidden>' + shopLinks + '<li><a href="' + SHOP + '">Shop all</a></li></ul></li>' + nav + '</ul></nav>' +
+      '<nav aria-label="Mobile"><ul class="dr-list"><li><button type="button" class="dr-shop" id="drShop" aria-expanded="false" aria-controls="drShopList">Shop ' + ICO.caret + '</button><ul id="drShopList" hidden>' + shopLinks + '<li><a href="' + SHOP + '">All bundles</a></li></ul></li>' + nav + '</ul></nav>' +
       '<div class="dr-bot"><a href="' + P + 'account.html">' + ICO.user + ' ' + acct + '</a><button type="button" id="drSearch">' + ICO.search + ' Search</button></div></aside>';
     paintCart();
     document.addEventListener('cart:change', paintCart);
@@ -131,9 +130,9 @@
     var B = S.brand || {};
     var ig = ((B.socials || []).filter(function (s) { return /instagram/i.test(s.name); })[0] || {}).url || '#';
     host.innerHTML = '<div class="d-stripe" aria-hidden="true"></div><div class="wrap"><div class="foot-in">' +
-      '<div><h2>Chapter &amp; Cup</h2><p>One book, one hot drink, wrapped and posted from [suburb], Australia. Packed by [Founder name], usually with a podcast on.</p><p class="tw">' + esc(B.email || '') + '<br>' + esc(B.phone || '') + '<br><a href="' + esc(ig) + '">Instagram</a></p></div>' +
-      '<div><h2>Shop</h2><ul>' + (S.collections || []).slice(0, 6).map(function (c) { return '<li><a href="' + SHOP + '?c=' + encodeURIComponent(c.id) + '">' + esc(cleanName(c.name)) + '</a></li>'; }).join('') + '<li><a href="' + SHOP + '">Shop all</a></li></ul></div>' +
-      '<div><h2>Help</h2><ul><li><a href="' + P + 'how-it-works.html">How it works</a></li><li><a href="' + P + 'faq.html">FAQ</a></li><li><a href="' + P + 'contact.html">Contact</a></li><li><a href="' + P + 'how-it-works.html#delivery">Delivery</a></li><li><a href="' + P + 'subscriptions.html">Subscriptions</a></li><li><a href="' + P + 'cart.html">Cart</a></li></ul></div>' +
+      '<div><h2>Chapter &amp; Cup</h2><p>Bookish bundles with a wrapped book and your choice of drink, packed and posted from [suburb], Australia. Packed by [Founder name], usually with a podcast on.</p><p class="tw">' + esc(B.email || '') + '<br>' + esc(B.phone || '') + '<br><a href="' + esc(ig) + '">Instagram</a></p></div>' +
+      '<div><h2>Shop</h2><ul>' + (S.seasons || []).map(function (c) { return '<li><a href="' + SHOP + '?season=' + encodeURIComponent(c.id) + '">' + esc(cleanName(c.name)) + '</a></li>'; }).join('') + '<li><a href="' + SHOP + '">All bundles</a></li></ul></div>' +
+      '<div><h2>Help</h2><ul><li><a href="' + P + 'how-it-works.html">How it works</a></li><li><a href="' + P + 'faq.html">FAQ</a></li><li><a href="' + P + 'contact.html">Contact</a></li><li><a href="' + P + 'how-it-works.html#delivery">Delivery</a></li><li><a href="' + P + 'cart.html">Cart</a></li></ul></div>' +
       '<div><h2>About</h2><ul><li><a href="' + P + 'about.html">Our story</a></li><li><a href="' + P + 'account.html">' + (signed ? 'Account' : 'Sign in') + '</a></li></ul></div>' +
       '</div><div class="foot-end"><span>Demo site. No real orders. Prices in AUD, GST included.</span><span class="tw">' + esc(B.abn || '') + '</span></div></div>';
   }

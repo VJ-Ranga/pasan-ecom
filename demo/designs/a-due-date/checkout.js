@@ -6,8 +6,8 @@
   var promo = load('cc_promo'), pcSaved = load('cc_postcode');
   var STATES = [['ACT', 'Australian Capital Territory'], ['NSW', 'New South Wales'], ['NT', 'Northern Territory'], ['QLD', 'Queensland'], ['SA', 'South Australia'], ['TAS', 'Tasmania'], ['VIC', 'Victoria'], ['WA', 'Western Australia']];
   function any(f) { return Cart.get().some(f); }
-  function hasRolling() { return any(function (i) { return i.meta && (i.meta.purchase === 'rolling' || i.meta.planType === 'rolling'); }); }
   function canP3() { return any(function (i) { return i.meta && i.meta.payInThree; }); }
+  function freeShip() { return any(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function needs18() { return any(function (i) { return i.meta && (i.meta.ageRestricted || /very spicy/i.test(JSON.stringify(i.meta.optionLabels || {}))); }); }
   function metaTxt(m) {
     m = m || {}; var o = m.optionLabels ? Object.keys(m.optionLabels).map(function (k) { return m.optionLabels[k]; }) : [];
@@ -19,7 +19,7 @@
     var sub = Cart.subtotal(), pr = (S.promos || []).filter(function (p) { return p.code === promo; })[0];
     var d = pr ? Math.min(sub, pr.type === 'percent' ? Math.round(sub * pr.value) / 100 : pr.value) : 0;
     var pcEl = form && form.elements.postcode, pc = pcEl && /^\d{4}$/.test(pcEl.value) ? pcEl.value : (pcSaved || '3000');
-    var sh = S.shipping.cost(pc, ship, Cart.hasPackage());
+    var sh = S.shipping.cost(pc, ship, freeShip());
     return { sub: sub, d: d, sh: sh, total: sub - d + sh };
   }
   function summaryHTML(items, t) {
@@ -42,14 +42,13 @@
   function build() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="pg-head"><span class="lab">Check-out desk</span><h1>Nothing to check out</h1></div><div class="slip empty"><p>Your cart is empty. Add a box or a bundle first.</p><div class="acts"><a class="btn" href="' + P + 'product.html?id=book-brew-box">Build your box</a><a class="btn alt" href="' + P + 'shop.html">Browse the shop</a></div></div>';
+      root.innerHTML = '<div class="pg-head"><span class="lab">Check-out desk</span><h1>Nothing to check out</h1></div><div class="slip empty"><p>Your cart is empty. Add a bundle first.</p><div class="acts"><a class="btn" href="' + P + 'shop.html">Shop bundles</a></div></div>';
       return;
     }
-    var roll = hasRolling(), p3 = canP3(), pk = Cart.hasPackage();
-    if (roll && (pay === 'afterpay' || pay === 'zip')) pay = 'card';
+    var p3 = canP3(), pk = Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; });
     if (!p3 && pay === 'pay3') pay = 'card';
     var pays = [['card', 'Credit or debit card', 'Visa, Mastercard, Amex'], ['wallet', 'Apple Pay / Google Pay', 'Use your phone or browser wallet'], ['paypal', 'PayPal', 'Pay with your PayPal account']];
-    if (!roll) { pays.push(['afterpay', 'Afterpay', 'Four interest-free instalments']); pays.push(['zip', 'Zip', 'Buy now, pay later']); }
+    pays.push(['afterpay', 'Afterpay', 'Four interest-free instalments']); pays.push(['zip', 'Zip', 'Buy now, pay later']);
     if (p3) pays.push(['pay3', 'Pay in 3', 'Split your package into 3 monthly payments']);
     root.innerHTML = '<div class="pg-head"><span class="lab">Check-out desk</span><h1>Checkout</h1></div><p class="demo-note" role="note"><b>Demo checkout.</b> No payment is taken. Please do not enter real card details.</p>' +
       '<form id="coForm" novalidate class="two"><div class="steps">' +
@@ -83,7 +82,7 @@
     form.addEventListener('submit', submit);
   }
   function refresh() {
-    var t = totals(), pk = Cart.hasPackage(), pcv = form.elements.postcode.value;
+    var t = totals(), pk = freeShip(), pcv = form.elements.postcode.value;
     document.getElementById('pStd').textContent = pk ? 'Free' : formatAUD(S.shipping.cost(/^\d{4}$/.test(pcv) ? pcv : (pcSaved || '3000'), 'standard', false));
     document.getElementById('pExp').textContent = pk ? 'Free' : formatAUD(S.shipping.rates.express);
     document.getElementById('sumBody').innerHTML = summaryHTML(Cart.get(), t);

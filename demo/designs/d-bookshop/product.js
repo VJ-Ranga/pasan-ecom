@@ -4,8 +4,8 @@
   var S = window.SITE || {}, D = window.D, strip = D.cleanName, esc = D.esc, DIR = 'designs/d-bookshop/';
   var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var root = document.getElementById('pdRoot');
-  var id = new URLSearchParams(location.search).get('id') || 'book-brew-box';
-  var P = (S.products || []).filter(function (p) { return p.id === id; })[0];
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var P = (S.products || []).filter(function (p) { return p.id === id; })[0] || (S.products || [])[0];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!P) {
@@ -16,12 +16,8 @@
   document.title = strip(P.name) + ' | Chapter & Cup';
 
   var ROMANCE = ['romance', 'dark-romance', 'romantasy'];
-  var isBox = ['book-brew', 'blind-date'].indexOf(P.collection) > -1 || P.id === 'spicy-after-dark';
-  var isGiftCard = P.collection === 'gift-cards';
-  var hasStyle = P.options.indexOf('style') > -1;
-  var hasTeaFlavour = P.options.indexOf('teaFlavour') > -1;
-  var sub = P.subscription, prepaid = (sub && sub.prepaid) || [];
-  var rolling = sub && sub.rolling;
+  var SUB = S.subscription || { options: [], freeShipping: true, payInThree: true, note: '' };
+  var prepaid = (SUB.options || []).map(function (o) { return { id: o.id, months: o.months, save: o.save, label: o.label }; });
 
   /* ---------- option definitions ---------- */
   function fromData(key) {
@@ -33,43 +29,23 @@
   }
   function V(arr) { return arr.map(function (a) { return { id: a[0], label: a[1], hint: a[2], ageRestricted: a[3], add: a[4] }; }); }
   var MINE = {
-    tropes: { label: 'Favourite tropes', short: 'Tropes', note: 'the kind of story you love, e.g. enemies to lovers. Pick up to 3.', type: 'multi', max: 3, values: V([['enemies', 'Enemies to lovers'], ['slowburn', 'Slow burn'], ['found', 'Found family'], ['grumpy', 'Grumpy and sunshine'], ['fake', 'Fake dating'], ['second', 'Second chance'], ['forced', 'Forced proximity'], ['small', 'Small town'], ['morally', 'Morally grey'], ['why', 'Why choose']]) },
-    spice2: { label: 'Spice level', short: 'Spice', note: 'romance picks only. 1 is fade to black, 5 is very steamy.', type: 'single', cls: 'one',
-      values: V([['closed', 'Closed door', 'kissing at most, then the door shuts'], ['1', '1 of 5', 'fade to black'], ['2', '2 of 5', 'a bit of heat'], ['3', '3 of 5', 'open door'], ['4', '4 of 5', 'properly steamy, 18+', true], ['5', '5 of 5', 'no curtains, 18+', true]]),
-      show: function (sel) { return hasStyle ? ROMANCE.indexOf(sel.style) > -1 : (/spic|romance/.test(P.id) || !!P.ageRestricted); } },
-    warnings: { label: 'Content warnings to avoid', short: 'Avoid', note: 'we skip any book that carries these', type: 'multi', values: V([['cheat', 'Cheating'], ['violence', 'On-page violence'], ['parent', 'Death of a parent'], ['assault', 'Sexual assault'], ['animal', 'Animal harm'], ['child', 'Harm to a child'], ['selfharm', 'Self-harm'], ['stalk', 'Stalking'], ['fertility', 'Miscarriage or infertility'], ['abuse', 'Abuse']]) },
-    format: { label: 'Book format', short: 'Format', type: 'single', req: true, def: 'paperback', values: V([['paperback', 'Paperback'], ['hardcover', 'Hardcover', '', false, 6], ['special', 'Special edition', 'sprayed edges, exclusive cover', false, 12]]) },
-    taking: { label: 'How you take your drink', short: 'How you take it', type: 'single', values: V([['sweet', 'Sweet'], ['unsweet', 'Not sweet'], ['nocaf', 'Caffeine-free, please']]) },
-    leaf: { label: 'Tea style', short: 'Tea style', type: 'single', values: V([['loose', 'Loose-leaf'], ['bags', 'Teabags']]),
-      show: function (sel) { return hasTeaFlavour || sel.drink === 'tea'; } },
-    already: { label: 'Books already read', short: 'Already read', type: 'text', rows: 3, hint: 'Type titles, or paste your StoryGraph or Goodreads link. We won\'t send a repeat.', ph: 'e.g. Fourth Wing, Book Lovers, goodreads.com/user/show/...' },
-    gname: { label: 'Who is it for?', short: 'Gift for', type: 'line', ph: 'Their first name' },
-    gnote: { label: 'Gift note', short: 'Gift note', type: 'text', rows: 3, max: 220, hint: 'We write it by hand on a card.', ph: 'Happy birthday. Don\'t start this at 11pm.' },
-    gdate: { label: 'Send on or after', short: 'Send date', type: 'date', hint: 'Leave blank for the next packing day.' }
+    spice: { label: 'Spice level', short: 'Spice level', note: 'romance and romantasy picks only', type: 'single', values: V([['none', 'No spice'], ['spicy', 'Spicy'], ['very-spicy', 'Very spicy (18+)', '', true]]),
+      show: function (sel) { return ROMANCE.indexOf(sel.genre) > -1; } },
+    gnote: { label: 'Gift message', short: 'Gift message', type: 'text', rows: 3, max: 220, hint: 'We write it by hand on a card.', ph: 'Happy birthday. Don\'t start this at 11pm.', show: function () { return !!ex['gift-wrap']; } }
   };
-  var vKeys = [], pKeys = [], gKeys = [];
-  P.options.forEach(function (k) {
-    if (k === 'spice') { if (isBox) pKeys.push('spice2'); else vKeys.push('spice'); }
-    else vKeys.push(k);
-  });
-  if (isBox) {
-    vKeys.push('format');
-    ['tropes', 'spice2'].forEach(function (k) { if (pKeys.indexOf(k) < 0) pKeys.push(k); });
-    if (P.options.some(function (k) { return k === 'drink' || k === 'teaFlavour' || k === 'coffeeFormat'; })) pKeys.push('taking', 'leaf');
-    pKeys.push('already', 'warnings');
-  }
-  if (!isGiftCard) gKeys = ['gname', 'gnote', 'gdate'];
+  var vKeys = ['genre', 'drink', 'spice'], pKeys = [], gKeys = ['gnote'];
+  if (P.apparel) vKeys.push('size');
   var defs = {}, keys = vKeys.concat(pKeys, gKeys);
   keys.forEach(function (k) { defs[k] = MINE[k] ? Object.assign({ key: k }, MINE[k]) : fromData(k); });
-  vKeys = vKeys.filter(function (k) { return defs[k]; }); pKeys = pKeys.filter(function (k) { return defs[k]; }); gKeys = gKeys.filter(function (k) { return defs[k]; });
+  vKeys = vKeys.filter(function (k) { return defs[k]; });
   keys = vKeys.concat(pKeys, gKeys);
   vKeys.forEach(function (k) { defs[k].req = true; });
 
-  var EXDESC = { candle: 'Hand-poured soy, smells like a bookshop', bookmark: 'Two magnetic bookmarks', treat: 'Local biscuits or chocolate', giftwrap: 'Tissue, ribbon and a note card', 'extra-drink': 'A second drink to share', annot: 'Tabs, a pen that won\'t bleed, highlighters' };
-  var extras = (P.extras || []).map(function (e) { return { id: e.id, label: strip(e.label), price: e.price }; });
-  if (isBox && !extras.some(function (e) { return e.id === 'annot'; })) extras.push({ id: 'annot', label: 'Annotation kit', price: 12 });
+  var EXDESC = { 'annotation-kit': 'Tabs, a pen that won\'t bleed, highlighters', candle: 'Hand-poured soy, smells like a bookshop', 'gift-wrap': 'Tissue, ribbon and a note card' };
+  var extras = ((S.optionSets || {}).addons || { values: [] }).values.map(function (e) { return { id: e.id, label: strip(e.label), price: e.price }; });
 
   var sel = {}, ex = {}, purchase = 'one-time', mode = 'one', qty = 1;
+  var DEFPLAN = '6mo';
   keys.forEach(function (k) { if (defs[k].def) sel[k] = defs[k].def; if (defs[k].type === 'multi') sel[k] = []; });
 
   /* ---------- logic ---------- */
@@ -80,20 +56,18 @@
   function basePrice() { var p = P.price; keys.forEach(function (k) { var v = vis(k) && selVal(k); if (v && v.price) p = v.price; }); return p; }
   function upSum() { var n = 0; keys.forEach(function (k) { var v = vis(k) && selVal(k); if (v && v.add) n += v.add; }); return n; }
   function exSum() { return extras.reduce(function (n, e) { return n + (ex[e.id] ? e.price : 0); }, 0); }
-  function kind() { return mode === 'one' ? 'one-off' : purchase === 'rolling' ? 'rolling' : 'prepaid'; }
+  function kind() { return mode === 'one' ? 'one-off' : 'prepaid'; }
   function plan() { return prepaid.filter(function (p) { return p.id === purchase; })[0]; }
   function perBox() { return exSum() + upSum(); }
-  function rollBox() { return r2(basePrice() * (1 - rolling.discountPct / 100)) + perBox(); }
-  function planTotal(pl) { return r2(pl.price + perBox() * pl.months); }
+  function perBoxPrice(pl) { return r2(P.price * (1 - pl.save)); }
+  function planTotal(pl) { return r2((perBoxPrice(pl) + perBox()) * pl.months); }
   function unit() {
-    var k = kind();
-    if (k === 'rolling') return r2(rollBox());
-    if (k === 'prepaid') return planTotal(plan());
+    if (kind() === 'prepaid') return planTotal(plan());
     return r2(basePrice() + perBox());
   }
-  function postage() { return !isGiftCard; }
+  function postage() { return true; }
   function isAge() { return !!P.ageRestricted || keys.some(function (k) { var v = vis(k) && selVal(k); return v && v.ageRestricted; }); }
-  function purchaseLabel() { var k = kind(); return k === 'rolling' ? 'Subscribe & save ' + rolling.discountPct + '% (monthly)' : k === 'prepaid' ? 'Prepaid ' + plan().months + ' months' : 'One-time purchase'; }
+  function purchaseLabel() { return kind() === 'prepaid' ? 'Subscription \u00b7 ' + plan().months + ' months' : 'One-time'; }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function textVal(k) { var v = sel[k]; return v && String(v).trim() ? String(v).trim() : ''; }
   function missing() { return vKeys.concat(pKeys).filter(function (k) { return defs[k].req && vis(k) && !sel[k]; }); }
@@ -125,17 +99,16 @@
     }).join('') + '</div>';
   }
   function purchaseHTML() {
-    if (!sub) return '<p class="onlyone">' + (isGiftCard ? 'Sent by email, no postage.' : 'One-time purchase. Postage from A$9.95.') + '</p>';
     var rows = '<div class="opt"><input type="radio" id="p_one" name="mode" value="one" checked><label for="p_one"><b>One-time purchase</b><span id="po_one"></span></label></div>' +
-      '<div class="opt"><input type="radio" id="p_sub" name="mode" value="sub"><label for="p_sub"><b>Subscribe</b><span id="po_sub"></span></label></div>';
-    return rows + '<div class="plan" id="planWrap" hidden><label for="plan">Choose a plan</label><select id="plan"></select><p class="hint" id="pay3" hidden>Pay in 3 available at checkout</p></div>';
+      '<div class="opt"><input type="radio" id="p_sub" name="mode" value="sub"><label for="p_sub"><b>Subscribe &amp; save</b><span id="po_sub"></span></label></div>';
+    return rows + '<div class="plan" id="planWrap" hidden><label for="plan">Choose your subscription</label><select id="plan">' + prepaid.map(function (o) { return '<option value="' + o.id + '"' + (o.id === DEFPLAN ? ' selected' : '') + '>' + o.months + ' months: save ' + Math.round(o.save * 100) + '%</option>'; }).join('') + '</select><p class="hint">' + esc(SUB.note) + '</p><p class="hint" id="pay3" hidden>Pay in 3 available at checkout</p></div>';
   }
   function dateStr(d) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + MON3[d.getMonth()]; }
   var C = D.shipDates(), shipDate = C.ship;
-  var plain = isBox ? (P.collection === 'blind-date' ? 'One wrapped book, picked for you, plus a small treat. ' : 'One book chosen for you plus a hot drink and a small treat. ') + 'Order by ' + dateStr(C.cutoff) + ', posts ' + dateStr(shipDate) + '.' : strip(P.short || '');
+  var plain = strip(P.short || '');
 
 
-  function callNo(p) { var n = (p.id || '').split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100; return (P.collection === 'book-brew' ? 'ROM ' : 'GEN ') + n + '.' + (n % 90 + 10) + ' · ' + (p.id || '').slice(0, 2).toUpperCase() + '-' + ('0' + (n % 40 + 1)).slice(-2); }
+  function callNo(p) { var n = (p.id || '').split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100; return 'BB ' + n + '.' + (n % 90 + 10) + ' · ' + (p.id || '').slice(0, 2).toUpperCase() + '-' + ('0' + (n % 40 + 1)).slice(-2); }
   var REVIEWS = [
     ['Jess M.', 'Fitzroy VIC', 'The Lighthouse Keeper\'s Rival', 'Cried on the 86 tram, no regrets. The chai was better than the one I make at home, which I resent.', 5],
     ['Priya S.', 'Parramatta NSW', 'Salt and Second Chances', 'I ticked spice 3 and got spice 3. Finally a shop that reads the form.', 5],
@@ -146,26 +119,26 @@
     return list.map(function (r) { return '<article class="rv"><div class="who"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span>' + D.stars(r[4]) + '</div><div><cite>' + esc(r[2]) + '</cite><p>' + esc(r[3]) + '</p></div></article>'; }).join('');
   }
   function howHTML() {
-    var st = [['Choose', 'Pick your book style and your drink. Not sure? Tick "Surprise me".'], ['We pack', 'We pick the book, pack it with the drink and a handwritten note, and post it on the 28th.'], ['It arrives', 'It lands by the end of the month. Skip, pause or cancel any time before the 20th.']];
+    var st = [['Choose', 'Pick your genre and your drink. Not sure? Tick "Surprise me".'], ['We pack', 'We wrap a Blind Date with a Book with your merch and drink, and post it on the 28th.'], ['It arrives', 'One-off, or a new book and drink each month if you subscribe. Skip or cancel before the 20th.']];
     return '<ol class="how">' + st.map(function (x, i) { return '<li><span class="lab">Step ' + (i + 1) + '</span><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('') + '</ol>';
   }
   function deliveryHTML() {
     var r = (S.shipping && S.shipping.rates) || { standardMetro: 9.95, standardRegional: 12.95 };
-    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on monthly and prepaid plans.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
+    return '<dl class="terms"><div><dt>One-time</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on every box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
   }
   function faqHTML() {
     var q = [
-      ['What is in a box?', 'One brand-new book in your style and format, a drink (coffee, tea or hot chocolate), a small sweet treat, a bookmark and a handwritten note. Extras like the annotation kit are optional.'],
-      ['Can I choose the book?', 'You choose the style, tropes, spice level and what to avoid, and we choose the actual book so it stays a surprise. Add titles you have read and we will skip them.'],
-      ['Can I skip, pause or cancel?', 'Yes. Skip, pause or cancel any month before the 20th from your account. No fee and no phone call. Prepaid plans do not renew on their own.'],
+      ['What is in a bundle?', 'The merch listed under "What\'s inside", a Blind Date with a Book wrapped in your genre, and the drink you choose. Add-ons are optional.'],
+      ['Can I choose the book?', 'You choose the genre and spice level, and we choose the actual book so it stays a surprise.'],
+      ['Can I subscribe?', 'Yes. Any bundle can be bought once or as a 3, 6 or 12 month subscription. You get a new book and drink each month in the bundle\'s style, free postage, and a saving of 5%, 10% or 15%.'],
+      ['Can I skip or cancel?', 'Skip or cancel before the 20th from your account. No fee and no phone call.'],
       ['How long does delivery take?', 'We post on the 28th. Australia Post then takes 2 to 6 business days, depending on where you live.'],
-      ['What if I have already read it?', 'List your read books or paste your StoryGraph or Goodreads link when you personalise your box. If a repeat still slips through, message us and we will swap it.'],
-      ['Can I send it as a gift?', 'Yes. Open "Make it a gift" on the box page, add their name, a note and a send date. You can also buy 3, 6 or 12 months prepaid.']
+      ['Can I send it as a gift?', 'Yes. Tick "Gift wrap & note" and write your message. We wrap it and handwrite the card.']
     ];
     return '<div class="faq">' + q.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('') + '</div>';
   }
 
-  var coll = (S.collections || []).filter(function (c) { return c.id === P.collection; })[0];
+  var coll = (S.seasons || []).filter(function (c) { return c.id === P.season; })[0];
   var imgs = P.images || [];
   var gal = '<div class="cardrec"><div class="callno"><span>' + esc(callNo(P)) + '</span>' + (P.badge ? '<span class="badge">' + esc(P.badge) + '</span>' : '') + '</div>' +
     '<div class="track" id="track" tabindex="0" aria-label="Pictures of ' + esc(strip(P.name)) + ', swipe for more">' + imgs.map(function (s, i) { return '<div class="slide"><img src="' + esc(s) + '" alt="' + esc(strip(P.name)) + ', picture ' + (i + 1) + ' of ' + imgs.length + '" width="640" height="480"' + (i ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>' +
@@ -175,22 +148,20 @@
   var variantsHTML = vKeys.map(groupHTML).join('');
 
   root.innerHTML =
-    '<p class="crumbs"><a href="' + DIR + 'index.html">Home</a> / <a href="' + DIR + 'shop.html?c=' + encodeURIComponent(P.collection) + '">' + esc(coll ? coll.name : 'Shop') + '</a> / ' + esc(strip(P.name)) + '</p>' +
+    '<p class="crumbs"><a href="' + DIR + 'index.html">Home</a> / <a href="' + DIR + 'shop.html' + (coll ? '?season=' + encodeURIComponent(coll.id) : '') + '">' + esc(coll ? strip(coll.name) : 'Shop') + '</a> / ' + esc(strip(P.name)) + '</p>' +
     '<div class="pd"><aside class="rec" aria-label="Pictures">' + gal + '</aside>' +
     '<div class="buyc"><h1>' + esc(strip(P.name)) + '</h1>' + ratingHTML +
-    '<p class="price">' + (sub ? 'A$' + P.price.toFixed(2) : 'A$' + P.price.toFixed(2)) + (P.compareAt ? ' <s>A$' + P.compareAt.toFixed(2) + '</s>' : '') + '</p><p class="plainline">' + esc(plain) + '</p>' +
-    '<form class="slip" id="pdForm" novalidate aria-label="Build your order"><div class="req-note"><span class="req" aria-hidden="true">*</span> required</div>' +
+    '<p class="price">' + 'A$' + P.price.toFixed(2) + (P.compareAt ? ' <s>A$' + P.compareAt.toFixed(2) + '</s>' : '') + '</p><p class="plainline">' + esc(plain) + '</p>' +
+    '<form class="slip" id="pdForm" novalidate aria-label="Build your bundle"><div class="req-note"><span class="req" aria-hidden="true">*</span> required</div>' +
     '<div class="slipbody">' + variantsHTML +
-    (pKeys.length ? accHTML('per', 'Personalise your box <small>(optional)</small>', pKeys.map(groupHTML).join(''), 'cnt_per') : '') +
-    (extras.length ? accHTML('ext', 'Add extras <small>(optional)</small>', extrasHTML(), 'cnt_ext') : '') +
-    (gKeys.length ? accHTML('gift', 'Make it a gift <small>(optional)</small>', gKeys.map(groupHTML).join(''), 'cnt_gift') : '') +
+    '<fieldset id="g_addons"><legend>Add-ons <small>optional, charged each month on a subscription</small></legend>' + extrasHTML() + '</fieldset>' + gKeys.map(groupHTML).join('') +
     '<fieldset class="how" id="g_purchase"><legend>How would you like it?</legend>' + purchaseHTML() + '</fieldset>' +
     '<div class="fee" aria-live="polite"><div><span class="lab">Total</span> <span class="amt" id="amt"></span></div><p class="brk" id="brk"></p><p class="ap" id="ap" hidden></p></div>' +
     '<p class="consent" id="consent" hidden></p>' +
     '<div class="buy"><div class="qty" id="qtyBox" role="group" aria-label="Quantity"><button type="button" id="qm" aria-label="Fewer">&minus;</button><output id="qv">1</output><button type="button" id="qp" aria-label="More">+</button></div>' +
-    '<button type="submit" class="btn big" id="pdAdd"><span>Add to cart</span><small>into your basket</small></button><button type="button" class="btn alt big" id="pdBuy">Buy now</button></div>' +
+    '<button type="submit" class="btn big" id="pdAdd"><span>Add to cart</span><small>into your cart</small></button><button type="button" class="btn alt big" id="pdBuy">Buy now</button></div>' +
     '<p class="todo" id="todo" role="status"></p>' +
-    '<p class="trust">Skip, pause or cancel any month before the 20th &middot; Ships from Australia &middot; Secure checkout</p>' +
+    '<p class="trust">Skip or cancel before the 20th &middot; Ships from Australia &middot; Secure checkout</p>' +
     '</div></form></div></div>';
 
   /* sticky mobile bar */
@@ -201,17 +172,11 @@
   /* below the columns */
   var main = document.getElementById('main');
   function section(cls, idAttr, html) { var s = document.createElement('section'); s.className = cls; if (idAttr) s.id = idAttr; s.innerHTML = '<div class="wrap">' + html + '</div>'; main.appendChild(s); return s; }
-  var inside = (P.inside || []).map(strip).filter(Boolean);
-  var VAL = [['One new paperback (your style)', 27.99], ['Drink for two or three cups, your pick', 17.5], ['Something sweet, local where we can', 8], ['Bookmark, printed here in Australia', 6.95], ['Tissue, ribbon, handwritten note', 5]];
-  var valTot = VAL.reduce(function (n, x) { return n + x[1]; }, 0);
-  if (P.id === 'book-brew-box') {
-    section('s tight below', 'inside', '<div class="inside"><div class="copy"><span class="lab">What\'s inside</span><h2 style="margin:8px 0 18px">About A$' + Math.round(valTot) + ' of stuff for A$' + P.price.toFixed(2) + '</h2><p>The book is a brand-new copy in the format you pick, not a remainder or a second-hand surprise. Prices on the right are what each item costs on its own at a normal shop.</p></div><div class="slipbox"><h3>Box contents (A$)</h3><ul>' + VAL.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><span>' + x[1].toFixed(2) + '</span></li>'; }).join('') + '</ul><div class="tot"><span>Bought separately</span><span>A$' + valTot.toFixed(2) + '</span></div><div class="tot big"><span>Your box</span><span>A$' + P.price.toFixed(2) + '</span></div></div></div>');
-  } else if (inside.length) {
-    section('s tight below', 'inside', '<div class="inside"><div class="copy"><span class="lab">What\'s inside</span><h2 style="margin:8px 0 18px">In the parcel</h2></div><div class="slipbox"><h3>Contents</h3><ul>' + inside.map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div></div>');
-  }
-  if (isBox || sub) section('s tight below alt', 'how', '<span class="lab">How it works</span><h2 style="margin:8px 0 22px">Three steps</h2>' + howHTML());
+  var inside = (P.includes || []).map(strip).filter(Boolean);
+  section('s tight below', 'inside', '<div class="inside"><div class="copy"><span class="lab">What\'s inside</span><h2 style="margin:8px 0 18px">' + esc(strip(P.name)) + '</h2>' + (P.description || '') + '</div><div class="slipbox"><h3>In the parcel</h3><ul>' + inside.map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div></div>');
+  section('s tight below alt', 'how', '<span class="lab">How it works</span><h2 style="margin:8px 0 22px">Three steps</h2>' + howHTML());
   section('s tight below', 'delivery', '<span class="lab">Delivery and postage</span><h2 style="margin:8px 0 18px">When it arrives</h2>' + deliveryHTML());
-  var revs = isBox ? REVIEWS : (S.reviews || []).filter(function (r) { return r.productId === P.id; }).map(function (r) { return [r.name, r.place, strip(P.name), r.text, r.rating]; });
+  var revs = REVIEWS;
   if (revs.length) section('s tight below alt', 'reviews', '<span class="lab">Reader reviews</span><h2 style="margin:8px 0 18px">Reviews</h2><div class="comments">' + reviewsHTML(revs) + '</div>');
   section('s tight below', 'faq', '<span class="lab">Questions</span><h2 style="margin:8px 0 18px">Quick answers</h2>' + faqHTML());
 
@@ -243,23 +208,14 @@
   Array.prototype.forEach.call(document.querySelectorAll('.acc-h'), function (b) {
     b.addEventListener('click', function () { setAcc(b.id.slice(3), b.getAttribute('aria-expanded') !== 'true'); });
   });
-  if (location.hash === '#gift') { setAcc('gift', true); setTimeout(function () { var a = $('acc_gift'); if (a) a.scrollIntoView({ block: 'center' }); }, 150); }
 
   /* ---------- live update ---------- */
-  function planOptions() {
-    var sl = $('plan'); if (!sl) return;
-    var opts = [];
-    if (rolling) opts.push(['rolling', 'Monthly: ' + money(rollBox()) + ' a box, cancel anytime']);
-    prepaid.forEach(function (pl) { var t = planTotal(pl); opts.push([pl.id, pl.months + ' months prepaid: ' + money(t) + ' (' + money(t / pl.months) + ' a box)']); });
-    if (!sl.options.length) sl.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"></option>'; }).join('');
-    Array.prototype.forEach.call(sl.options, function (o, i) { o.textContent = opts[i][1]; });
-  }
   function update() {
     [vKeys, pKeys, gKeys].forEach(function (list) { list.forEach(function (k) {
       var g = $('g_' + k), v = vis(k);
       if (!v && (sel[k] && (!Array.isArray(sel[k]) || sel[k].length) && !defs[k].def)) {
         sel[k] = defs[k].type === 'multi' ? [] : undefined;
-        Array.prototype.forEach.call(g.querySelectorAll('input'), function (i) { i.checked = false; });
+        Array.prototype.forEach.call(g.querySelectorAll('input,textarea'), function (i) { if (i.type === 'radio' || i.type === 'checkbox') i.checked = false; else i.value = ''; });
       }
       g.hidden = !v;
       var ag = $('age_' + k), cur = v && selVal(k);
@@ -270,42 +226,27 @@
       }
     }); });
     var k = kind(), u = unit();
-    /* counts */
-    var n = 0; pKeys.forEach(function (key) { if (!vis(key)) return; var d = defs[key]; if (d.type === 'text' ? textVal(key) : d.type === 'multi' ? sel[key].length : sel[key]) n++; });
-    if ($('cnt_per')) $('cnt_per').textContent = n ? n + ' added' : '';
-    var exs = exSum(); if ($('cnt_ext')) $('cnt_ext').textContent = exs ? '+A$' + exs.toFixed(2) : '';
-    var gn = gKeys.filter(function (key) { return textVal(key); }).length; if ($('cnt_gift')) $('cnt_gift').textContent = gn ? gn + ' added' : '';
-    /* purchase */
+    var exs = exSum();
     var one = r2(basePrice() + perBox());
-    if (sub) {
-      $('po_one').textContent = formatAUD(one) + (postage() ? ', postage from A$9.95' : '');
-      var best = [];
-      if (rolling) best.push(rollBox());
-      prepaid.forEach(function (pl) { best.push(planTotal(pl) / pl.months); });
-      $('po_sub').textContent = 'from ' + money(Math.min.apply(null, best)) + ' a box, free postage';
-      planOptions();
-      $('planWrap').hidden = mode !== 'sub';
-      $('pay3').hidden = !(k === 'prepaid' && P.payInThree);
-    }
+    $('po_one').textContent = formatAUD(one) + ', postage from A$9.95';
+    $('po_sub').textContent = 'from ' + money(perBoxPrice(prepaid[prepaid.length - 1])) + ' a box, free postage';
+    $('planWrap').hidden = mode !== 'sub';
+    $('pay3').hidden = !(k === 'prepaid' && SUB.payInThree);
     var lock = k !== 'one-off'; if (lock) qty = 1;
     $('qtyBox').hidden = lock; $('qv').textContent = qty;
     $('qm').disabled = qty <= 1; $('qp').disabled = qty >= 99;
     var tot = r2(u * qty);
     $('amt').textContent = formatAUD(tot); $('sbAmt').textContent = formatAUD(tot);
-    var parts = [], bx = k === 'rolling' ? r2(basePrice() * (1 - rolling.discountPct / 100)) : k === 'prepaid' ? plan().price : basePrice();
-    parts.push('box ' + formatAUD(bx));
-    if (upSum()) parts.push('upgrade ' + formatAUD(upSum()) + (k === 'prepaid' ? ' × ' + plan().months + ' months' : k === 'rolling' ? ' a month' : ''));
-    if (exs) parts.push('extras ' + formatAUD(exs) + (k === 'prepaid' ? ' × ' + plan().months + ' months' : k === 'rolling' ? ' a month' : ''));
+    var parts = [], pl = k === 'prepaid' ? plan() : null;
+    parts.push('bundle ' + formatAUD(pl ? perBoxPrice(pl) : P.price) + (pl ? ' a box after ' + Math.round(pl.save * 100) + '% off' : ''));
+    if (exs) parts.push('add-ons ' + formatAUD(exs) + (pl ? ' a box' : ''));
     var brk = parts.join(' + ');
-    if (k === 'one-off' && qty > 1) brk = '(' + brk + ') × ' + qty;
-    if (k === 'one-off') brk += postage() ? '. Postage from A$9.95 is added at checkout.' : '.';
-    else if (k === 'rolling') brk += '. Charged monthly, free postage.';
-    else brk += '. One payment, free postage.';
+    if (pl) brk += ', × ' + pl.months + ' months. One payment, free postage.';
+    else { if (qty > 1) brk = '(' + brk + ') × ' + qty; brk += '. Postage from A$9.95 is added at checkout.'; }
     $('brk').textContent = brk;
-    var ap = $('ap'); ap.hidden = k === 'rolling'; if (!ap.hidden) ap.textContent = 'or 4 payments of ' + formatAUD(tot / 4) + ' with Afterpay' + (k === 'prepaid' && P.payInThree ? '. Pay in 3 available at checkout.' : '.');
+    var ap = $('ap'); ap.hidden = false; ap.textContent = 'or 4 payments of ' + formatAUD(tot / 4) + ' with Afterpay' + (pl && SUB.payInThree ? '. Pay in 3 available at checkout.' : '.');
     var c = $('consent');
-    if (k === 'rolling') { c.hidden = false; c.textContent = 'You authorise a payment of ' + formatAUD(u) + ' each month until you cancel. Skip, pause or cancel from your account any month before the 20th.'; }
-    else if (k === 'prepaid') { c.hidden = false; c.textContent = 'One payment of ' + formatAUD(u) + ' today covers ' + plan().months + ' monthly boxes. It does not renew by itself.'; }
+    if (pl) { c.hidden = false; c.textContent = 'One payment of ' + formatAUD(u) + ' today covers ' + pl.months + ' monthly bundles. ' + SUB.note; }
     else c.hidden = true;
     var m = missing();
     $('todo').textContent = m.length ? 'Still to choose: ' + m.map(function (x) { return defs[x].short.toLowerCase(); }).join(', ') + '.' : '';
@@ -352,7 +293,7 @@
     });
     var xs = extras.filter(function (e) { return ex[e.id]; }), k = kind();
     var meta = { options: ids, optionLabels: labels, extras: xs.map(function (e) { return e.id; }), extraLabels: xs.map(function (e) { return e.label; }),
-      purchase: purchase, purchaseLabel: purchaseLabel(), planType: k, payInThree: !!(P.payInThree && k === 'prepaid'), ageRestricted: isAge() };
+      purchase: purchase, purchaseLabel: purchaseLabel(), planType: k, payInThree: !!(SUB.payInThree && k === 'prepaid'), ageRestricted: isAge() };
     if (k === 'prepaid') meta.months = plan().months;
     return { id: P.id + '|' + hash(JSON.stringify([ids, meta.extras, purchase])), kind: 'product', productId: P.id, name: strip(P.name), price: unit(), qty: qty, image: imgs[0], meta: meta };
   }

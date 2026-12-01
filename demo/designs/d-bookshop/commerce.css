@@ -98,3 +98,4 @@ main{padding-bottom:72px}
 .sum-items img{border:1px solid var(--b-line)}
 .f>label{font-family:var(--b-mono)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:300}
+#coForm .steps{grid-template-columns:minmax(0,1fr)}

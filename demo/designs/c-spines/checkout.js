@@ -7,7 +7,7 @@
   var STATES = [['ACT', 'Australian Capital Territory'], ['NSW', 'New South Wales'], ['NT', 'Northern Territory'], ['QLD', 'Queensland'], ['SA', 'South Australia'], ['TAS', 'Tasmania'], ['VIC', 'Victoria'], ['WA', 'Western Australia']];
   var form, ship = 'standard', pay = 'card';
   function metaOf(i) { return i.meta || {}; }
-  function hasRolling() { return Cart.get().some(function (i) { return metaOf(i).purchase === 'rolling' || metaOf(i).planType === 'rolling'; }); }
+  function hasPlan() { return Cart.get().some(function (i) { return metaOf(i).planType === 'prepaid'; }); }
   function canP3() { return Cart.get().some(function (i) { return metaOf(i).payInThree; }); }
   function needAge() {
     return Cart.get().some(function (i) {
@@ -25,7 +25,7 @@
     var sub = Cart.subtotal(), pr = (S.promos || []).filter(function (p) { return p.code === promo; })[0];
     var d = pr ? Math.min(sub, pr.type === 'percent' ? Math.round(sub * pr.value) / 100 : pr.value) : 0;
     var pcEl = form && form.elements.postcode, pc = pcEl && /^\d{4}$/.test(pcEl.value) ? pcEl.value : (pcSaved || '3000');
-    var sh = S.shipping.cost(pc, ship, Cart.hasPackage());
+    var sh = S.shipping.cost(pc, ship, hasPlan());
     return { sub: sub, d: d, sh: sh, total: sub - d + sh };
   }
   function summaryHTML(items, t) {
@@ -50,15 +50,14 @@
   function build() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="empty-shelf"><h1>Nothing to check out</h1><p>Your cart is empty. Add a box or a bundle first.</p><div class="cta"><a class="btn" href="' + P + 'product.html?id=book-brew-box">Build your box</a><a class="btn alt" href="' + P + 'shop.html">Browse the shop</a></div><span class="plank" aria-hidden="true"></span></div>';
+      root.innerHTML = '<div class="empty-shelf"><h1>Nothing to check out</h1><p>Your cart is empty. Add a bundle first.</p><div class="cta"><a class="btn" href="' + P + 'shop.html">Shop bundles</a><a class="btn alt" href="' + P + 'shop.html?season=christmas">Christmas bundles</a></div><span class="plank" aria-hidden="true"></span></div>';
       return;
     }
-    var roll = hasRolling(), p3 = canP3(), pkg = Cart.hasPackage();
-    if (roll && (pay === 'afterpay' || pay === 'zip')) pay = 'card';
+    var p3 = canP3(), pkg = hasPlan();
     if (!p3 && pay === 'pay3') pay = 'card';
     var pays = [['card', 'Card', 'Visa, Mastercard, Amex'], ['wallet', 'Apple Pay / Google Pay', 'Pay with your phone or browser wallet'], ['paypal', 'PayPal', 'Pay with your PayPal account']];
-    if (!roll) { pays.push(['afterpay', 'Afterpay', 'Four interest-free instalments']); pays.push(['zip', 'Zip', 'Buy now, pay later']); }
-    if (p3) pays.push(['pay3', 'Pay in 3', 'Split your package over 3 monthly payments']);
+    pays.push(['afterpay', 'Afterpay', 'Four interest-free instalments']); pays.push(['zip', 'Zip', 'Buy now, pay later']);
+    if (p3) pays.push(['pay3', 'Pay in 3', 'Split your subscription over 3 monthly payments']);
     root.innerHTML = '<h1 class="pg-t">Checkout</h1><p class="demo-note" role="note"><b>Demo checkout.</b> No payment is taken and nothing will be posted.</p>' +
       '<form id="coForm" novalidate><div class="co-grid"><div class="co-main">' +
       '<fieldset class="co-card"><legend>1. Contact</legend><div class="fgrid">' + field('email', 'Email', 'email', 'w2', 'Please enter a valid email address.', 'email') + field('phone', 'Phone', 'tel', 'w2', 'Please enter an Australian phone number.', 'tel') + '</div></fieldset>' +
@@ -97,7 +96,7 @@
     form.addEventListener('submit', submit);
   }
   function refresh() {
-    var t = totals(), pkg = Cart.hasPackage(), pcv = form.elements.postcode.value;
+    var t = totals(), pkg = hasPlan(), pcv = form.elements.postcode.value;
     var std = S.shipping.cost(/^\d{4}$/.test(pcv) ? pcv : (pcSaved || '3000'), 'standard', pkg);
     document.getElementById('pStd').textContent = pkg ? 'Free' : formatAUD(std);
     document.getElementById('pExp').textContent = pkg ? 'Free' : formatAUD(S.shipping.rates.express);

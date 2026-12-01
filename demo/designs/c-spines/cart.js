@@ -5,7 +5,7 @@
   function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function save(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   var promo = load(PK), postcode = load(ZK), msg = { promo: '', pc: '' };
-  function pkg() { return Cart.hasPackage(); }
+  function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function promoObj() { return (S.promos || []).filter(function (x) { return x.code === promo; })[0]; }
   function metaList(m) {
     m = m || {}; var o = [];
@@ -26,14 +26,15 @@
   function render() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="empty-shelf"><h2>Your cart is empty</h2><p>Nothing on the shelf yet. Pick your book style and your drink, or have a look around.</p><div class="cta"><a class="btn" href="' + P + 'product.html?id=book-brew-box">Build your box</a><a class="btn alt" href="' + P + 'shop.html">Browse the shop</a></div><span class="plank" aria-hidden="true"></span></div>';
+      root.innerHTML = '<div class="empty-shelf"><h2>Your cart is empty</h2><p>Nothing on the shelf yet. Pick a bundle, then your genre and drink.</p><div class="cta"><a class="btn" href="' + P + 'shop.html">Shop bundles</a><a class="btn alt" href="' + P + 'shop.html?season=christmas">Christmas bundles</a></div><span class="plank" aria-hidden="true"></span></div>';
       return;
     }
     var sub = Cart.subtotal(), d = discount(sub), sh = ship(), total = sub - d + (sh ? sh.amt : 0);
     var lines = items.map(function (it, i) {
-      var locked = it.meta && it.meta.planType && it.meta.planType !== 'one-off', href = P + 'product.html?id=' + encodeURIComponent(it.productId || '');
+      var locked = it.meta && it.meta.planType === 'prepaid', href = P + 'product.html?id=' + encodeURIComponent(it.productId || '');
+      var each = locked && it.meta.months ? formatAUD(it.price) + ' for ' + it.meta.months + ' months' : formatAUD(it.price) + ' each';
       return '<li class="cline" style="--sp:' + SP.pal(i).c + '"><a class="cl-img" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(it.image) + '" alt="" width="120" height="120"></a>' +
-        '<div class="cl-body"><h2><a href="' + href + '">' + esc(SP.clean(it.name)) + '</a></h2><p class="each">' + formatAUD(it.price) + ' each, GST included</p>' + metaList(it.meta) + '</div>' +
+        '<div class="cl-body"><h2><a href="' + href + '">' + esc(SP.clean(it.name)) + '</a></h2><p class="each">' + each + ', GST included</p>' + metaList(it.meta) + '</div>' +
         '<div class="cl-end">' + (locked ? '<span class="qty-fixed">Qty 1</span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(SP.clean(it.name)) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity">&minus;</button><output aria-live="polite">' + it.qty + '</output><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity">+</button></div>') +
         '<span class="lp">' + formatAUD(it.price * it.qty) + '</span><button type="button" class="rm" data-r="' + i + '" aria-label="Remove ' + esc(SP.clean(it.name)) + '">Remove</button></div></li>';
     }).join('');

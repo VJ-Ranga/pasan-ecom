@@ -5,8 +5,8 @@
   --bk-page:#FFF9F7;--bk-paper:#FFFDFB;--bk-rose:#E9A5B5;--bk-deep:#B84A6E;
   --bk-plum:#3B1F2B;--bk-lilac:#D9CCF2;--bk-sage:#BFD5BA;--bk-yellow:#EBC76A;
   --bk-line:#EADBE0;--bk-muted:#6E5F66;
-  --bk-serif:'Young Serif',Georgia,'Times New Roman',serif;
-  --bk-mono:'Courier Prime','Courier New',monospace;
+  --bk-serif:'Fredoka',sans-serif;
+  --bk-mono:'Poppins',system-ui,sans-serif;
   --bk-ui:'Poppins',system-ui,sans-serif;
 }
 main em.accent{font-family:var(--bk-serif);font-style:normal;font-weight:400;color:var(--bk-deep);text-decoration:underline;text-decoration-color:var(--bk-yellow);text-decoration-thickness:3px;text-underline-offset:4px}
