@@ -101,3 +101,49 @@ body .site-footer.ef .ef-col a:hover{color:var(--c10)!important;text-decoration:
    pink "spine" strip on the mobile menu. Only the pink ::after line remains. */
 body .eh-links a,body .nav-links a,body .eh-links>li>a.active,body .eh-links>li>a:hover{box-shadow:none!important;text-decoration:none!important;border-bottom:0!important;background-image:none!important}
 body .offcanvas::before,body .offcanvas::after,body .cc-offcanvas::before,body .cc-offcanvas::after{display:none!important;content:none!important}
+
+/* ---------- slide-in cart drawer ---------- */
+.cd-scrim{position:fixed;inset:0;z-index:1060;background:rgba(74,35,56,.35)}
+.cd-scrim[hidden]{display:none}
+.cd{position:fixed;top:0;right:0;bottom:0;z-index:1061;width:min(420px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility .3s;box-shadow:-12px 0 32px rgba(74,35,56,.12)}
+.cd.open{transform:none;visibility:visible}
+body.cd-open{overflow:hidden}
+.cd-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--c30line)}
+.cd-head h2{font-family:var(--g-head);font-size:1.25rem!important;margin:0;color:var(--ink)!important}
+.cd-head h2 span{font-family:var(--g-body);font-size:1rem;color:var(--ink-soft)}
+.cd-close{background:none;border:0;font-size:22px;color:var(--ink);padding:6px;cursor:pointer}
+.cd-close:hover{color:var(--c10)}
+.cd-body{flex:1;overflow-y:auto;padding:8px 20px}
+.cd-item{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--c30b)}
+.cd-img img{display:block;width:84px;height:84px;object-fit:cover}
+.cd-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cd-name{font-weight:700;color:var(--ink)!important;text-decoration:none;line-height:1.3}
+.cd-name:hover{color:var(--c10)!important}
+.cd-plan{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--c10);border:1px solid var(--c10);padding:2px 8px;margin:2px 0}
+.cd-opts{font-size:13px;color:var(--ink-soft)}
+.cd-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:14px}
+.cd-row strong{color:var(--c10)}
+.cd-remove{align-self:flex-start;background:none;border:0;padding:0;margin-top:2px;font-size:13px;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
+.cd-remove:hover{color:var(--c10)}
+.cd-foot{padding:18px 20px 22px;border-top:1px solid var(--c30line);background:var(--c30b)}
+.cd-foot:empty{display:none}
+.cd-sub{display:flex;justify-content:space-between;font-weight:700;color:var(--ink);font-size:17px}
+.cd-sub strong{color:var(--c10)}
+.cd-note{font-size:13px;margin:6px 0 14px}
+.cd-foot .gh-btn{display:block;width:100%;text-align:center;padding:14px;margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.cd-empty{text-align:center;padding:48px 10px}
+.cd-empty i{font-size:44px;color:var(--c10)}
+.cd-empty p{margin:10px 0 18px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.cd{transition:none}}
+
+/* scrolling announcement strip */
+body .announce.eh-ann{display:block!important;overflow:hidden;white-space:nowrap;padding:0!important;min-height:0}
+.eh-ann-track{display:flex;flex-wrap:nowrap;width:max-content;animation:eh-ann 40s linear infinite}
+.eh-ann:hover .eh-ann-track,.eh-ann:focus-within .eh-ann-track{animation-play-state:paused}
+.eh-ann-track>div{display:flex;flex:none;align-items:center}
+.eh-ann span{display:inline-block;padding:10px 22px;font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink)!important}
+.eh-ann i{color:var(--c10)!important;font-size:11px}
+@keyframes eh-ann{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.eh-ann-track{animation:none}}
+.eh-logo-name{white-space:nowrap}
+@media(max-width:420px){.eh-logo-name{font-size:1.3rem}.eh-logo-sub{font-size:11px}.eh-top{gap:8px}}

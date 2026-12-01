@@ -47,7 +47,7 @@
   /* ---------- marquee ---------- */
   var msgs = ['Postage from A$9.95 per box', 'Pick your book genre and your drink', 'One-off gift or 3, 6, 12 month subscription', 'Hand-wrapped in Australia', 'Pay in 4 with Afterpay'];
   var line = msgs.map(function (m) { return '<span>' + esc(m) + '</span><i class="ph-fill ph-heart" aria-hidden="true"></i>'; }).join('');
-  $('marquee').innerHTML = '<div>' + line + '</div><div aria-hidden="true">' + line + '</div>';
+  if ($('marquee')) $('marquee').innerHTML = '<div>' + line + '</div><div aria-hidden="true">' + line + '</div>';
 
   /* ---------- season tiles ---------- */
   var tileImg = { christmas: '../products/tile-christmas.jpg', summer: '../products/tile-summer.jpg', everyday: '../products/tile-everyday.jpg' };

@@ -132,7 +132,7 @@
     { label: 'How it works', href: 'how-it-works.html' },
     { label: 'About', href: 'about.html' }, { label: 'FAQ', href: 'faq.html' }, { label: 'Contact', href: 'contact.html' }
   ];
-  var ANNOUNCE = ['Posted Australia-wide with Australia Post 🚚', 'Every bundle can be one-off or prepaid 💕', 'Hand-packed with love in Australia 🎀'];
+  var ANNOUNCE = ['Handmade with love \u00b7 processing time 7\u201314 days', 'Delivery Australia-wide with Australia Post', 'Every bundle: a one-off gift or a 3, 6 or 12 month subscription', 'Pay in 4 with Afterpay or Zip'];
   function isActive(href) {
     var parts = href.split('#')[0].split('?'), f = parts[0];
     var cur = new URLSearchParams(location.search).get('season') || '';
@@ -162,8 +162,8 @@
   function renderHeader() {
     var host = document.getElementById('site-header');
     if (!host) return;
-    var announce = '<div class="announce" id="announce" role="region" aria-label="Announcements"><button type="button" class="ann-arrow" id="annPrev" aria-label="Previous message"><i class="ph-light ph-caret-left"></i></button>' +
-      '<p class="ann-msg" id="annMsg" aria-live="off">' + esc(ANNOUNCE[0]) + '</p><button type="button" class="ann-arrow" id="annNext" aria-label="Next message"><i class="ph-light ph-caret-right"></i></button></div>';
+    var annLine = ANNOUNCE.map(function (m) { return '<span>' + esc(m) + '</span><i class="ph-fill ph-heart" aria-hidden="true"></i>'; }).join('');
+    var announce = '<div class="announce eh-ann" id="announce" role="region" aria-label="Shop information"><div class="eh-ann-track"><div>' + annLine + '</div><div aria-hidden="true">' + annLine + '</div></div></div>';
     host.innerHTML = announce +
       '<header class="site-header eh" id="siteHeader"><div class="eh-top">' +
       '<div class="eh-left"><button class="icon-btn menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="ph-light ph-list"></i></button>' +
@@ -182,20 +182,6 @@
       '<form role="search" id="searchForm"><label class="visually-hidden" for="searchInput">Search products</label><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i>' +
       '<input id="searchInput" type="search" placeholder="Search boxes, bundles, goodies..." autocomplete="off"><button type="button" class="icon-btn" id="searchClose" aria-label="Close search"><i class="ph-light ph-x"></i></button></form>' +
       '<ul class="search-results" id="searchResults"></ul></div></div>';
-
-    /* rotating announcement */
-    var idx = 0, paused = false, msg = document.getElementById('annMsg'), ann = document.getElementById('announce');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function show(i) {
-      idx = (i + ANNOUNCE.length) % ANNOUNCE.length;
-      msg.classList.remove('in'); msg.textContent = ANNOUNCE[idx];
-      void msg.offsetWidth; msg.classList.add('in');
-    }
-    document.getElementById('annPrev').addEventListener('click', function () { show(idx - 1); });
-    document.getElementById('annNext').addEventListener('click', function () { show(idx + 1); });
-    ['mouseenter', 'focusin'].forEach(function (ev) { ann.addEventListener(ev, function () { paused = true; }); });
-    ['mouseleave', 'focusout'].forEach(function (ev) { ann.addEventListener(ev, function () { paused = false; }); });
-    if (!reduce) setInterval(function () { if (!paused && !document.hidden) show(idx + 1); }, 5000);
 
     /* dropdown keyboard + aria-expanded */
     host.querySelectorAll('.has-sub').forEach(function (li) {
@@ -315,8 +301,67 @@
     els.forEach(function (e) { io.observe(e); });
   };
 
+
+  /* ---------- slide-in cart drawer (opens from the bag icon and after Add to cart) ---------- */
+  function initCartDrawer() {
+    if (document.getElementById('cartDrawer')) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = '<div class="cd-scrim" id="cdScrim" hidden></div>' +
+      '<aside class="cd" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cdTitle" aria-hidden="true" tabindex="-1">' +
+      '<div class="cd-head"><h2 id="cdTitle">Your cart <span id="cdCount"></span></h2><button type="button" class="cd-close" id="cdClose" aria-label="Close cart"><i class="ph-light ph-x" aria-hidden="true"></i></button></div>' +
+      '<div class="cd-body" id="cdBody"></div><div class="cd-foot" id="cdFoot"></div></aside>';
+    while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+    var dr = document.getElementById('cartDrawer'), scrim = document.getElementById('cdScrim'), lastFocus = null;
+    function render() {
+      var items = Cart.get(), body = document.getElementById('cdBody'), foot = document.getElementById('cdFoot');
+      document.getElementById('cdCount').textContent = items.length ? '(' + Cart.count() + ')' : '';
+      if (!items.length) {
+        body.innerHTML = '<div class="cd-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><p>Your cart is empty.</p><a class="gh-btn" href="shop.html">Shop bundles</a></div>';
+        foot.innerHTML = ''; return;
+      }
+      body.innerHTML = items.map(function (it, i) {
+        var m = it.meta || {}, labels = m.optionLabels || {};
+        var opts = Object.keys(labels).map(function (k) { return esc(labels[k]); }).join(' · ');
+        return '<div class="cd-item"><a class="cd-img" href="product.html?id=' + encodeURIComponent(it.productId || '') + '"><img src="' + esc(it.image || '') + '" alt="" width="120" height="120"></a>' +
+          '<div class="cd-info"><a class="cd-name" href="product.html?id=' + encodeURIComponent(it.productId || '') + '">' + esc(it.name) + '</a>' +
+          (m.purchaseLabel ? '<span class="cd-plan">' + esc(m.purchaseLabel) + '</span>' : '') +
+          (opts ? '<span class="cd-opts">' + opts + '</span>' : '') +
+          '<span class="cd-row"><span class="cd-qty">Qty ' + it.qty + '</span><strong>' + formatAUD(it.price * it.qty) + '</strong></span>' +
+          '<button type="button" class="cd-remove" data-i="' + i + '">Remove</button></div></div>';
+      }).join('');
+      foot.innerHTML = '<div class="cd-sub"><span>Subtotal</span><strong>' + formatAUD(Cart.subtotal()) + '</strong></div>' +
+        '<p class="cd-note">Postage and promo codes are worked out at checkout.</p>' +
+        '<a class="gh-btn cd-checkout" href="checkout.html">Checkout</a><a class="gh-btn gh-btn-ghost cd-view" href="cart.html">View cart</a>';
+    }
+    function open() {
+      render(); lastFocus = document.activeElement;
+      scrim.hidden = false; dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('cd-open'); setTimeout(function () { document.getElementById('cdClose').focus(); }, 30);
+    }
+    function close() {
+      dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); scrim.hidden = true;
+      document.body.classList.remove('cd-open'); if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    window.CartDrawer = { open: open, close: close };
+    document.getElementById('cdClose').addEventListener('click', close);
+    scrim.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (!dr.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { var f = dr.querySelectorAll('a,button'); if (!f.length) return; var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    dr.addEventListener('click', function (e) { var b = e.target.closest('.cd-remove'); if (b) { Cart.remove(+b.getAttribute('data-i')); render(); } });
+    document.addEventListener('cart:change', function () { if (dr.classList.contains('open')) render(); });
+    /* bag icon opens the drawer (cart page itself keeps the normal link) */
+    document.querySelectorAll('.eh-cart').forEach(function (a) { a.addEventListener('click', function (e) { if (/cart\.html$/.test(location.pathname)) return; e.preventDefault(); open(); }); });
+    /* after Add to cart, show the drawer instead of only a toast */
+    var origAdd = Cart.add;
+    Cart.add = function () { var r = origAdd.apply(Cart, arguments); if (!/(cart|checkout)\.html$/.test(location.pathname)) setTimeout(open, 50); return r; };
+  }
+
   function init() {
-    renderHeader(); renderFooter(); updateBadge(); bindNewsletter(); initReveal();
+    renderHeader(); renderFooter(); updateBadge(); bindNewsletter(); initReveal(); initCartDrawer();
     // keep badge in sync across tabs
     window.addEventListener('storage', function (e) { if (e.key === KEY) { memory = null; updateBadge(); } });
   }
