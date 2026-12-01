@@ -16,7 +16,7 @@
   document.title = strip(P.name) + ' | Chapter & Cup';
 
   var ROMANCE = ['romance', 'dark-romance', 'romantasy'];
-  var SUB = S.subscription || { options: [], freeShipping: true, payInThree: true, note: '' };
+  var SUB = S.subscription || { options: [], freeShipping: false, payInThree: true, note: '' };
   var prepaid = (SUB.options || []).map(function (o) { return { id: o.id, months: o.months, save: o.save, label: o.label }; });
 
   /* ---------- option definitions ---------- */
@@ -124,13 +124,13 @@
   }
   function deliveryHTML() {
     var r = (S.shipping && S.shipping.rates) || { standardMetro: 9.95, standardRegional: 12.95 };
-    return '<dl class="terms"><div><dt>One-time</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on every box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
+    return '<dl class="terms"><div><dt>One-time</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Postage applies to every box, from A$9.95 per box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
   }
   function faqHTML() {
     var q = [
       ['What is in a bundle?', 'The merch listed under "What\'s inside", a Blind Date with a Book wrapped in your genre, and the drink you choose. Add-ons are optional.'],
       ['Can I choose the book?', 'You choose the genre and spice level, and we choose the actual book so it stays a surprise.'],
-      ['Can I subscribe?', 'Yes. Any bundle can be bought once or as a 3, 6 or 12 month subscription. You get a new book and drink each month in the bundle\'s style, free postage, and a saving of 5%, 10% or 15%.'],
+      ['Can I subscribe?', 'Yes. Any bundle can be bought once or as a 3, 6 or 12 month subscription. You get a new book and drink each month in the bundle\'s style, and a saving of 5%, 10% or 15%.'],
       ['Can I skip or cancel?', 'Skip or cancel before the 20th from your account. No fee and no phone call.'],
       ['How long does delivery take?', 'We post on the 28th. Australia Post then takes 2 to 6 business days, depending on where you live.'],
       ['Can I send it as a gift?', 'Yes. Tick "Gift wrap & note" and write your message. We wrap it and handwrite the card.']
@@ -229,7 +229,7 @@
     var exs = exSum();
     var one = r2(basePrice() + perBox());
     $('po_one').textContent = formatAUD(one) + ', postage from A$9.95';
-    $('po_sub').textContent = 'from ' + money(perBoxPrice(prepaid[prepaid.length - 1])) + ' a box, free postage';
+    $('po_sub').textContent = 'from ' + money(perBoxPrice(prepaid[prepaid.length - 1])) + ' a box + postage';
     $('planWrap').hidden = mode !== 'sub';
     $('pay3').hidden = !(k === 'prepaid' && SUB.payInThree);
     var lock = k !== 'one-off'; if (lock) qty = 1;
@@ -241,7 +241,7 @@
     parts.push('bundle ' + formatAUD(pl ? perBoxPrice(pl) : P.price) + (pl ? ' a box after ' + Math.round(pl.save * 100) + '% off' : ''));
     if (exs) parts.push('add-ons ' + formatAUD(exs) + (pl ? ' a box' : ''));
     var brk = parts.join(' + ');
-    if (pl) brk += ', × ' + pl.months + ' months. One payment, free postage.';
+    if (pl) brk += ', × ' + pl.months + ' months. One payment, + postage per box.';
     else { if (qty > 1) brk = '(' + brk + ') × ' + qty; brk += '. Postage from A$9.95 is added at checkout.'; }
     $('brk').textContent = brk;
     var ap = $('ap'); ap.hidden = false; ap.textContent = 'or 4 payments of ' + formatAUD(tot / 4) + ' with Afterpay' + (pl && SUB.payInThree ? '. Pay in 3 available at checkout.' : '.');

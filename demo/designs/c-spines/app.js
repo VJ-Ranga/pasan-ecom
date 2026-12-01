@@ -82,7 +82,7 @@
     var navLinks = links.slice(1).map(function (l) { return '<li><a href="' + l[1] + '"' + cur(l[2]) + '>' + l[0] + '</a></li>'; }).join('');
     var mShop = seasons.map(function (s) { return '<li><a href="' + SHOP + '?season=' + encodeURIComponent(s.id) + '">' + esc(s.name) + '</a></li>'; }).join('') + '<li><a href="' + SHOP + '">All bundles</a></li>';
     host.innerHTML =
-      '<div class="sp-ann">Free postage on 3, 6 and 12 month bundles &middot; Order by the 20th for this month\'s post</div>' +
+      '<div class="sp-ann">Postage from A$9.95 per box &middot; Order by the 20th for this month\'s post</div>' +
       '<div class="wrap sp-bar">' +
       '<button type="button" class="sp-ic sp-burger" id="spBurger" aria-label="Open menu" aria-expanded="false" aria-controls="spDrawer">' + ICO.menu + '</button>' +
       '<a class="logo" href="' + HOME + '" aria-label="Chapter and Cup, home">Chapter <span>&amp;</span> Cup</a>' +

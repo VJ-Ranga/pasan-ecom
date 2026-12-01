@@ -116,7 +116,7 @@
       ]
     },
 
-    announcement: 'Free shipping on all subscription packages Australia-wide',
+    announcement: 'Every bundle can be a one-off gift or a 3, 6 or 12 month subscription',
 
     nav: [
       { label: 'Home', href: 'index.html' },
@@ -136,16 +136,16 @@
         saving: 'Try it, no commitment', freeShipping: false, payInThree: false, afterpay: true, badge: '',
         blurb: 'A single cosy box. Perfect for gifting or a first taste.' },
       { id: 'monthly', name: 'Monthly', months: 1, type: 'rolling', price: 54.95, perMonth: 54.95,
-        saving: 'Save A$5 every box', freeShipping: true, payInThree: false, afterpay: false, badge: 'Flexible',
+        saving: 'Save A$5 every box', freeShipping: false, payInThree: false, afterpay: false, badge: 'Flexible',
         blurb: 'A new box every month. Skip, pause or cancel anytime.' },
       { id: '3mo', name: '3 Months', months: 3, type: 'prepaid', price: 159, perMonth: 53,
-        saving: 'Save A$20.85', freeShipping: true, payInThree: true, afterpay: true, badge: '',
+        saving: 'Save A$20.85', freeShipping: false, payInThree: true, afterpay: true, badge: '',
         blurb: 'Three months of cosy, prepaid and beautifully simple.' },
       { id: '6mo', name: '6 Months', months: 6, type: 'prepaid', price: 299, perMonth: 49.83,
-        saving: 'Save A$60.70', freeShipping: true, payInThree: true, afterpay: true, badge: 'Most loved',
+        saving: 'Save A$60.70', freeShipping: false, payInThree: true, afterpay: true, badge: 'Most loved',
         blurb: 'Our readers’ favourite. Half a year of slow evenings.' },
       { id: '12mo', name: '12 Months', months: 12, type: 'prepaid', price: 569, perMonth: 47.42,
-        saving: 'Save A$150.40', freeShipping: true, payInThree: true, afterpay: true, badge: 'Best value',
+        saving: 'Save A$150.40', freeShipping: false, payInThree: true, afterpay: true, badge: 'Best value',
         blurb: 'A whole year of books and brews at our lowest price.' }
     ],
 
@@ -197,7 +197,7 @@
       { id: 'everyday', name: 'Everyday Favourites' }
     ],
 
-    subscription: { options: [{ id: '3mo', months: 3, save: 0.05, label: '3 months' }, { id: '6mo', months: 6, save: 0.10, label: '6 months' }, { id: '12mo', months: 12, save: 0.15, label: '12 months' }], freeShipping: true, payInThree: true, note: 'A new book and drink each month in this bundle\u2019s style. Skip or cancel before the 20th.' },
+    subscription: { options: [{ id: '3mo', months: 3, save: 0.05, label: '3 months' }, { id: '6mo', months: 6, save: 0.10, label: '6 months' }, { id: '12mo', months: 12, save: 0.15, label: '12 months' }], freeShipping: false, payInThree: true, note: 'A new book and drink each month in this bundle\u2019s style. Postage applies to every box. Skip or cancel before the 20th.' },
 
     optionSets: {
       style: { label: 'Choose your book style', short: 'Book style', values: [
@@ -245,7 +245,7 @@
       { name: 'Sophie N.', place: 'New Farm, QLD', rating: 5, date: '2026-10-21', productId: 'beach-read-iced-latte', text: 'The Beach Read & Iced Latte Bundle came to Bribie with me. That cup keeps drinks cold for hours.' },
       { name: 'Ella H.', place: 'Subiaco, WA', rating: 4, date: '2026-10-11', productId: 'cosy-rainy-day', text: 'Cosy Rainy Day Bundle lived up to its name. Candle smells amazing and the socks are so soft.' },
       { name: 'Chloe W.', place: 'Glenelg, SA', rating: 5, date: '2026-09-30', productId: 'romance-era', text: 'Very spicy, very good, and the 18+ check was clear at checkout. Romance Era Bundle is a keeper.' },
-      { name: 'Hannah B.', place: 'Sandy Bay, TAS', rating: 5, date: '2026-09-19', productId: 'fairy-tale-forest', text: 'Fairy Tale Forest Bundle with a romantasy pick and chai. Free postage on the 6 month subscription was a lovely bonus.' },
+      { name: 'Hannah B.', place: 'Sandy Bay, TAS', rating: 5, date: '2026-09-19', productId: 'fairy-tale-forest', text: 'Fairy Tale Forest Bundle with a romantasy pick and chai. Saving 10% on the 6 month subscription was a lovely bonus.' },
       { name: 'Olivia R.', place: 'Kingston, ACT', rating: 5, date: '2026-09-05', productId: 'self-care-sunday', text: 'Self-Care Sunday Bundle is exactly what it says. The sweatshirt feels premium for the price.' },
       { name: 'Grace L.', place: 'Darwin, NT', rating: 5, date: '2026-08-28', productId: 'midnight-mystery', text: 'Midnight Mystery Bundle got me through a whole thriller in two nights. The book light is brilliant.' }
     ],
@@ -254,7 +254,7 @@
       /* Metro postcode ranges [from,to] (simplified demo rule) */
       metroRanges: [[2000, 2234], [2555, 2574], [2600, 2620], [3000, 3207], [3335, 3341], [4000, 4179], [5000, 5199], [6000, 6199], [7000, 7019], [800, 832]],
       rates: { standardMetro: 9.95, standardRegional: 12.95, express: 16.95 },
-      freeOnPackages: true,
+      freeOnPackages: false, /* VJ 2026-12-01: no free postage, ever */
       /* SITE.shipping.zone('3000') -> 'metro' | 'regional' */
       zone: function (postcode) {
         var p = parseInt(postcode, 10);
@@ -265,10 +265,21 @@
         return 'regional';
       },
       /* SITE.shipping.cost('3000','standard'|'express', hasPackage) */
-      cost: function (postcode, method, hasPackage) {
-        if (this.freeOnPackages && hasPackage) return 0;
+      /* No free postage. A subscription posts one box a month, so postage is charged
+         per box: rate x number of boxes (the longest prepaid plan in the cart). */
+      boxes: function () {
+        var n = 1;
+        try { (window.Cart ? window.Cart.get() : []).forEach(function (i) {
+          if (i.meta && i.meta.planType === 'prepaid') { var m = parseInt(i.meta.months || i.meta.purchase, 10) || 1; if (m > n) n = m; }
+        }); } catch (e) {}
+        return n;
+      },
+      perBox: function (postcode, method) {
         if (method === 'express') return this.rates.express;
         return this.zone(postcode) === 'metro' ? this.rates.standardMetro : this.rates.standardRegional;
+      },
+      cost: function (postcode, method) {
+        return Math.round(this.perBox(postcode, method) * this.boxes() * 100) / 100;
       },
       states: ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA']
     },
@@ -289,12 +300,12 @@
       { cat: 'Bundles', q: 'Can I choose the book?', a: 'You choose the genre, from Romance to True Crime, and we pick the book and wrap it so the title stays a secret. Not sure? Choose Surprise me and we will pick something we think you will love.' },
       { cat: 'Bundles', q: 'What if I have already read it?', a: 'Tell us in the notes at checkout or email us the books you have read, and we will avoid them. If one slips through, contact us and we will swap it.' },
       { cat: 'Bundles', q: 'Can I buy a bundle as a gift?', a: 'Yes. Add gift wrap and a note for A$5 and we will include your message.' },
-      { cat: 'Subscriptions', q: 'Can I get a bundle as a one-time purchase or a subscription?', a: 'Both. Every bundle can be a one-off gift, or a subscription for 3, 6 or 12 months. Subscribe for 3 months to save 5%, 6 months to save 10%, or 12 months to save 15%, with free postage.' },
+      { cat: 'Subscriptions', q: 'Can I get a bundle as a one-time purchase or a subscription?', a: 'Both. Every bundle can be a one-off gift, or a subscription for 3, 6 or 12 months. Subscribe for 3 months to save 5%, 6 months to save 10%, or 12 months to save 15%. Postage applies to every box.' },
       { cat: 'Subscriptions', q: 'How does a subscription work?', a: 'You get the same bundle style each month with a new book and fresh drink. You can pay in 3 at checkout.' },
       { cat: 'Subscriptions', q: 'Can I skip or cancel?', a: 'Yes. Skip or cancel from your account before the 20th and it applies to the next month\u2019s box.' },
       { cat: 'Payments', q: 'What payment methods do you accept?', a: 'Card, Apple Pay, Google Pay, PayPal, Afterpay and Zip. Pay in 3 is available on subscriptions.' },
       { cat: 'Payments', q: 'Are prices GST inclusive?', a: 'Yes, all prices are in AUD and include GST.' },
-      { cat: 'Shipping', q: 'How much is shipping?', a: 'Free on subscriptions. One-time bundles are A$9.95 metro and A$12.95 regional with Australia Post Standard, or A$16.95 Express.' },
+      { cat: 'Shipping', q: 'How much is shipping?', a: 'Postage is A$9.95 metro or A$12.95 regional per box, on one-time bundles and on every subscription box with Australia Post Standard, or A$16.95 Express.' },
       { cat: 'Shipping', q: 'How long does delivery take?', a: 'Metro areas usually 2 to 5 business days, regional 4 to 8 business days after dispatch.' },
       { cat: 'Shipping', q: 'Do you ship outside Australia?', a: 'Not yet. We currently ship Australia-wide only.' },
       { cat: 'Products', q: 'Are the spicy books suitable for everyone?', a: 'No. Very spicy books contain adult content and are for customers 18 and over only.' }
@@ -306,7 +317,7 @@
       { name: 'Sophie', place: 'New Farm, QLD', text: 'The Caramel Kiss coffee with a slow burn romance is a perfect Sunday.', rating: 5, image: img(200, 200, 'coffee', 93) },
       { name: 'Ella', place: 'Subiaco, WA', text: 'I put my phone in another room and read for two hours. Exactly what I needed.', rating: 5, image: img(200, 200, 'book', 94) },
       { name: 'Chloe', place: 'Glenelg, SA', text: 'Surprise me has not missed once. Every book has been a keeper.', rating: 5, image: img(200, 200, 'candle', 95) },
-      { name: 'Hannah', place: 'Sandy Bay, TAS', text: 'Great value on the 6 month subscription and free postage to Tassie is a bonus.', rating: 5, image: img(200, 200, 'cozy', 96) }
+      { name: 'Hannah', place: 'Sandy Bay, TAS', text: 'Great value on the 6 month subscription, and every box has turned up to Tassie right on time.', rating: 5, image: img(200, 200, 'cozy', 96) }
     ],
 
     instagram: [

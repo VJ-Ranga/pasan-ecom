@@ -12,7 +12,7 @@
      Cart.clear()
      Cart.count()            -> total qty
      Cart.subtotal()         -> sum price*qty
-     Cart.hasPackage()       -> true if any box item is a package (free shipping)
+     Cart.hasPackage()       -> true if any box item is a package (prepaid subscription)
    Events: document fires 'cart:change' (detail = items) after any change.
    Rendered automatically: #site-header, #site-footer, WhatsApp float,
    announcement bar. Body class "header-transparent" = transparent header
@@ -134,7 +134,7 @@
       { label: 'Gift Cards', href: 'shop.html?c=gift-cards' }] },
     { label: 'About', href: 'about.html' }, { label: 'FAQ', href: 'faq.html' }, { label: 'Contact', href: 'contact.html' }
   ];
-  var ANNOUNCE = ['Free shipping on subscription boxes Australia-wide 🚚', 'Pay in 4 with Afterpay or Zip 💕', 'Hand-packed with love in Australia 🎀'];
+  var ANNOUNCE = ['Posted Australia-wide with Australia Post 🚚', 'Pay in 4 with Afterpay or Zip 💕', 'Hand-packed with love in Australia 🎀'];
   function isActive(href) {
     var parts = href.split('#')[0].split('?'), f = parts[0];
     var cur = new URLSearchParams(location.search).get('c') || '';

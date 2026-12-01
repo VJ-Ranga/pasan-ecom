@@ -19,14 +19,14 @@
     var sub = Cart.subtotal(), pr = (S.promos || []).filter(function (p) { return p.code === promo; })[0];
     var d = pr ? Math.min(sub, pr.type === 'percent' ? Math.round(sub * pr.value) / 100 : pr.value) : 0;
     var pcEl = form && form.elements.postcode, pc = pcEl && /^\d{4}$/.test(pcEl.value) ? pcEl.value : (pcSaved || '3000');
-    var sh = S.shipping.cost(pc, ship, freeShip());
-    return { sub: sub, d: d, sh: sh, total: sub - d + sh };
+    var sh = S.shipping.cost(pc, ship);
+    return { sub: sub, d: d, sh: sh, per: S.shipping.perBox(pc, ship), n: S.shipping.boxes(), total: sub - d + sh };
   }
   function summaryHTML(items, t) {
     return '<ul class="sum-items">' + items.map(function (i) {
       return '<li><img src="' + esc(i.image) + '" alt="" width="52" height="52"><span><b>' + esc(i.name) + '</b><small>Qty ' + i.qty + (metaTxt(i.meta) ? ' / ' + esc(metaTxt(i.meta)) : '') + '</small></span><em>' + formatAUD(i.price * i.qty) + '</em></li>';
     }).join('') + '</ul><dl class="tot"><div><dt>Subtotal</dt><dd>' + formatAUD(t.sub) + '</dd></div>' + (t.d ? '<div class="disc"><dt>Promo ' + esc(promo) + '</dt><dd>-' + formatAUD(t.d) + '</dd></div>' : '') +
-      '<div><dt>Postage</dt><dd>' + (t.sh ? formatAUD(t.sh) : 'Free') + '</dd></div><div class="grand"><dt>Total</dt><dd>' + formatAUD(t.total) + '</dd></div></dl><p class="gst">Includes GST of ' + formatAUD(t.total / 11) + '</p>';
+      '<div><dt>Postage' + (t.n > 1 ? ' (' + t.n + ' boxes \u00d7 ' + formatAUD(t.per) + ')' : '') + '</dt><dd>' + formatAUD(t.sh) + '</dd></div><div class="grand"><dt>Total</dt><dd>' + formatAUD(t.total) + '</dd></div></dl><p class="gst">Includes GST of ' + formatAUD(t.total / 11) + '</p>';
   }
   function field(id, label, type, cls, err, ac) {
     return '<div class="f ' + (cls || '') + '"><label for="f_' + id + '">' + label + '</label><input class="fld" id="f_' + id + '" name="' + id + '" type="' + (type || 'text') + '" autocomplete="' + (ac || 'on') + '" required aria-describedby="e_' + id + '"><p class="err" id="e_' + id + '">' + err + '</p></div>';
@@ -59,7 +59,7 @@
       '<div class="f"><label for="f_state">State or territory</label><select class="fld" id="f_state" name="state" required autocomplete="address-level1" aria-describedby="e_state"><option value="">Select</option>' + STATES.map(function (s) { return '<option value="' + s[0] + '">' + s[0] + ' - ' + s[1] + '</option>'; }).join('') + '</select><p class="err" id="e_state">Please choose a state or territory.</p></div>' +
       '<div class="f"><label for="f_postcode">Postcode</label><input class="fld" id="f_postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required aria-describedby="e_postcode"><p class="err" id="e_postcode">Enter a 4-digit postcode.</p></div>' +
       '<div class="f full"><label for="f_notes">Delivery notes or allergies (optional)</label><textarea class="fld" id="f_notes" name="notes" rows="2"></textarea></div></div></section>' +
-      '<section class="slip" aria-labelledby="h3c"><h2 id="h3c"><span>3</span>Postage</h2>' + (pk ? '<p class="note">Postage is free on subscriptions.</p>' : '') +
+      '<section class="slip" aria-labelledby="h3c"><h2 id="h3c"><span>3</span>Postage</h2>' + (pk ? '<p class="note">Postage applies to every box in your subscription.</p>' : '') +
       opt('ship', 'standard', 'Australia Post Standard', 'Metro 2 to 5 business days, regional 4 to 8', '<span id="pStd"></span>', true) + opt('ship', 'express', 'Australia Post Express', '1 to 3 business days', '<span id="pExp"></span>') + '</section>' +
       '<section class="slip" aria-labelledby="h4c"><h2 id="h4c"><span>4</span>Payment</h2><div role="radiogroup" aria-label="Payment method">' + pays.map(function (p) { return opt('pay', p[0], p[1], p[2], '', p[0] === pay); }).join('') + '</div>' +
       '<div class="panel" id="panelCard"><p class="note"><b>Demo, no payment taken.</b> These fields do nothing.</p><div class="grid2"><div class="f full"><label for="c_num">Card number (demo)</label><input class="fld" id="c_num" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19"></div><div class="f"><label for="c_exp">Expiry (demo)</label><input class="fld" id="c_exp" autocomplete="off" placeholder="MM / YY" maxlength="7"></div><div class="f"><label for="c_cvc">CVC (demo)</label><input class="fld" id="c_cvc" autocomplete="off" placeholder="123" maxlength="4"></div></div></div>' +
@@ -83,8 +83,8 @@
   }
   function refresh() {
     var t = totals(), pk = freeShip(), pcv = form.elements.postcode.value;
-    document.getElementById('pStd').textContent = pk ? 'Free' : formatAUD(S.shipping.cost(/^\d{4}$/.test(pcv) ? pcv : (pcSaved || '3000'), 'standard', false));
-    document.getElementById('pExp').textContent = pk ? 'Free' : formatAUD(S.shipping.rates.express);
+    document.getElementById('pStd').textContent = formatAUD(S.shipping.cost(/^\d{4}$/.test(pcv) ? pcv : (pcSaved || '3000'), 'standard'));
+    document.getElementById('pExp').textContent = formatAUD(S.shipping.cost(/^\d{4}$/.test(pcv) ? pcv : (pcSaved || '3000'), 'express'));
     document.getElementById('sumBody').innerHTML = summaryHTML(Cart.get(), t);
     document.getElementById('panelCard').hidden = pay !== 'card';
     var other = { wallet: 'You would confirm with Apple Pay or Google Pay on your device.', paypal: 'You would be sent to PayPal to approve.', afterpay: 'Four instalments of ' + formatAUD(t.total / 4) + ', interest-free.', zip: 'You would be sent to Zip to split the payment.' };

@@ -32,10 +32,9 @@
     return Math.min(sub, p.type === 'percent' ? Math.round(sub * p.value) / 100 : p.value);
   }
   function ship() {
-    if (pkg()) return { amt: 0, label: 'Free (subscription package)' };
     if (!/^\d{4}$/.test(postcode)) return null;
-    var c = S.shipping.cost(postcode, 'standard', false);
-    return { amt: c, label: formatAUD(c) + ' (' + S.shipping.zone(postcode) + ')' };
+    var c = S.shipping.cost(postcode, 'standard'), n = S.shipping.boxes();
+    return { amt: c, label: (n > 1 ? formatAUD(c) + ' (' + n + ' boxes × ' + formatAUD(S.shipping.perBox(postcode, 'standard')) + ')' : formatAUD(c) + ' (' + S.shipping.zone(postcode) + ')') };
   }
   function render() {
     var items = Cart.get();
@@ -53,8 +52,7 @@
         '<span class="line-price">' + formatAUD(it.price * it.qty) + '</span>' +
         '<button type="button" class="remove" data-r="' + i + '"><i class="ph-light ph-trash" aria-hidden="true"></i> Remove</button></div></article>';
     }).join('');
-    var pc = pkg() ? '<p class="small mb-0"><i class="ph-light ph-truck" aria-hidden="true"></i> Free shipping on your subscription package.</p>' :
-      '<label class="form-label" for="pcIn">Estimate shipping (AU postcode)</label><div class="input-group"><input id="pcIn" class="form-control" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="gh-btn gh-btn-ghost sf-sm" id="pcBtn">Check</button></div><div class="form-msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</div>';
+    var pc = '<label class="form-label" for="pcIn">Estimate shipping (AU postcode)</label><div class="input-group"><input id="pcIn" class="form-control" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="gh-btn gh-btn-ghost sf-sm" id="pcBtn">Check</button></div><div class="form-msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</div>';
     var pr = (S.promos || []).filter(function (x) { return x.code === promo; })[0];
     root.innerHTML = '<div class="sf-cols"><div class="sf-main">' + lines + '<a class="gh-btn gh-btn-ghost" href="shop.html"><i class="ph-light ph-arrow-left" aria-hidden="true"></i> Continue shopping</a></div>' +
       '<aside class="sf-sum" aria-label="Order summary"><h3>Order summary</h3>' +

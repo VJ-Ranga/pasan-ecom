@@ -99,7 +99,7 @@
     clear: function () { write([]); },
     count: function () { return Cart.get().reduce(function (n, i) { return n + i.qty; }, 0); },
     subtotal: function () { return Cart.get().reduce(function (n, i) { return n + i.price * i.qty; }, 0); },
-    /* prepaid subscriptions ship free */
+    /* prepaid subscription in cart */
     hasPackage: function () {
       return Cart.get().some(function (i) {
         return i.meta && i.meta.planType === 'prepaid';
@@ -132,7 +132,7 @@
     { label: 'How it works', href: 'how-it-works.html' },
     { label: 'About', href: 'about.html' }, { label: 'FAQ', href: 'faq.html' }, { label: 'Contact', href: 'contact.html' }
   ];
-  var ANNOUNCE = ['Free postage on subscriptions Australia-wide 🚚', 'Every bundle can be one-off or prepaid 💕', 'Hand-packed with love in Australia 🎀'];
+  var ANNOUNCE = ['Posted Australia-wide with Australia Post 🚚', 'Every bundle can be one-off or prepaid 💕', 'Hand-packed with love in Australia 🎀'];
   function isActive(href) {
     var parts = href.split('#')[0].split('?'), f = parts[0];
     var cur = new URLSearchParams(location.search).get('season') || '';
@@ -249,7 +249,7 @@
       var fcol = function (title, items) {
         return '<div class="ef-col"><h4>' + title + '</h4><ul>' + items.map(function (i) { return '<li><a href="' + i[1] + '">' + i[0] + '</a></li>'; }).join('') + '</ul></div>';
       };
-      var trust = [['ph-truck', 'Free postage on subscriptions'], ['ph-gift', 'Hand-wrapped in Australia'], ['ph-credit-card', 'Pay in 4 with Afterpay'], ['ph-arrows-clockwise', 'Skip or cancel before the 20th']];
+      var trust = [['ph-truck', 'Posted Australia-wide with Australia Post'], ['ph-gift', 'Hand-wrapped in Australia'], ['ph-credit-card', 'Pay in 4 with Afterpay'], ['ph-arrows-clockwise', 'Skip or cancel before the 20th']];
       host.innerHTML = '<footer class="site-footer ef">' +
         '<div class="ef-trust">' + trust.map(function (t) { return '<div class="ef-trust-item"><i class="ph-light ' + t[0] + '" aria-hidden="true"></i><span>' + t[1] + '</span></div>'; }).join('') + '</div>' +
         '<div class="ef-main">' +

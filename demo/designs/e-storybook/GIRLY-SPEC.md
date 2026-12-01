@@ -1,3 +1,5 @@
+> **Rule (VJ, 2026-12-01): NO free postage anywhere.** Postage is charged on one-time orders and on every subscription box (rate × boxes).
+
 # E Storybook, round 2: girly, reference-style, full-screen hero
 
 Read with `../MODEL-SPEC.md` (the business model fix, which applies here too). `RESTYLE-SPEC.md` was round 1; where it conflicts, this file wins.
@@ -38,7 +40,7 @@ VJ: "Give e-storybook a girly vibe, more like the reference site's (https://gigi
    - Text overlaid bottom-left or centred: big Fredoka headline, one short line, a white pill button "Shop bundles".
    - Dots and arrows, autoplay 6s, pause on hover, swipe on mobile, reduced-motion respected.
    - A soft bottom gradient only behind the text, for readability.
-4. **Promo strip:** "Every bundle can be a one-off gift or a 3, 6 or 12 month subscription · Free postage on subscriptions."
+4. **Promo strip:** "Every bundle can be a one-off gift or a 3, 6 or 12 month subscription."
 5. **Product rows are FULL WIDTH:** a container-fluid with 16–24px side padding, 4 columns on desktop (5 at ≥1600px), 2 on mobile, 12–16px gaps.
    - Rows: "🎄 Christmas Bundles", "☀️ Summer Reads", "📚 Everyday Favourites", each with a pink pill "View all".
 6. **Product card,** like gigiandco:
@@ -47,7 +49,7 @@ VJ: "Give e-storybook a girly vibe, more like the reference site's (https://gigi
    - Below: title (2 lines max, Poppins 500), stars + count, price ("A$89.00", sale price in pink with compare-at struck through).
    - A "Choose options" pink pill button appears on hover (desktop) or is always visible (mobile).
    - No book-spine strips.
-7. A full-width image-with-text band: "Subscribe to any bundle" with three small facts (3/6/12 months · save up to 15% · free postage · skip anytime) and a button to the shop.
+7. A full-width image-with-text band: "Subscribe to any bundle" with three small facts (3/6/12 months · save up to 15% · skip anytime) and a button to the shop.
 8. Reviews: cards that name the bundle.
 9. About/founder strip, then an Instagram-style photo grid (full width).
 10. Newsletter, then the footer.

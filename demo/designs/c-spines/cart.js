@@ -18,10 +18,9 @@
   }
   function discount(sub) { var p = promoObj(); return p ? Math.min(sub, p.type === 'percent' ? Math.round(sub * p.value) / 100 : p.value) : 0; }
   function ship() {
-    if (pkg()) return { amt: 0, label: 'Free (subscription)' };
     if (!/^\d{4}$/.test(postcode)) return null;
-    var c = S.shipping.cost(postcode, 'standard', false);
-    return { amt: c, label: formatAUD(c) + ' (' + S.shipping.zone(postcode) + ')' };
+    var c = S.shipping.cost(postcode, 'standard'), n = S.shipping.boxes();
+    return { amt: c, label: formatAUD(c) + (n > 1 ? ' (' + n + ' boxes \u00d7 ' + formatAUD(S.shipping.perBox(postcode, 'standard')) + ')' : ' (' + S.shipping.zone(postcode) + ')') };
   }
   function render() {
     var items = Cart.get();
@@ -39,8 +38,7 @@
         '<span class="lp">' + formatAUD(it.price * it.qty) + '</span><button type="button" class="rm" data-r="' + i + '" aria-label="Remove ' + esc(SP.clean(it.name)) + '">Remove</button></div></li>';
     }).join('');
     var pr = promoObj();
-    var pc = pkg() ? '<p class="note">Free postage on your subscription.</p>' :
-      '<label for="pcIn">Estimate postage (postcode)</label><div class="row-in"><input id="pcIn" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn alt sm" id="pcBtn">Check</button></div><p class="msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</p>';
+    var pc = '<label for="pcIn">Estimate postage (postcode)</label><div class="row-in"><input id="pcIn" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn alt sm" id="pcBtn">Check</button></div><p class="msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</p>';
     root.innerHTML = '<div class="cart-grid"><div><ul class="clines">' + lines + '</ul><span class="plank" aria-hidden="true"></span><p class="back"><a href="' + P + 'shop.html">&larr; Keep shopping</a></p></div>' +
       '<aside class="tally" aria-label="Order summary"><h2>Order summary</h2>' +
       '<div class="tr"><span>Subtotal</span><span>' + formatAUD(sub) + '</span></div>' +

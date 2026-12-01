@@ -12,7 +12,7 @@
   var slides = [
     { img: '../hero/hero-christmas.jpg', tag: 'Christmas Bundles', title: 'Wrapped up for the book lover in your life', text: 'A blind date with a book, a cosy drink and little bookish treats, ready to gift.', href: 'shop.html?season=christmas' },
     { img: '../hero/hero-summer.jpg', tag: 'Summer Reads', title: 'Your summer reading, sorted', text: 'Pick romance, mystery or fantasy and a drink you love. We wrap the rest.', href: 'shop.html?season=summer' },
-    { img: '../hero/hero-subscribe.jpg', tag: 'Subscribe & save', title: 'One-off treat or every month', text: 'Any bundle can be a 3, 6 or 12 month subscription with free postage.', href: 'shop.html' }
+    { img: '../hero/hero-subscribe.jpg', tag: 'Subscribe & save', title: 'One-off treat or every month', text: 'Any bundle can be a 3, 6 or 12 month subscription and save up to 15%.', href: 'shop.html' }
   ];
   $('heroSlides').innerHTML = slides.map(function (s, i) {
     return '<div class="gh-slide' + (i ? '' : ' is-on') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + slides.length + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
@@ -45,7 +45,7 @@
   play();
 
   /* ---------- marquee ---------- */
-  var msgs = ['Free postage on all subscriptions', 'Pick your book genre and your drink', 'One-off gift or 3, 6, 12 month subscription', 'Hand-wrapped in Australia', 'Pay in 4 with Afterpay'];
+  var msgs = ['Postage from A$9.95 per box', 'Pick your book genre and your drink', 'One-off gift or 3, 6, 12 month subscription', 'Hand-wrapped in Australia', 'Pay in 4 with Afterpay'];
   var line = msgs.map(function (m) { return '<span>' + esc(m) + '</span><i class="ph-fill ph-heart" aria-hidden="true"></i>'; }).join('');
   $('marquee').innerHTML = '<div>' + line + '</div><div aria-hidden="true">' + line + '</div>';
 

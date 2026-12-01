@@ -15,7 +15,7 @@
   document.title = strip(P.name) + ' | Chapter & Cup';
 
   var ROMANCE = ['romance', 'dark-romance', 'romantasy'];
-  var SUB = S.subscription || { options: [], freeShipping: true, payInThree: true, note: '' };
+  var SUB = S.subscription || { options: [], freeShipping: false, payInThree: true, note: '' };
   var prepaid = (SUB.options || []).map(function (o) { return { id: o.id, months: o.months, save: o.save, label: o.label }; });
   var DEFPLAN = '6mo';
 
@@ -190,7 +190,7 @@
     var k = kind(), u = unit(), exs = exSum();
     var one = r2(basePrice() + perBox());
     $('po_one').textContent = formatAUD(one) + ', postage from A$9.95';
-    $('po_sub').textContent = 'from ' + money(perBoxPrice(prepaid[prepaid.length - 1])) + ' a box, free postage';
+    $('po_sub').textContent = 'from ' + money(perBoxPrice(prepaid[prepaid.length - 1])) + ' a box + postage';
     $('planWrap').hidden = mode !== 'sub';
     $('pay3').hidden = !(k === 'prepaid' && SUB.payInThree);
     var lock = k !== 'one-off'; if (lock) qty = 1;
@@ -202,7 +202,7 @@
     parts.push('bundle ' + formatAUD(pl ? perBoxPrice(pl) : P.price) + (pl ? ' a box after ' + Math.round(pl.save * 100) + '% off' : ''));
     if (exs) parts.push('add-ons ' + formatAUD(exs) + (pl ? ' a box' : ''));
     var brk = parts.join(' + ');
-    if (pl) brk += ', × ' + pl.months + ' months. One payment, free postage.';
+    if (pl) brk += ', × ' + pl.months + ' months. One payment, + postage per box.';
     else { if (qty > 1) brk = '(' + brk + ') × ' + qty; brk += '. Postage from A$9.95 is added at checkout.'; }
     $('brk').textContent = brk;
     var ap = $('ap'); ap.hidden = false; ap.textContent = 'or 4 payments of ' + formatAUD(tot / 4) + ' with Afterpay' + (pl && SUB.payInThree ? '. Pay in 3 available at checkout.' : '.');

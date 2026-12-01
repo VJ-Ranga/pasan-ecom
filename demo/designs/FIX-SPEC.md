@@ -1,3 +1,5 @@
+> **Rule (VJ, 2026-12-01): NO free postage anywhere.** Postage is charged on one-time orders and on every subscription box (rate × boxes).
+
 # Round 3 fix spec: all three designs (A Due Date, B Margins, C Spines)
 
 VJ: "the starting UI is really good, but something is missing in every section." An outsider review (first-time, non-techy shopper on her phone from an Instagram ad) found the problems below. **Keep each design's look and signature.** Fix the clarity and the e-commerce flow. Still follow ANTI-SLOP.md and BRIEFS.md.
@@ -23,7 +25,7 @@ Desktop: 2 columns. **Left = gallery** (sticky on desktop): main image plus 3–
 6. **Accordion "Make it a gift"**, closed by default: recipient name, gift note, send date.
 7. **How would you like it?** Two big radio choices:
    - **One-time purchase**: "A$59.95, postage from A$9.95".
-   - **Subscribe**: "from A$47.42 a box, free postage". When chosen, reveal a **dropdown (`<select>`)** with these options, each showing its price in the option text:
+   - **Subscribe**: "from A$47.42 a box". When chosen, reveal a **dropdown (`<select>`)** with these options, each showing its price in the option text:
      - "Monthly: A$53.96 a box, cancel anytime"
      - "3 months prepaid: A$159 (A$53 a box)"
      - "6 months prepaid: A$299 (A$49.83 a box)"

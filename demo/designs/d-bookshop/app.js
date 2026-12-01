@@ -71,7 +71,7 @@
     var nav = links.map(function (l) { return '<li><a href="' + l[1] + '"' + cur(l[2]) + '>' + l[0] + '</a></li>'; }).join('');
     var acct = signed ? 'Account' : 'Sign in';
     host.innerHTML =
-      '<div class="d-ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s bundle</div>' +
+      '<div class="d-ann">Postage from A$9.95 per box &middot; Order by the 20th for this month\'s bundle</div>' +
       '<div class="wrap d-bar">' +
       '<button type="button" class="d-ic d-burger" id="dBurger" aria-label="Open menu" aria-expanded="false" aria-controls="dDrawer">' + ICO.menu + '</button>' +
       '<a class="d-logo" href="' + HOME + '" aria-label="Chapter and Cup, home">Chapter <span>&amp;</span> Cup</a>' +

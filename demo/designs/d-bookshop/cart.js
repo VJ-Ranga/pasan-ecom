@@ -18,10 +18,9 @@
   function promoObj() { return (S.promos || []).filter(function (x) { return x.code === promo; })[0]; }
   function discount(sub) { var p = promoObj(); return p ? Math.min(sub, p.type === 'percent' ? Math.round(sub * p.value) / 100 : p.value) : 0; }
   function ship() {
-    if (pkg()) return { amt: 0, label: 'Free (subscription)' };
     if (!/^\d{4}$/.test(postcode)) return null;
-    var c = S.shipping.cost(postcode, 'standard', false);
-    return { amt: c, label: formatAUD(c) + ' (' + S.shipping.zone(postcode) + ')' };
+    var c = S.shipping.cost(postcode, 'standard'), n = S.shipping.boxes();
+    return { amt: c, label: formatAUD(c) + (n > 1 ? ' (' + n + ' boxes \u00d7 ' + formatAUD(S.shipping.perBox(postcode, 'standard')) + ')' : ' (' + S.shipping.zone(postcode) + ')') };
   }
   function render() {
     var items = Cart.get();
@@ -37,8 +36,7 @@
         '<div class="ln-end">' + (locked ? '<span class="qty-fixed">Qty 1</span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity">&minus;</button><span aria-live="polite">' + it.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity">+</button></div>') +
         '<b class="lp">' + formatAUD(it.price * it.qty) + '</b><button type="button" class="rm" data-r="' + i + '" aria-label="Remove ' + esc(it.name) + '">Remove</button></div></li>';
     }).join('');
-    var pc = pkg() ? '<p class="note">Postage is free on subscriptions.</p>' :
-      '<label class="lab" for="pcIn">Postage estimate: postcode</label><div class="inline"><input id="pcIn" class="fld" inputmode="numeric" maxlength="4" placeholder="3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn alt sm" id="pcBtn">Check</button></div><p class="fmsg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</p>';
+    var pc = '<label class="lab" for="pcIn">Postage estimate: postcode</label><div class="inline"><input id="pcIn" class="fld" inputmode="numeric" maxlength="4" placeholder="3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn alt sm" id="pcBtn">Check</button></div><p class="fmsg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</p>';
     root.innerHTML = '<div class="pg-head"><span class="lab">Your basket</span><h1>Your cart</h1><p>' + Cart.count() + (Cart.count() === 1 ? ' item' : ' items') + ' ready to check out.</p></div>' +
       '<div class="two"><section class="slip" aria-label="Cart items"><ul class="lines">' + lines + '</ul><a class="back" href="' + P + 'shop.html">Continue shopping</a></section>' +
       '<aside class="slip sum" aria-label="Order summary"><h2>Totals</h2>' +

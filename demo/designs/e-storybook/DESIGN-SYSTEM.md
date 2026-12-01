@@ -1,3 +1,5 @@
+> **Rule (VJ, 2026-12-01): NO free postage anywhere.** Postage is charged on one-time orders and on every subscription box (rate × boxes).
+
 # E Storybook design system (from the approved homepage)
 
 VJ approved the homepage (index.html): the hero slider, category tiles and product cards are "perfect". Every other page must look like it belongs to that homepage. Study `index.html`, `assets/js/pages/home.js`, `assets/css/pages/home.css` and `assets/css/girly.css` before building anything.
@@ -54,6 +56,6 @@ VJ approved the homepage (index.html): the hero slider, category tiles and produ
 ## Copy
 - Plain, warm, Australian.
 - The business is "Bookish Bundles". Each bundle is a gift box: a wrapped blind-date book, a drink, and cosy merch.
-- Any bundle can be one-off or a 3/6/12 month subscription (save 5/10/15%, free postage, skip or cancel before the 20th).
+- Any bundle can be one-off or a 3/6/12 month subscription (save 5/10/15%, skip or cancel before the 20th).
 - **No** "Book & Brew Box", **no** "build your box", **no** separate subscription plans.
 - Emoji only sparingly in headings (max 1, optional).

@@ -123,7 +123,7 @@
   var FAQ = [
     ['What is in this bundle?', (P.includes || []).map(stripE).join(', ') + '.'],
     ['Can I choose the book?', 'You choose the genre, plus a spice level if you like romance, and we pick the title so it stays a surprise. Choose Surprise me and we pick something we think you will love.'],
-    ['Can I buy it as a one-off or a subscription?', 'Both. Buy the bundle once, or choose Subscribe & save for 3, 6 or 12 months. Subscriptions save 5 to 15%, post free, and bring a new book and drink each month in this bundle\'s style.'],
+    ['Can I buy it as a one-off or a subscription?', 'Both. Buy the bundle once, or choose Subscribe & save for 3, 6 or 12 months. Subscriptions save 5 to 15% (postage applies to every box), and bring a new book and drink each month in this bundle\'s style.'],
     ['Can I skip or cancel?', 'Yes. Skip or cancel before the 20th from your account, and it applies to the next month\'s box. A paid term runs to its last box.'],
     ['How long does delivery take?', 'We post on the 28th. Australia Post takes 2 to 6 business days depending on where you live.'],
     ['Is it a good gift?', 'Yes. Add gift wrap and a note, and choose a one-off or a 3, 6 or 12 month subscription.']
@@ -143,7 +143,7 @@
     '<div class="shelved" id="done" hidden role="status"></div></div></div>' +
     '<section class="pd-below" aria-labelledby="inH"><div class="pd-cols"><div><h2 id="inH">What\'s inside</h2>' + inside + '</div><div><h2>About this one</h2><div class="about">' + stripE_html(P.description) + '</div></div></div></section>' +
     '<section class="pd-below" aria-labelledby="hwH"><h2 id="hwH">How it works</h2><ol class="steps"><li><b>Choose your genre and drink.</b> Add a size if the bundle has apparel, and any add-ons.</li><li><b>Pick one-time or Subscribe &amp; save.</b> 3 months saves 5%, 6 saves 10%, 12 saves 15%.</li><li><b>We pick the book and post it.</b> Subscriptions send a new book and drink each month in the same bundle style.</li></ol></section>' +
-    '<section class="pd-below" aria-labelledby="dlH"><h2 id="dlH">Delivery &amp; postage</h2><dl class="dl"><dt>One-time purchase</dt><dd>A$9.95 metro, A$12.95 regional.</dd><dt>3, 6 or 12 months</dt><dd>Free postage Australia-wide.</dd><dt>When</dt><dd>Bundles post on the 28th. Australia Post takes 2 to 6 business days.</dd></dl></section>' +
+    '<section class="pd-below" aria-labelledby="dlH"><h2 id="dlH">Delivery &amp; postage</h2><dl class="dl"><dt>One-time purchase</dt><dd>A$9.95 metro, A$12.95 regional.</dd><dt>3, 6 or 12 months</dt><dd>Postage applies to every box, from A$9.95 per box.</dd><dt>When</dt><dd>Bundles post on the 28th. Australia Post takes 2 to 6 business days.</dd></dl></section>' +
     '<section class="pd-below" id="reviews" aria-labelledby="rvH"><h2 id="rvH">Reviews</h2>' + revs.slice(0, 3).map(function (r) {
       return '<article class="note"><cite>' + esc(pname(r.productId) || name) + '</cite><div>' + stars(r.rating) + '<p>' + esc(r.text) + '</p><small>' + esc(r.name) + ', ' + esc(r.place) + '</small></div></article>';
     }).join('') + '</section>' +
@@ -175,7 +175,7 @@
     document.getElementById('otNote').textContent = m(r2(P.price + xs)) + ', postage from A$9.95';
     if (plans.length) {
       var best = plans.reduce(function (lo, p) { var v = r2(P.price * (1 - p.save) + xs); return lo && lo < v ? lo : v; }, 0);
-      document.getElementById('subNote').textContent = 'from ' + m(best) + ' a box, free postage';
+      document.getElementById('subNote').textContent = 'from ' + m(best) + ' a box + postage';
       Array.prototype.forEach.call(document.getElementById('subSel').options, function (o) {
         var p = plans.filter(function (x) { return x.id === o.value; })[0];
         if (!p) return;
@@ -190,7 +190,7 @@
     document.getElementById('sbTot').textContent = m(total);
     var brk;
     if (isS) {
-      brk = pl.label + ' × ' + m(boxPrice()) + ' a box' + (xs ? ' + add-ons ' + m(xs) + ' × ' + pl.months : '') + ' · free postage';
+      brk = pl.label + ' × ' + m(boxPrice()) + ' a box' + (xs ? ' + add-ons ' + m(xs) + ' × ' + pl.months : '') + ' · + postage per box';
     } else {
       brk = 'Bundle ' + m(P.price) + (xs ? ' + add-ons ' + m(xs) : '') + (sel.qty > 1 ? ' × ' + sel.qty : '') + ' · postage from A$9.95';
     }

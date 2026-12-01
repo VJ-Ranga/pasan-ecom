@@ -1,3 +1,5 @@
+> **Rule (VJ, 2026-12-01): NO free postage anywhere.** Postage is charged on one-time orders and on every subscription box (rate × boxes).
+
 # Business model fix: ALL demos (A Due Date, C Spines, D Bookshop, E Storybook)
 
 VJ's correction: "you mixed up the subscription thing."
@@ -43,7 +45,7 @@ The real shop (like gigiandco.co.uk/collections/bookish-collection) sells **one 
    - With a subscription:
      - per-box price = bundle price × (1 − discount)
      - total = per-box price × months (+ add-ons × months)
-     - free postage
+     -
      - "Pay in 3 available at checkout"
      - copy: "A new book and drink each month in this bundle's style. Skip or cancel before the 20th."
 7. Live total → Add to cart (+ Buy now). Required errors inline.
@@ -64,7 +66,7 @@ The real shop (like gigiandco.co.uk/collections/bookish-collection) sells **one 
          extras:[...], purchase:'one-time'|'3mo'|'6mo'|'12mo', purchaseLabel:'One-time'|'Subscription · 6 months',
          planType:'one-off'|'prepaid', payInThree:bool (true for subscriptions), ageRestricted:bool } }
 ```
-- Free postage when any item has `planType === 'prepaid'`.
+- when any item has `planType === 'prepaid'`.
 - Checkout:
   - Pay in 3 only shows when an item has `payInThree`.
   - The 18+ checkbox shows when an item has `ageRestricted`.

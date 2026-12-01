@@ -38,7 +38,7 @@
       '<li><a href="' + DIR + 'faq.html"' + cur('faq') + '>FAQ</a></li>' +
       '<li><a href="' + DIR + 'contact.html"' + cur('contact') + '>Contact</a></li>';
     hdr.innerHTML = inkSvg +
-      '<div class="ann">Free postage on subscriptions &middot; Order by the 20th for this month\'s box</div>' +
+      '<div class="ann">Postage from A$9.95 per box &middot; Order by the 20th for this month\'s box</div>' +
       '<div class="lib-in">' +
       '<button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
       '<a class="logo" href="' + DIR + 'index.html" aria-label="Chapter &amp; Cup, home"><b>Chapter &amp; Cup</b></a>' +
@@ -140,13 +140,13 @@
   };
   DD.deliveryHTML = function () {
     var r = (S.shipping && S.shipping.rates) || { standardMetro: 9.95, standardRegional: 12.95 };
-    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Free postage on every box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
+    return '<dl class="terms"><div><dt>One-off</dt><dd>A$' + r.standardMetro.toFixed(2) + ' metro, A$' + r.standardRegional.toFixed(2) + ' regional.</dd></div><div><dt>Subscribers</dt><dd>Postage applies to every box, from A$9.95 per box.</dd></div><div><dt>Posts</dt><dd>The 28th of each month. Order by the 20th to be in.</dd></div><div><dt>Takes</dt><dd>2 to 6 business days by Australia Post. You get a tracking email.</dd></div></dl>';
   };
   DD.faqHTML = function () {
     var q = [
       ['What is in a bundle?', 'Themed merch (like a mug, tee or candle), a Blind Date with a Book wrapped in your chosen genre, and the drink you pick. Add-ons are optional.'],
       ['Can I choose the book?', 'You choose the genre and spice level, and we pick the actual book so the title stays a surprise. Not sure? Choose Surprise me.'],
-      ['Can I buy it once or subscribe?', 'Both. Every bundle can be a one-off gift, or a subscription for 3, 6 or 12 months. Subscribe for 3 months to save 5%, 6 months to save 10%, or 12 months to save 15%, with free postage.'],
+      ['Can I buy it once or subscribe?', 'Both. Every bundle can be a one-off gift, or a subscription for 3, 6 or 12 months. Subscribe for 3 months to save 5%, 6 months to save 10%, or 12 months to save 15%.'],
       ['Can I skip, pause or cancel?', 'Yes. Skip or cancel from your account before the 20th and it applies to the next month\'s box. Subscriptions do not renew on their own beyond their term.'],
       ['How long does delivery take?', 'We post on the 28th. Australia Post then takes 2 to 6 business days, depending on where you live.'],
       ['What if I have already read it?', 'List your read books or paste your StoryGraph or Goodreads link when you order. If a repeat still slips through, message us and we will swap it.']

@@ -1,3 +1,5 @@
+> **Rule (VJ, 2026-12-01): NO free postage anywhere.** Postage is charged on one-time orders and on every subscription box (rate × boxes).
+
 # Header spec: traditional e-commerce header (all 3 designs)
 
 VJ wants a traditional header: the normal menu order, a Sign in link and a cart. Replace each design's unusual header (A's library pocket, B's annotation tabs, C's spine shelf) with this standard layout. Restyle it in the design's own fonts, colours and small details, so it still belongs to that design.
@@ -18,7 +20,7 @@ VJ wants a traditional header: the normal menu order, a Sign in link and a cart.
   - "Sign in" (person icon + text): links to the root `account.html`.
   - "Cart" (bag icon + text + count badge from `Cart.count()`): links to the root `cart.html`. It updates on the `cart:change` event.
 - The dropdown opens on hover and on click/keyboard (`aria-expanded`), and closes with Esc or a click outside.
-- An optional thin announcement bar above it: one plain line, e.g. "Free postage on subscriptions · Order by the 20th for this month's box".
+- An optional thin announcement bar above it: one plain line, e.g. " · Order by the 20th for this month's box".
 
 ## Mobile (<992px)
 `[☰]   [Logo centred]   [person] [bag(2)]`
