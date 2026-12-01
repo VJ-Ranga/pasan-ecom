@@ -242,3 +242,12 @@ body .gh-btn.gh-btn-ghost:hover{background:#fff!important}
 .sb-right .form-select{min-width:200px;padding:9px 34px 9px 12px;font-size:14px}
 .sb-results{padding-top:clamp(24px,3vw,40px)}
 @media(max-width:767px){.sb-banner::after{background:linear-gradient(0deg,rgba(255,250,247,.96) 0%,rgba(255,250,247,.8) 45%,rgba(255,250,247,0) 80%)}.sb-copy{justify-content:flex-end;padding-bottom:24px}.sb-bar-wrap{position:static}.sb-bar{flex-direction:column;align-items:stretch}.sb-right{justify-content:space-between}.sb-right .form-select{min-width:0}}
+
+/* ---------- one page-header style for every inner page ----------
+   centred: pink script line, plum title, short line of text, then a thin
+   line - heart - line divider. Applies to the first heading block on each page. */
+main>section:first-child .gh-head-center,main>header:first-child .gh-head-center{margin-bottom:10px}
+main>section:first-child .gh-head-center::after,main>header:first-child .gh-head-center::after{content:"\2665";display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 0;width:180px;color:var(--c10);font-size:13px;line-height:1;background:linear-gradient(var(--c30line),var(--c30line)) left center/70px 1px no-repeat,linear-gradient(var(--c30line),var(--c30line)) right center/70px 1px no-repeat}
+.gh-home main>section:first-child .gh-head-center::after{content:none}
+.sb-intro{padding-bottom:clamp(20px,3vw,32px)!important}
+.sb-intro .in-lead{text-align:center;max-width:620px;margin:10px auto 0;color:var(--ink-soft)}
