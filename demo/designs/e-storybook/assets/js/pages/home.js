@@ -95,6 +95,18 @@
       '<div class="gh-grid">' + list.map(card).join('') + '</div>';
   });
 
+  /* ---------- subscription plan boxes (real per-box price from the most popular bundle) ---------- */
+  (function () {
+    var el = $('subPlans'); if (!el) return;
+    var base = (products.filter(function (p) { return p.badge === 'Bestseller'; })[0] || products[0] || { price: 99 }).price;
+    var subs = (S.subscription && S.subscription.options) || [];
+    el.innerHTML = subs.map(function (o) {
+      var per = Math.round(base * (1 - o.save) * 100) / 100;
+      return '<li' + (o.months === 6 ? ' class="is-pop"' : '') + '>' + (o.months === 6 ? '<em>Most popular</em>' : '') +
+        '<strong>' + o.months + ' months</strong><span>save ' + Math.round(o.save * 100) + '%</span><small>from ' + money(per) + ' a box</small></li>';
+    }).join('');
+  })();
+
   /* ---------- reviews ---------- */
   var byId = {}; products.forEach(function (p) { byId[p.id] = p; });
   $('reviews').innerHTML = (S.reviews || []).slice(0, 3).map(function (r) {
