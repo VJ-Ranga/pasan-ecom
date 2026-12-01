@@ -141,13 +141,17 @@
     if (file === 'product.html') return false;
     return f === activeFile;
   }
+  var IMGP = '../../assets/img/products/';
   function navItem(n) {
     var kids = n.kids || [];
     var on = isActive(n.href) || kids.some(function (k) { return isActive(k.href); });
     var a = '<a href="' + n.href + '"' + (on ? ' class="active" aria-current="page"' : '') + (kids.length ? ' aria-haspopup="true" aria-expanded="false"' : '') + '>' + esc(n.label) +
       (kids.length ? ' <i class="ph-light ph-caret-down caret" aria-hidden="true"></i>' : '') + '</a>';
     if (!kids.length) return '<li>' + a + '</li>';
-    return '<li class="has-sub">' + a + '<ul class="sub-menu">' + kids.map(function (k) { return '<li><a href="' + k.href + '">' + esc(k.label) + '</a></li>'; }).join('') + '</ul></li>';
+    var tileOf = { 'Christmas': 'tile-christmas.jpg', 'Summer Reads': 'tile-summer.jpg', 'Everyday Favourites': 'tile-everyday.jpg', 'All bundles': 'tile-all.jpg' };
+    return '<li class="has-sub">' + a + '<div class="sub-menu eh-mega"><ul>' + kids.map(function (k) {
+      return '<li><a class="eh-mega-tile" href="' + k.href + '"><img src="' + IMGP + (tileOf[k.label] || 'tile-all.jpg') + '" alt="" width="200" height="250" loading="lazy"><span>' + esc(k.label) + '</span></a></li>';
+    }).join('') + '</ul></div></li>';
   }
   function mobileItem(n, i) {
     var on = isActive(n.href) ? ' class="active"' : '';
@@ -161,15 +165,14 @@
     var announce = '<div class="announce" id="announce" role="region" aria-label="Announcements"><button type="button" class="ann-arrow" id="annPrev" aria-label="Previous message"><i class="ph-light ph-caret-left"></i></button>' +
       '<p class="ann-msg" id="annMsg" aria-live="off">' + esc(ANNOUNCE[0]) + '</p><button type="button" class="ann-arrow" id="annNext" aria-label="Next message"><i class="ph-light ph-caret-right"></i></button></div>';
     host.innerHTML = announce +
-      '<header class="site-header" id="siteHeader"><div class="container"><div class="navbar-inner">' +
-      '<div class="hdr-left"><button class="icon-btn menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="ph-light ph-list"></i></button>' +
-      '<button class="icon-btn" type="button" id="searchOpen" aria-label="Search" aria-haspopup="dialog"><i class="ph-light ph-magnifying-glass"></i></button></div>' +
-      '<a class="brand" href="index.html" aria-label="' + esc(S.brand.name) + ' home"><i class="ph-light ph-book-open" aria-hidden="true"></i>' + esc(S.brand.name) + '</a>' +
-      '<div class="header-actions">' +
-      '<a class="icon-btn d-none d-md-inline-flex" href="account.html" aria-label="My account"><i class="ph-light ph-user"></i></a>' +
-      '<a class="icon-btn" href="cart.html" aria-label="Cart"><i class="ph-light ph-tote-simple"></i><span class="cart-badge" hidden>0</span></a>' +
-      '</div></div></div>' +
-      '<nav class="nav-row" aria-label="Main"><div class="container"><ul class="nav-links">' + NAV.map(navItem).join('') + '</ul></div></nav></header>' +
+      '<header class="site-header eh" id="siteHeader"><div class="eh-top">' +
+      '<div class="eh-left"><button class="icon-btn menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="ph-light ph-list"></i></button>' +
+      '<button class="eh-act" type="button" id="searchOpen" aria-haspopup="dialog"><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i><span>Search</span></button></div>' +
+      '<a class="eh-logo" href="index.html" aria-label="' + esc(S.brand.name) + ' home"><span class="eh-logo-name">' + esc(S.brand.name) + '</span><span class="eh-logo-sub">bookish bundles</span></a>' +
+      '<div class="eh-right"><a class="eh-act eh-account" href="account.html"><i class="ph-light ph-user" aria-hidden="true"></i><span>Account</span></a>' +
+      '<a class="eh-act eh-cart" href="cart.html" aria-label="Cart"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><span>Cart</span><span class="cart-badge" hidden>0</span></a></div>' +
+      '</div>' +
+      '<nav class="eh-nav" aria-label="Main"><ul class="nav-links eh-links">' + NAV.map(navItem).join('') + '</ul></nav></header>' +
       '<div class="offcanvas offcanvas-start cc-offcanvas" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">' +
       '<div class="offcanvas-header"><span class="brand" id="mobileMenuLabel">' + esc(S.brand.name) + '</span>' +
       '<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>' +
@@ -242,23 +245,29 @@
         return '<div class="col-6 col-lg-2"><h5>' + title + '</h5><ul>' + items.map(function (i) {
           return '<li><a href="' + i[1] + '">' + i[0] + '</a></li>'; }).join('') + '</ul></div>';
       };
-      host.innerHTML = '<footer class="site-footer"><div class="container"><div class="row g-5">' +
-        '<div class="col-lg-4"><a class="brand" href="index.html"><i class="ph-light ph-book-open-text"></i>' + esc(b.name) + '</a>' +
-        '<p>' + esc(b.tagline) + ' A book, a brew and a little time away from the screen. Proudly Australian.</p>' +
-        '<div class="footer-social">' + b.socials.map(function (s) {
-          return '<a href="' + s.url + '" aria-label="' + esc(s.name) + '"><i class="' + s.icon + '"></i></a>'; }).join('') + '</div></div>' +
-        col('Explore', [['Shop bundles', 'shop.html'], ['Christmas', 'shop.html?season=christmas'], ['Summer Reads', 'shop.html?season=summer'], ['How it works', 'how-it-works.html']]) +
-        col('Help', [['FAQ', 'faq.html'], ['Contact', 'contact.html'], ['About us', 'about.html'], ['My account', 'account.html']]) +
-        '<div class="col-lg-4"><h5>Join the book club newsletter</h5><p>Reading lists, cosy ideas and 10% off your first order.</p>' +
-        '<form class="newsletter-form js-newsletter" novalidate><label class="visually-hidden" for="nl-footer">Email address</label>' +
-        '<input class="form-control" id="nl-footer" type="email" placeholder="you@email.com" required>' +
-        '<button class="btn-cc btn-cc-primary" type="submit">Subscribe</button></form>' +
-        '<h5 class="mt-4">We accept</h5><div class="pay-icons" aria-label="Accepted payment methods">' +
-        '<i class="ph-light ph-credit-card" title="Visa"></i><i class="ph-light ph-credit-card" title="Mastercard"></i><i class="ph-light ph-credit-card" title="Amex"></i>' +
-        '<i class="ph-light ph-paypal-logo" title="PayPal"></i><i class="ph-light ph-apple-logo" title="Apple Pay"></i>' +
-        '<span class="pay-badge">Afterpay</span><span class="pay-badge">Zip</span></div></div></div>' +
-        '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' ' + esc(b.name) + '. Proudly Australian. Prices in AUD, incl. GST.</span>' +
-        '<span>' + esc(b.abn) + '</span></div></div></footer>';
+      var socialIcon = { instagram: 'ph-instagram-logo', facebook: 'ph-facebook-logo', tiktok: 'ph-tiktok-logo', pinterest: 'ph-pinterest-logo' };
+      var fcol = function (title, items) {
+        return '<div class="ef-col"><h4>' + title + '</h4><ul>' + items.map(function (i) { return '<li><a href="' + i[1] + '">' + i[0] + '</a></li>'; }).join('') + '</ul></div>';
+      };
+      var trust = [['ph-truck', 'Free postage on subscriptions'], ['ph-gift', 'Hand-wrapped in Australia'], ['ph-credit-card', 'Pay in 4 with Afterpay'], ['ph-arrows-clockwise', 'Skip or cancel before the 20th']];
+      host.innerHTML = '<footer class="site-footer ef">' +
+        '<div class="ef-trust">' + trust.map(function (t) { return '<div class="ef-trust-item"><i class="ph-light ' + t[0] + '" aria-hidden="true"></i><span>' + t[1] + '</span></div>'; }).join('') + '</div>' +
+        '<div class="ef-main">' +
+          '<div class="ef-brand"><a class="eh-logo ef-logo" href="index.html"><span class="eh-logo-name">' + esc(b.name) + '</span><span class="eh-logo-sub">bookish bundles</span></a>' +
+          '<p>A wrapped blind-date book, a drink you love and cosy little extras, posted Australia-wide. One-off or every month.</p>' +
+          '<div class="ef-social">' + (b.socials || []).map(function (so) {
+            var ic = socialIcon[String(so.name).toLowerCase()] || 'ph-link';
+            return '<a href="' + so.url + '" aria-label="' + esc(so.name) + '"><i class="ph-light ' + ic + '" aria-hidden="true"></i></a>'; }).join('') + '</div></div>' +
+          fcol('Shop', [['All bundles', 'shop.html'], ['Christmas', 'shop.html?season=christmas'], ['Summer Reads', 'shop.html?season=summer'], ['Everyday Favourites', 'shop.html?season=everyday']]) +
+          fcol('Help', [['How it works', 'how-it-works.html'], ['FAQ', 'faq.html'], ['Contact us', 'contact.html'], ['My account', 'account.html'], ['About us', 'about.html']]) +
+          '<div class="ef-col ef-news"><h4>Get 10% off</h4><p>New bundles, reading lists and the odd giveaway.</p>' +
+          '<form class="ef-form js-newsletter" novalidate><label class="visually-hidden" for="nl-footer">Email address</label>' +
+          '<input id="nl-footer" type="email" placeholder="Your email" required><button type="submit">Join</button></form></div>' +
+        '</div>' +
+        '<div class="ef-bottom"><span>&copy; ' + new Date().getFullYear() + ' ' + esc(b.name) + ' · Prices in AUD incl. GST · ' + esc(b.abn) + '</span>' +
+        '<span class="ef-pay" aria-label="Accepted payment methods"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span><span>Afterpay</span><span>Zip</span></span>' +
+        '<span>Demo site · no real orders</span></div>' +
+        '</footer>';
     }
     /* back-to-top button (replaces the WhatsApp float, client does not need WhatsApp) */
     if (!document.querySelector('.to-top')) {

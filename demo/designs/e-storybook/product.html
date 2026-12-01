@@ -12,26 +12,23 @@
 <title>Product | Chapter &amp; Cup</title>
 <meta name="description" content="Product details at Chapter & Cup.">
 <link rel="stylesheet" href="assets/css/pages/product.css">
+<link rel="stylesheet" href="assets/css/pages/home.css">
 <link rel="stylesheet" href="assets/css/girly.css">
+<link rel="stylesheet" href="assets/css/chrome.css">
+<link rel="stylesheet" href="assets/css/pages/product-e.css">
 </head>
 <body class="">
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
-  <div class="pd-top"></div>
-  <section class="section-sm">
-    <div class="container">
-      <nav aria-label="Breadcrumb" class="pd-crumbs"><a href="index.html">Home</a> <i class="ph-light ph-caret-right" aria-hidden="true"></i> <a href="shop.html" id="pdCrumbColl">Shop</a> <i class="ph-light ph-caret-right" aria-hidden="true"></i> <span id="pdCrumb" aria-current="page">Product</span></nav>
-      <div id="pdRoot"></div>
-    </div>
+  <section class="gh-wide pd-wrap">
+    <nav aria-label="Breadcrumb" class="pd-crumbs"><a href="index.html">Home</a> <i class="ph-light ph-caret-right" aria-hidden="true"></i> <a href="shop.html" id="pdCrumbColl">Shop</a> <i class="ph-light ph-caret-right" aria-hidden="true"></i> <span id="pdCrumb" aria-current="page">Product</span></nav>
+    <div id="pdRoot"></div>
   </section>
-  <section class="section pd-related-sec" id="pdRelatedSec" hidden>
-    <div class="container">
-      <div class="section-head reveal"><span class="eyebrow">More to love</span><h2>You may <em class="accent">also like</em></h2></div>
-      <div class="row g-4" id="pdRelated"></div>
-    </div>
-  </section>
+  <section class="gh-wide gh-sec pd-more" id="pdMore"></section>
+  <section class="gh-sec gh-soft" id="pdReviewsSec"><div class="gh-wide"><div class="gh-head gh-head-center"><p class="gh-script">happy readers</p><h2>Reader reviews</h2></div><div class="gh-reviews" id="pdReviews"></div></div></section>
+  <section class="gh-wide gh-sec" id="pdRelatedSec"><div class="gh-row-head"><div><h2>You may also like</h2><p>More bundles readers are loving right now.</p></div><a class="gh-pill" href="shop.html">View all <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a></div><div class="gh-grid" id="pdRelated"></div></section>
 </main>
 <div id="pdStickyBar" class="pd-sticky" hidden></div>
 <div id="pdMini" class="pd-mini" hidden></div>
@@ -41,6 +38,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/gh-card.js"></script>
 <script src="assets/js/pages/product.js"></script>
 </body>
 </html>

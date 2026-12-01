@@ -1,8 +1,9 @@
-/* how-it-works.html — renders shared bundle steps and choices */
-(function () {
-  var S = window.SITE || {}, esc = window.escapeHTML, imgs = ['../../assets/img/stock/reading-2.jpg', '../../assets/img/stock/tea-3.jpg', '../../assets/img/stock/gift-4.jpg'];
-  var steps = document.getElementById('stepRows'), genres = (S.optionSets && S.optionSets.genre && S.optionSets.genre.values) || [], drinks = (S.optionSets && S.optionSets.drink && S.optionSets.drink.values) || [];
-  if (steps) steps.innerHTML = (S.howItWorks || []).map(function (s, i) { return '<div class="step-row reveal' + (i % 2 ? ' flip' : '') + '"><div class="step-img"><img src="' + imgs[i] + '" alt="" loading="lazy" width="1000" height="750"></div><div><div class="step-number">0' + s.n + '</div><h3 class="h2">' + esc(s.title) + '</h3><p class="lead mb-3">' + esc(s.text) + '</p><p class="mb-0">Step ' + s.n + ' of 3</p></div></div>'; }).join('');
-  var ge = document.getElementById('genrePreview'); if (ge) ge.innerHTML = genres.slice(0, 8).map(function (g) { return '<div class="col-6 col-lg-3"><a class="genre-mini" href="shop.html"><span>' + esc(g.label) + '</span></a></div>'; }).join('');
-  var dr = document.getElementById('drinkPreview'); if (dr) dr.innerHTML = drinks.map(function (d) { return '<a class="reveal" href="shop.html"><strong>' + esc(d.label) + '</strong><small>Choose this drink on any bundle</small></a>'; }).join('');
-})();
+(function(){'use strict';
+var S=window.SITE||{},products=S.products||[];
+var esc=window.escapeHTML||function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var money=window.formatAUD||function(n){return 'A$'+Number(n).toFixed(2);};
+var $=function(id){return document.getElementById(id);};
+function stars(r){var o='';for(var i=1;i<=5;i++)o+='<i class="'+(r>=i-0.25?'ph-fill ph-star':(r>=i-0.75?'ph-fill ph-star-half':'ph-light ph-star'))+'"></i>';return '<span class="gh-stars" aria-hidden="true">'+o+'</span>';}
+function card(p){var href="product.html?id="+encodeURIComponent(p.id),im=p.images||[];var sale=p.compareAt&&p.compareAt>p.price;
+return "<article class=\"gh-card\"><a class=\"gh-card-media\" href=\""+href+"\" tabindex=\"-1\" aria-hidden=\"true\">"+(p.badge?"<span class=\"gh-badge"+(sale?" is-sale":"")+"\">"+esc(p.badge)+"</span>":"")+"<img src=\""+esc(im[0]||"")+"\" alt=\"\" width=\"700\" height=\"700\" loading=\"lazy\">"+(im[1]?"<img class=\"gh-card-alt\" src=\""+esc(im[1])+"\" alt=\"\" width=\"700\" height=\"700\" loading=\"lazy\">":"")+"<span class=\"gh-card-cta\">Choose options</span></a><h3 class=\"gh-card-title\"><a href=\""+href+"\">"+esc(p.name)+"</a></h3><p class=\"gh-card-rate\" aria-label=\"Rated "+p.rating+" out of 5 from "+p.reviews+" reviews\">"+stars(p.rating)+"<span>("+p.reviews+")</span></p><p class=\"gh-card-price\">"+(sale?"<span class=\"now\">"+money(p.price)+"</span> <s>"+money(p.compareAt)+"</s>":money(p.price))+"</p><p class=\"gh-card-sub\">or subscribe &amp; save up to 15%</p></article>";}
+var best=products.slice().sort(function(a,b){return b.reviews-a.reviews;}).slice(0,4);$('hiwGrid').innerHTML=best.map(card).join('');})();

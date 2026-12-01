@@ -192,3 +192,34 @@ body .gh-btn.gh-btn-ghost:hover{background:#fff!important}
 .shop-page #shopGrid.gh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 @media(max-width:767px){.shop-page #shopGrid.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .shop-sort{display:flex;align-items:center;gap:10px}.shop-sort label{white-space:nowrap}
+
+/* ---------- How it works v2 (full width, photos) ---------- */
+.gh-lead{margin:8px 0 0;color:var(--ink-soft)}
+.gh-how-list{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.gh-how-list li{background:#fff;border:1px solid var(--c30line);padding:0 0 22px;text-align:center}
+.gh-how-img{position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:28px}
+.gh-how-img img{width:100%;height:100%;object-fit:cover}
+.gh-how-num{position:absolute;left:50%;bottom:-0px;transform:translate(-50%,50%);width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--c10);color:#fff;font-family:var(--g-head);font-size:1.3rem;border:4px solid #fff}
+.gh-how-img{overflow:visible}
+.gh-how-img img{display:block}
+.gh-how-list h3{font-size:1.2rem;margin:0 0 8px;padding:0 18px}
+.gh-how-list p{margin:0 auto;max-width:320px;padding:0 18px;color:var(--ink-soft)}
+.gh-center{text-align:center}
+@media(max-width:767px){.gh-how-list{grid-template-columns:1fr}}
+
+/* ---------- Happy readers v2 (full width, intro + photo cards) ---------- */
+.gh-love-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(20px,3vw,48px);align-items:center}
+.gh-love-intro h2{font-family:var(--g-head);font-size:clamp(1.6rem,2.6vw,2.2rem);margin:0 0 16px}
+.gh-love-intro p{color:var(--ink-soft)}
+.gh-love-score{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.gh-love-score strong{font-family:var(--g-head);font-weight:400;font-size:3.2rem;line-height:1;color:var(--ink)}
+.gh-love-score div{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.gh-love-score .gh-stars{font-size:18px}
+.gh-love-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.gh-review-photo{padding:0;background:#fff}
+.gh-review-img{display:block;aspect-ratio:4/3;overflow:hidden}
+.gh-review-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gh-review-photo:hover .gh-review-img img{transform:scale(1.04)}
+.gh-review-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:1099px){.gh-love-grid{grid-template-columns:1fr}.gh-love-intro{text-align:center}.gh-love-score{justify-content:center}}
+@media(max-width:767px){.gh-love-cards{grid-template-columns:1fr}}

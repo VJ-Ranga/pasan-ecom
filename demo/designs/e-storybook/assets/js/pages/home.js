@@ -99,8 +99,9 @@
   var byId = {}; products.forEach(function (p) { byId[p.id] = p; });
   $('reviews').innerHTML = (S.reviews || []).slice(0, 3).map(function (r) {
     var p = byId[r.productId];
-    return '<figure class="gh-review">' + stars(r.rating || 5) + '<blockquote>“' + esc(r.text) + '”</blockquote><figcaption><strong>' + esc(r.name) + '</strong> · ' + esc(r.place || '') +
-      (p ? '<a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a>' : '') + '</figcaption></figure>';
+    return '<figure class="gh-review gh-review-photo">' + (p ? '<a class="gh-review-img" href="product.html?id=' + encodeURIComponent(p.id) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(p.images[0]) + '" alt="" width="600" height="600" loading="lazy"></a>' : '') +
+      '<div class="gh-review-body">' + stars(r.rating || 5) + '<blockquote>“' + esc(r.text) + '”</blockquote><figcaption><strong>' + esc(r.name) + '</strong> · ' + esc(r.place || '') +
+      (p ? '<a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a>' : '') + '</figcaption></div></figure>';
   }).join('');
 
   /* ---------- instagram ---------- */

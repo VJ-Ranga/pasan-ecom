@@ -11,56 +11,30 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <title>FAQ | Chapter &amp; Cup</title>
 <meta name="description" content="Answers to common questions about Chapter &amp; Cup boxes: ordering, subscriptions, payments, shipping and products.">
-<link rel="stylesheet" href="assets/css/pages/faq.css">
+<link rel="stylesheet" href="assets/css/pages/home.css">
+<link rel="stylesheet" href="assets/css/pages/inner.css">
 <link rel="stylesheet" href="assets/css/girly.css">
+<link rel="stylesheet" href="assets/css/chrome.css">
 </head>
-<body class="header-transparent">
+<body class="gh-inner">
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <img class="hero-bg" src="../../assets/img/stock/candle-4.jpg" alt="Candle and open book on a soft blanket" width="1600" height="700">
-    <div class="container">
-      <span class="eyebrow">FAQ</span>
-      <h1>Questions, <em class="accent">answered</em></h1>
-      <p class="lead">Quick answers about ordering, subscriptions, payments and shipping.</p>
-    </div>
+  <section class="gh-wide gh-sec in-intro">
+    <div class="gh-head gh-head-center"><p class="gh-script">got questions?</p><h1 class="h2">Frequently asked questions</h1></div>
+    <p class="in-lead">Everything about bundles, subscriptions, postage and payments.</p>
+    <div class="in-search"><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i><label class="visually-hidden" for="faqSearch">Search questions</label><input id="faqSearch" type="search" placeholder="Search questions" autocomplete="off"></div>
+    <div class="in-chips" id="faqChips" role="group" aria-label="Filter by topic"></div>
   </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="faq-tools reveal">
-        <div class="faq-search">
-          <label class="visually-hidden" for="faqSearch">Search questions</label>
-          <i class="ph-light ph-magnifying-glass" aria-hidden="true"></i>
-          <input class="form-control" id="faqSearch" type="search" placeholder="Search, e.g. shipping or pause" autocomplete="off">
-        </div>
-        <div class="chip-row" id="faqChips" role="group" aria-label="Filter by category"></div>
-      </div>
-
-      <p class="faq-count small text-muted-cc" id="faqCount" aria-live="polite"></p>
-      <div class="accordion accordion-cc" id="faqAccordion"></div>
-      <div class="faq-empty text-center reveal" id="faqEmpty" hidden>
-        <p class="lead">No questions match that search.</p>
-        <button class="btn-cc btn-cc-ghost" type="button" id="faqReset">Clear search</button>
-      </div>
-    </div>
+  <section class="gh-wide gh-sec" style="padding-top:0">
+    <div class="in-acc" id="faqList"></div>
+    <p class="in-empty" id="faqEmpty" hidden>No questions match your search. Try another word, or ask us below.</p>
   </section>
-
-  <section class="section-sm pb-5">
-    <div class="container">
-      <div class="cta-card reveal text-center">
-        <span class="eyebrow">Still have questions?</span>
-        <h2>We are happy to <em class="accent">help</em></h2>
-        <p class="lead mx-auto">Send us a message and we will reply within 1 business day, or chat with us on WhatsApp.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a class="btn-cc btn-cc-primary" href="contact.html">Contact us</a>
-          <a class="btn-cc btn-cc-outline js-whatsapp" href="#" target="_blank" rel="noopener">
-            <i class="ph-light ph-whatsapp-logo me-1" aria-hidden="true"></i> WhatsApp us</a>
-        </div>
-      </div>
-    </div>
+  <section class="gh-wide gh-sec in-soft-band">
+    <div class="gh-head gh-head-center"><p class="gh-script">still curious?</p><h2>Still have a question?</h2></div>
+    <p>We usually reply within one business day.</p>
+    <a class="gh-btn" href="contact.html">Contact us</a>
   </section>
 </main>
 

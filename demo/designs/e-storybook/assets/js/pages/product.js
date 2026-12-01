@@ -32,6 +32,23 @@
   document.getElementById('pdForm').addEventListener('submit', function (e) { e.preventDefault(); add(false); }); document.getElementById('pdNow').addEventListener('click', function () { add(true); });
   var sticky = document.getElementById('pdStickyBar'); sticky.innerHTML = '<div class="sb-in"><span>' + esc(P.name) + ' <strong id="stickyPrice"></strong></span><button class="btn-cc btn-cc-primary" type="button">Add to cart</button></div>'; sticky.querySelector('button').addEventListener('click', function () { add(false); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) { sticky.hidden = entries[0].isIntersecting; }).observe(document.getElementById('pdAdd'));
-  var rel = (P.related || []).map(function (id) { return productsById(id); }).filter(Boolean); function productsById(id) { return (S.products || []).filter(function (p) { return p.id === id; })[0]; } (S.products || []).forEach(function (p) { if (rel.length < 4 && p.id !== P.id && rel.indexOf(p) < 0) rel.push(p); }); document.getElementById('pdRelated').innerHTML = rel.slice(0, 4).map(function (p) { return '<div class="col-6 col-lg-3"><a class="pd-rel" href="product.html?id=' + p.id + '"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" width="400" height="400"><strong>' + esc(p.name) + '</strong><span>' + formatAUD(p.price) + '</span></a></div>'; }).join(''); document.getElementById('pdRelatedSec').hidden = !rel.length;
+  /* ---------- below the fold, in the homepage style ---------- */
+  var oldCopy = root.querySelector('.pd-copy'); if (oldCopy) oldCopy.remove();
+  var accordion = [['Shipping in Australia', 'One-time orders post from A$9.95 (metro) or A$12.95 (regional). Every subscription posts free. Boxes post on the 28th and arrive in 2 to 6 business days with Australia Post.'],
+    ['How subscriptions work', 'Choose 3, 6 or 12 months and save 5, 10 or 15%. The same bundle style arrives each month with a new book and a fresh drink. Skip or cancel before the 20th. Pay in 3 is available at checkout.'],
+    ['Already read the book?', 'Add titles or your StoryGraph or Goodreads link in the notes at checkout. If one still slips through, tell us and we will swap it.'],
+    ['Returns', 'If anything arrives damaged or missing, email us within 14 days with a photo and we will make it right.']];
+  document.getElementById('pdMore').innerHTML = '<div class="pd-more-grid"><div class="pd-desc"><p class="gh-script">about this bundle</p><h2>' + esc(P.name) + '</h2>' + (P.description || '') +
+    '<div class="pd-acc">' + accordion.map(function (a, k) { return '<details' + (k ? '' : ' open') + '><summary>' + a[0] + '<i class="ph-light ph-plus" aria-hidden="true"></i></summary><p>' + a[1] + '</p></details>'; }).join('') + '</div></div>' +
+    '<aside class="pd-inc"><h3>This bundle includes</h3><ul>' + (P.includes || []).map(function (x) { return '<li><i class="ph-fill ph-heart" aria-hidden="true"></i>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+    '<div class="pd-inc-note"><strong>Make it a subscription</strong><span>3, 6 or 12 months · save up to 15% · free postage</span></div></aside></div>';
+  var byId = {}; (S.products || []).forEach(function (p) { byId[p.id] = p; });
+  var revs = (S.reviews || []).filter(function (r) { return r.productId === P.id; });
+  (S.reviews || []).forEach(function (r) { if (revs.length < 3 && revs.indexOf(r) < 0) revs.push(r); });
+  document.getElementById('pdReviews').innerHTML = revs.slice(0, 3).map(function (r) { var rp = byId[r.productId];
+    return '<figure class="gh-review">' + GH.stars(r.rating || 5) + '<blockquote>“' + esc(r.text) + '”</blockquote><figcaption><strong>' + esc(r.name) + '</strong> · ' + esc(r.place || '') + (rp ? '<a href="product.html?id=' + encodeURIComponent(rp.id) + '">' + esc(rp.name) + '</a>' : '') + '</figcaption></figure>'; }).join('');
+  var rel = (P.related || []).map(function (id) { return byId[id]; }).filter(Boolean);
+  (S.products || []).forEach(function (p) { if (rel.length < 4 && p.id !== P.id && rel.indexOf(p) < 0) rel.push(p); });
+  document.getElementById('pdRelated').innerHTML = rel.slice(0, 4).map(function (p) { return GH.card(p); }).join('');
   update();
 })();

@@ -1,59 +1,12 @@
-/* contact.html — validated demo form, side links from window.SITE */
-(function () {
-  var S = window.SITE || {};
-  var form = document.getElementById('contactForm');
-  var success = document.getElementById('contactSuccess');
-  if (!form) return;
-
-  /* Side links */
-  var mail = document.getElementById('cEmailLink');
-  if (mail && S.brand) { mail.href = 'mailto:' + S.brand.email; mail.textContent = S.brand.email; }
-  var wa = document.getElementById('cWaLink');
-  if (wa && S.brand) wa.href = 'https://wa.me/' + S.brand.whatsapp;
-  var social = document.getElementById('socialRow');
-  if (social && S.brand && S.brand.socials) {
-    social.innerHTML = S.brand.socials.map(function (s) {
-      return '<a href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + escapeHTML(s.name) + '" title="' + escapeHTML(s.name) + '"><i class="' + s.icon + '" aria-hidden="true"></i></a>';
-    }).join('');
-  }
-
-  /* Validation: Bootstrap state classes per field */
-  function checkField(input) {
-    var valid = input.checkValidity();
-    input.classList.toggle('is-invalid', !valid);
-    input.classList.toggle('is-valid', valid && input.value !== '');
-    return valid;
-  }
-  form.querySelectorAll('input, select, textarea').forEach(function (el) {
-    el.addEventListener('blur', function () { if (el.value !== '' || el.required) checkField(el); });
-    el.addEventListener('input', function () { if (el.classList.contains('is-invalid')) checkField(el); });
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true, first = null;
-    form.querySelectorAll('input, select, textarea').forEach(function (el) {
-      if (!checkField(el)) { ok = false; if (!first) first = el; }
-    });
-    form.classList.add('was-validated');
-    if (!ok) {
-      first.focus();
-      return;
-    }
-    /* Demo only: nothing is sent */
-    form.hidden = true;
-    success.hidden = false;
-    success.focus && success.setAttribute('tabindex', '-1');
-    success.focus();
-    if (typeof showToast === 'function') showToast('Message sent. We will be in touch soon.');
-  });
-
-  document.getElementById('contactAgain').addEventListener('click', function () {
-    form.reset();
-    form.classList.remove('was-validated');
-    form.querySelectorAll('.is-valid,.is-invalid').forEach(function (el) { el.classList.remove('is-valid', 'is-invalid'); });
-    success.hidden = true;
-    form.hidden = false;
-    form.querySelector('input').focus();
-  });
+(function(){'use strict';
+var $=function(id){return document.getElementById(id);};
+var f=$('contactForm');
+function chk(id,eid,ok,msg){var el=$(id);$(eid).textContent=ok?'':msg;el.setAttribute('aria-invalid',ok?'false':'true');if(ok)el.removeAttribute('aria-describedby');else el.setAttribute('aria-describedby',eid);return ok;}
+f.addEventListener('submit',function(e){e.preventDefault();
+var r=[chk('cName','eName',$('cName').value.trim().length>1,'Please enter your name.'),
+chk('cEmail','eEmail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEmail').value.trim()),'Please enter a valid email.'),
+chk('cTopic','eTopic',!!$('cTopic').value,'Please choose a topic.'),
+chk('cMsg','eMsg',$('cMsg').value.trim().length>=10,'Please write at least 10 characters.')];
+if(r.indexOf(false)>-1){var bad=f.querySelector('[aria-invalid="true"]');if(bad)bad.focus();return;}
+var w=$('formWrap');w.innerHTML='<div class="in-ok" tabindex="-1" role="status"><i class="ph-light ph-check-circle" aria-hidden="true"></i><h2 style="font-size:1.5rem;margin:8px 0">Thanks, message sent</h2><p>This is a demo, so nothing was actually sent. In the live shop we reply within one business day.</p><a class="gh-btn" href="shop.html">Browse bundles</a></div>';w.firstChild.focus();});
 })();

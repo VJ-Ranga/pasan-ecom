@@ -27,12 +27,12 @@
     return items.map(function (i) {
       return '<div class="co-line"><img src="' + esc(i.image) + '" alt="" width="56" height="56"><div>' + esc(i.name) + '<small>Qty ' + i.qty + '</small>' + (metaTxt(i.meta) ? '<small>' + esc(metaTxt(i.meta)) + '</small>' : '') + '</div><strong>' + formatAUD(i.price * i.qty) + '</strong></div>';
     }).join('') + '<div class="sum-row"><span>Subtotal</span><span>' + formatAUD(t.sub) + '</span></div>' +
-      (t.d ? '<div class="sum-row text-success"><span>Promo ' + esc(promo) + '</span><span>-' + formatAUD(t.d) + '</span></div>' : '') +
+      (t.d ? '<div class="sum-row sf-ok"><span>Promo ' + esc(promo) + '</span><span>-' + formatAUD(t.d) + '</span></div>' : '') +
       '<div class="sum-row"><span>Shipping</span><span>' + (t.sh ? formatAUD(t.sh) : 'Free') + '</span></div>' +
       '<div class="sum-row sum-total"><span>Total</span><span>' + formatAUD(t.total) + '</span></div><div class="sum-gst">Includes GST of ' + formatAUD(t.total / 11) + '</div>';
   }
   function field(id, label, type, extra, err, ac) {
-    return '<div class="col-12 ' + (extra || '') + '"><label class="form-label" for="f_' + id + '">' + label + '</label><input class="form-control" id="f_' + id + '" name="' + id + '" type="' + (type || 'text') + '" autocomplete="' + (ac || 'on') + '" required aria-describedby="e_' + id + '"><div class="invalid-feedback" id="e_' + id + '">' + err + '</div></div>';
+    return '<div class="sf-f ' + (extra || '') + '"><label class="form-label" for="f_' + id + '">' + label + '</label><input class="form-control" id="f_' + id + '" name="' + id + '" type="' + (type || 'text') + '" autocomplete="' + (ac || 'on') + '" required aria-describedby="e_' + id + '"><div class="invalid-feedback" id="e_' + id + '">' + err + '</div></div>';
   }
   function opt(name, val, ic, title, sub, price, checked) {
     return '<label class="opt-card"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? ' checked' : '') + '><i class="' + ic + ' ic" aria-hidden="true"></i><span><span class="t">' + title + '</span><span class="s">' + sub + '</span></span>' + (price ? '<span class="pr">' + price + '</span>' : '') + '</label>';
@@ -46,7 +46,7 @@
   function build() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="co-empty"><h1>Nothing to <em class="accent">check out</em></h1><p>Your cart is empty. Add a bundle first.</p><a class="btn-cc btn-cc-primary" href="shop.html">Shop bundles</a></div>';
+      root.innerHTML = '<div class="sf-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><h3>Nothing to check out</h3><p>Your cart is empty. Add a bundle first.</p><a class="gh-btn" href="shop.html">Shop bundles</a></div>';
       return;
     }
     var p3 = canP3(), t0 = totals(), pkg = Cart.hasPackage();
@@ -58,34 +58,34 @@
     ];
     pays.push(['afterpay', 'ph-light ph-arrows-clockwise', 'Afterpay', 'Pay in 4 interest-free instalments']); pays.push(['zip', 'ph-light ph-lightning', 'Zip', 'Buy now, pay later with Zip']);
     if (p3) pays.push(['pay3', 'ph-light ph-calendar-check', 'Pay in 3', 'Split your package into 3 monthly payments']);
-    root.innerHTML = '<h1 class="h2 mb-3">Checkout</h1><div class="co-demo" role="note"><i class="ph-light ph-flask" aria-hidden="true"></i> <strong>Demo checkout.</strong> No payment is taken and no real card details should be entered.</div>' +
-      '<form id="coForm" novalidate><div class="row g-4"><div class="col-lg-7">' +
-      '<section class="co-card" aria-labelledby="h1c"><h2 id="h1c"><span class="n">1</span>Contact</h2><div class="row g-3">' +
+    root.innerHTML = '<div class="co-demo" role="note"><i class="ph-light ph-flask" aria-hidden="true"></i> <strong>Demo checkout.</strong> No payment is taken and no real card details should be entered.</div>' +
+      '<form id="coForm" novalidate><div class="sf-cols"><div class="sf-main">' +
+      '<section class="co-card" aria-labelledby="h1c"><h3 id="h1c"><span class="n">1</span>Contact</h3><div class="sf-grid2">' +
       field('email', 'Email', 'email', '', 'Please enter a valid email address.', 'email') + field('phone', 'Phone', 'tel', '', 'Please enter an Australian phone number (8 to 10 digits).', 'tel') + '</div></section>' +
-      '<section class="co-card" aria-labelledby="h2c"><h2 id="h2c"><span class="n">2</span>Delivery address (Australia)</h2><div class="row g-3">' +
-      field('first', 'First name', 'text', 'col-sm-6', 'Please enter your first name.', 'given-name') + field('last', 'Last name', 'text', 'col-sm-6', 'Please enter your last name.', 'family-name') +
+      '<section class="co-card" aria-labelledby="h2c"><h3 id="h2c"><span class="n">2</span>Delivery address (Australia)</h3><div class="sf-grid2">' +
+      field('first', 'First name', 'text', 'half', 'Please enter your first name.', 'given-name') + field('last', 'Last name', 'text', 'half', 'Please enter your last name.', 'family-name') +
       field('address', 'Street address', 'text', '', 'Please enter your street address.', 'address-line1') +
-      field('suburb', 'Suburb', 'text', 'col-sm-6', 'Please enter your suburb.', 'address-level2') +
-      '<div class="col-6 col-sm-3"><label class="form-label" for="f_state">State</label><select class="form-select" id="f_state" name="state" required autocomplete="address-level1" aria-describedby="e_state"><option value="">Select</option>' + STATES.map(function (s) { return '<option value="' + s[0] + '">' + s[0] + ' - ' + s[1] + '</option>'; }).join('') + '</select><div class="invalid-feedback" id="e_state">Please choose a state or territory.</div></div>' +
-      '<div class="col-6 col-sm-3"><label class="form-label" for="f_postcode">Postcode</label><input class="form-control" id="f_postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required aria-describedby="e_postcode"><div class="invalid-feedback" id="e_postcode">Enter a 4-digit postcode.</div></div>' +
-      '<div class="col-12"><label class="form-label" for="f_notes">Delivery notes or allergies (optional)</label><textarea class="form-control" id="f_notes" name="notes" rows="2"></textarea></div></div></section>' +
-      '<section class="co-card" aria-labelledby="h3c"><h2 id="h3c"><span class="n">3</span>Shipping method</h2>' +
-      (pkg ? '<p class="small text-success"><i class="ph-light ph-truck" aria-hidden="true"></i> Free postage on your prepaid subscription.</p>' : '') +
+      field('suburb', 'Suburb', 'text', 'half', 'Please enter your suburb.', 'address-level2') +
+      '<div class="sf-f half"><label class="form-label" for="f_state">State</label><select class="form-select" id="f_state" name="state" required autocomplete="address-level1" aria-describedby="e_state"><option value="">Select</option>' + STATES.map(function (s) { return '<option value="' + s[0] + '">' + s[0] + ' - ' + s[1] + '</option>'; }).join('') + '</select><div class="invalid-feedback" id="e_state">Please choose a state or territory.</div></div>' +
+      '<div class="sf-f half"><label class="form-label" for="f_postcode">Postcode</label><input class="form-control" id="f_postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required aria-describedby="e_postcode"><div class="invalid-feedback" id="e_postcode">Enter a 4-digit postcode.</div></div>' +
+      '<div class="sf-f sf-span"><label class="form-label" for="f_notes">Delivery notes or allergies (optional)</label><textarea class="form-control" id="f_notes" name="notes" rows="2"></textarea></div></div></section>' +
+      '<section class="co-card" aria-labelledby="h3c"><h3 id="h3c"><span class="n">3</span>Shipping method</h3>' +
+      (pkg ? '<p class="small sf-ok"><i class="ph-light ph-truck" aria-hidden="true"></i> Free postage on your prepaid subscription.</p>' : '') +
       opt('ship', 'standard', 'ph-light ph-truck', 'Australia Post Standard', 'Metro 2 to 5 business days, regional 4 to 8', '<span id="pStd"></span>', true) +
       opt('ship', 'express', 'ph-light ph-truck', 'Australia Post Express', '1 to 3 business days', '<span id="pExp"></span>') + '</section>' +
-      '<section class="co-card" aria-labelledby="h4c"><h2 id="h4c"><span class="n">4</span>Payment</h2><div role="radiogroup" aria-label="Payment method">' +
+      '<section class="co-card" aria-labelledby="h4c"><h3 id="h4c"><span class="n">4</span>Payment</h3><div role="radiogroup" aria-label="Payment method">' +
       pays.map(function (p) { return opt('pay', p[0], p[1], p[2], p[3], '', p[0] === pay); }).join('') + '</div>' +
-      '<div class="pay-panel" id="panelCard"><p class="small mb-2"><strong>Demo, no payment taken.</strong> These fields are visual only. Please do not enter real card details.</p><div class="row g-3">' +
-      '<div class="col-12"><label class="form-label" for="c_num">Card number (demo)</label><input class="form-control" id="c_num" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19"></div>' +
-      '<div class="col-6"><label class="form-label" for="c_exp">Expiry (demo)</label><input class="form-control" id="c_exp" type="text" autocomplete="off" placeholder="MM / YY" maxlength="7"></div>' +
-      '<div class="col-6"><label class="form-label" for="c_cvc">CVC (demo)</label><input class="form-control" id="c_cvc" type="text" autocomplete="off" placeholder="123" maxlength="4"></div></div></div>' +
+      '<div class="pay-panel" id="panelCard"><p class="small mb-2"><strong>Demo, no payment taken.</strong> These fields are visual only. Please do not enter real card details.</p><div class="sf-grid2">' +
+      '<div class="sf-f sf-span"><label class="form-label" for="c_num">Card number (demo)</label><input class="form-control" id="c_num" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19"></div>' +
+      '<div class="sf-f half"><label class="form-label" for="c_exp">Expiry (demo)</label><input class="form-control" id="c_exp" type="text" autocomplete="off" placeholder="MM / YY" maxlength="7"></div>' +
+      '<div class="sf-f half"><label class="form-label" for="c_cvc">CVC (demo)</label><input class="form-control" id="c_cvc" type="text" autocomplete="off" placeholder="123" maxlength="4"></div></div></div>' +
       '<div class="pay-panel" id="panelOther" hidden><p class="small mb-0" id="otherTxt"></p></div>' +
       '<div class="pay-panel" id="panelP3" hidden><strong>Your Pay in 3 schedule</strong><ul class="sched" id="sched"></ul><p class="small text-muted mt-2 mb-0">Demo only. No payments are scheduled.</p></div></section>' +
-      '<section class="co-card" aria-labelledby="h5c"><h2 id="h5c"><span class="n">5</span>Confirm</h2>' +
+      '<section class="co-card" aria-labelledby="h5c"><h3 id="h5c"><span class="n">5</span>Confirm</h3>' +
       (isSpicy() ? '<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f_age" name="age" required aria-describedby="e_age"><label class="form-check-label" for="f_age">I confirm I am 18 years or older. My order contains an 18+ item (adult content).</label><div class="invalid-feedback" id="e_age">You must be 18 or over to order this item.</div></div>' : '') +
       '<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f_terms" name="terms" required aria-describedby="e_terms"><label class="form-check-label" for="f_terms">I agree to the terms and conditions and privacy policy.</label><div class="invalid-feedback" id="e_terms">Please accept the terms to continue.</div></div>' +
-      '<button type="submit" class="btn-cc btn-cc-primary btn-cc-lg btn-cc-block" id="placeBtn">Place order (demo)</button><p class="small text-muted text-center mt-3 mb-0">Demo checkout: no real payment is taken.</p></section>' +
-      '</div><div class="col-lg-5"><aside class="co-sum" aria-label="Order summary"><h2>Order summary</h2><div id="sumBody"></div><a class="btn-cc btn-cc-ghost btn-cc-sm mt-2" href="cart.html">Edit cart</a></aside></div></div></form>';
+      '<button type="submit" class="gh-btn sf-full" id="placeBtn">Place order (demo)</button><p class="small text-muted text-center mt-3 mb-0">Demo checkout: no real payment is taken.</p></section>' +
+      '</div><aside class="sf-sum" aria-label="Order summary"><h3>Order summary</h3><div id="sumBody"></div><a class="gh-btn gh-btn-ghost sf-sm mt-2" href="cart.html">Edit cart</a></aside></div></form>';
     form = document.getElementById('coForm');
     var pc = form.elements.postcode; if (pcSaved) pc.value = pcSaved;
     Array.prototype.forEach.call(form.elements.ship, function (r) { r.checked = r.value === ship; });
@@ -132,17 +132,18 @@
     placed = true;
     var shLbl = ship === 'express' ? 'Australia Post Express' : 'Australia Post Standard';
     var sched = pay === 'pay3' ? '<li><i class="ph-light ph-calendar-check" aria-hidden="true"></i><span>Pay in 3: ' + dates().map(function (r) { return r[0] + ' ' + formatAUD(r[1]); }).join(', ') + '.</span></li>' : '';
-    root.innerHTML = '<div class="co-done"><span class="tick"><i class="ph-light ph-check" aria-hidden="true"></i></span><h1>Thank you, your order is <em class="accent">placed</em></h1>' +
+    root.innerHTML = '<div class="co-done"><span class="tick"><i class="ph-light ph-check" aria-hidden="true"></i></span><p class="gh-script">thank you</p><h2>Your order is placed</h2>' +
       '<p>A confirmation would be sent to <strong>' + esc(em) + '</strong>.</p><div class="ordno">Order ' + no + '</div>' +
       '<div class="co-demo" role="note">This was a demo checkout. No payment was taken and nothing will be shipped.</div>' +
-      '<div class="row g-4"><div class="col-md-6"><div class="co-sum"><h2>Order summary</h2>' + summaryHTML(items, t) + '</div></div><div class="col-md-6">' +
-      '<div class="co-card"><h2>Delivering to</h2><p class="mb-2">' + addr + '</p><p class="small text-muted mb-0">' + shLbl + ' &middot; ' + payLbl + '</p></div>' +
-      '<div class="co-card"><h2>What happens next</h2><ul class="next-steps"><li><i class="ph-light ph-envelope" aria-hidden="true"></i><span>You get an email receipt in a few minutes.</span></li><li><i class="ph-light ph-package" aria-hidden="true"></i><span>We hand-pack your order with love within 2 business days.</span></li><li><i class="ph-light ph-truck" aria-hidden="true"></i><span>Tracking arrives by email once it is on its way.</span></li>' + sched + '</ul></div></div></div>' +
-      '<a class="btn-cc btn-cc-primary mt-4" href="index.html">Back to home</a></div>';
+      '<div class="sf-grid2 sf-done-grid"><div class="sf-sum"><h3>Order summary</h3>' + summaryHTML(items, t) + '</div><div>' +
+      '<div class="co-card"><h3>Delivering to</h3><p class="mb-2">' + addr + '</p><p class="small text-muted mb-0">' + shLbl + ' &middot; ' + payLbl + '</p></div>' +
+      '<div class="co-card"><h3>What happens next</h3><ul class="next-steps"><li><i class="ph-light ph-envelope" aria-hidden="true"></i><span>You get an email receipt in a few minutes.</span></li><li><i class="ph-light ph-package" aria-hidden="true"></i><span>We hand-pack your order with love within 2 business days.</span></li><li><i class="ph-light ph-truck" aria-hidden="true"></i><span>Tracking arrives by email once it is on its way.</span></li>' + sched + '</ul></div></div></div>' +
+      '<a class="gh-btn mt-4" href="shop.html">Keep shopping</a></div>';
+    var hd = document.getElementById('coHead'); if (hd) hd.hidden = true;
     Cart.clear();
     try { localStorage.removeItem('cc_promo'); } catch (x) {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Order placed | Chapter & Cup';
+    document.title = 'Order placed | Bookish Bundles';
   }
   document.addEventListener('cart:change', function () { if (!placed) build(); });
   build();

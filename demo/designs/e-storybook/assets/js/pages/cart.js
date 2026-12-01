@@ -10,13 +10,21 @@
 
   function pkg() { return Cart.get().some(function (i) { return i.meta && i.meta.planType === 'prepaid'; }); }
   function metaList(m) {
-    m = m || {}; var o = [];
-    function add(l, v) { if (v) o.push('<li><strong>' + esc(l) + ':</strong> ' + esc(v) + '</li>'); }
+    m = m || {}; var o = [], pur = '';
+    function add(l, v) { if (v) o.push('<li>' + esc(l) + ': ' + esc(v) + '</li>'); }
     if (m.optionLabels) Object.keys(m.optionLabels).forEach(function (k) { add(k, m.optionLabels[k]); });
     if (m.extraLabels && m.extraLabels.length) add('Extras', m.extraLabels.join(', '));
-    add('Purchase', m.purchaseLabel);
-    if (m.ageRestricted) o.push('<li><strong>18+</strong> age confirmation at checkout</li>');
-    return o.length ? '<ul class="meta">' + o.join('') + '</ul>' : '';
+    if (m.purchaseLabel) pur = '<span class="sf-tag">' + esc(m.purchaseLabel) + '</span>';
+    if (m.ageRestricted) o.push('<li>18+ age confirmation at checkout</li>');
+    return (o.length ? '<ul class="sf-chips">' + o.join('') + '</ul>' : '') + pur;
+  }
+  var STARS = function (r) { var o = ''; for (var i = 1; i <= 5; i++) o += '<i class="' + (r >= i - 0.25 ? 'ph-fill ph-star' : (r >= i - 0.75 ? 'ph-fill ph-star-half' : 'ph-light ph-star')) + '"></i>'; return '<span class="gh-stars" aria-hidden="true">' + o + '</span>'; };
+  function card(p) {
+    var href = 'product.html?id=' + encodeURIComponent(p.id), im = p.images || [], sale = p.compareAt && p.compareAt > p.price;
+    return '<article class="gh-card"><a class="gh-card-media" href="' + href + '" tabindex="-1" aria-hidden="true">' + (p.badge ? '<span class="gh-badge' + (sale ? ' is-sale' : '') + '">' + esc(p.badge) + '</span>' : '') +
+      '<img src="' + esc(im[0] || '') + '" alt="" width="700" height="700" loading="lazy">' + (im[1] ? '<img class="gh-card-alt" src="' + esc(im[1]) + '" alt="" width="700" height="700" loading="lazy">' : '') + '<span class="gh-card-cta">Choose options</span></a>' +
+      '<h3 class="gh-card-title"><a href="' + href + '">' + esc(p.name) + '</a></h3><p class="gh-card-rate" aria-label="Rated ' + p.rating + ' out of 5">' + STARS(p.rating) + '<span>(' + p.reviews + ')</span></p>' +
+      '<p class="gh-card-price">' + (sale ? '<span class="now">' + formatAUD(p.price) + '</span> <s>' + formatAUD(p.compareAt) + '</s>' : formatAUD(p.price)) + '</p></article>';
   }
   function discount(sub) {
     var p = (S.promos || []).filter(function (x) { return x.code === promo; })[0];
@@ -32,33 +40,34 @@
   function render() {
     var items = Cart.get();
     if (!items.length) {
-      root.innerHTML = '<div class="cart-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><h2>Your cart is <em class="accent">empty</em></h2><p>Choose a bundle, your book genre and your cosy drink.</p><div class="cta"><a class="btn-cc btn-cc-primary" href="shop.html">Shop bundles</a></div></div>';
+      root.innerHTML = '<div class="sf-empty"><i class="ph-light ph-tote-simple" aria-hidden="true"></i><h3>Your cart is empty</h3><p>Pick a bundle, then choose your book genre and your cosy drink.</p><a class="gh-btn" href="shop.html">Shop bundles</a></div>' +
+        '<div class="gh-head gh-head-center sf-more"><p class="gh-script">start here</p><h2>Our bundles</h2></div><div class="gh-grid">' + (S.products || []).slice(0, 4).map(card).join('') + '</div>';
       return;
     }
     var sub = Cart.subtotal(), d = discount(sub), sh = ship(), total = sub - d + (sh ? sh.amt : 0);
     var lines = items.map(function (it, i) {
       var box = false, locked = it.meta && it.meta.planType && it.meta.planType !== 'one-off', href = 'product.html?id=' + encodeURIComponent(it.productId || '');
-      return '<article class="cart-line" aria-label="' + esc(it.name) + '"><a href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(it.image) + '" alt="" width="120" height="120"></a>' +
-        '<div>' + (box ? '<span class="badge-box">Your box</span>' : '') + '<h2><a href="' + href + '">' + esc(it.name) + '</a></h2><div class="text-muted small">' + formatAUD(it.price) + (box ? '' : ' each') + ' incl. GST</div>' + metaList(it.meta) + '</div>' +
-        '<div class="row-end">' + (locked ? '<span class="small text-muted">Qty 1</span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity"><i class="ph-light ph-minus" aria-hidden="true"></i></button><span aria-live="polite">' + it.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity"><i class="ph-light ph-plus" aria-hidden="true"></i></button></div>') +
+      return '<article class="sf-line" aria-label="' + esc(it.name) + '"><a class="sf-line-img" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(it.image) + '" alt="" width="120" height="120"></a>' +
+        '<div class="sf-line-main"><h3><a href="' + href + '">' + esc(it.name) + '</a></h3><div class="sf-line-each">' + formatAUD(it.price) + (box ? '' : ' each') + ' incl. GST</div>' + metaList(it.meta) + '</div>' +
+        '<div class="sf-line-end">' + (locked ? '<span class="sf-qty1">Qty 1</span>' : '<div class="qty" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease quantity"><i class="ph-light ph-minus" aria-hidden="true"></i></button><span aria-live="polite">' + it.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase quantity"><i class="ph-light ph-plus" aria-hidden="true"></i></button></div>') +
         '<span class="line-price">' + formatAUD(it.price * it.qty) + '</span>' +
         '<button type="button" class="remove" data-r="' + i + '"><i class="ph-light ph-trash" aria-hidden="true"></i> Remove</button></div></article>';
     }).join('');
-    var pc = pkg() ? '<p class="small mb-0"><i class="ph-light ph-truck text-success" aria-hidden="true"></i> Free shipping on your subscription package.</p>' :
-      '<label class="form-label" for="pcIn">Estimate shipping (AU postcode)</label><div class="input-group"><input id="pcIn" class="form-control" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="btn-cc btn-cc-secondary btn-cc-sm" id="pcBtn">Check</button></div><div class="form-msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</div>';
+    var pc = pkg() ? '<p class="small mb-0"><i class="ph-light ph-truck" aria-hidden="true"></i> Free shipping on your subscription package.</p>' :
+      '<label class="form-label" for="pcIn">Estimate shipping (AU postcode)</label><div class="input-group"><input id="pcIn" class="form-control" inputmode="numeric" maxlength="4" placeholder="e.g. 3000" value="' + esc(postcode) + '" autocomplete="postal-code"><button type="button" class="gh-btn gh-btn-ghost sf-sm" id="pcBtn">Check</button></div><div class="form-msg ' + (msg.pc && msg.pc.charAt(0) === '!' ? 'err' : 'ok') + '" role="status">' + esc((msg.pc || '').replace(/^!/, '')) + '</div>';
     var pr = (S.promos || []).filter(function (x) { return x.code === promo; })[0];
-    root.innerHTML = '<div class="row g-4"><div class="col-lg-8">' + lines + '<a class="btn-cc btn-cc-ghost" href="shop.html"><i class="ph-light ph-arrow-left" aria-hidden="true"></i> Continue shopping</a></div>' +
-      '<div class="col-lg-4"><div class="sum-card"><h2>Order summary</h2>' +
+    root.innerHTML = '<div class="sf-cols"><div class="sf-main">' + lines + '<a class="gh-btn gh-btn-ghost" href="shop.html"><i class="ph-light ph-arrow-left" aria-hidden="true"></i> Continue shopping</a></div>' +
+      '<aside class="sf-sum" aria-label="Order summary"><h3>Order summary</h3>' +
       '<div class="sum-row"><span>Subtotal</span><span>' + formatAUD(sub) + '</span></div>' +
       (d ? '<div class="sum-row discount"><span>Promo ' + esc(promo) + '</span><span>-' + formatAUD(d) + '</span></div>' : '') +
       '<div class="sum-row"><span>Shipping</span><span>' + (sh ? esc(sh.label) : 'Enter postcode') + '</span></div>' +
       '<div class="sum-row sum-total"><span>Total</span><span>' + formatAUD(total) + '</span></div>' +
       '<div class="sum-gst">Includes GST of ' + formatAUD(total / 11) + '</div>' +
-      '<div class="sum-sec"><label class="form-label" for="promoIn">Promo code</label>' + (pr ? '<div class="form-msg ok" role="status"><i class="ph-light ph-tag" aria-hidden="true"></i> ' + esc(pr.code) + ': ' + esc(pr.desc) + ' <button type="button" class="btn-cc btn-cc-ghost btn-cc-sm" id="promoX">Remove</button></div>' :
-      '<div class="input-group"><input id="promoIn" class="form-control" placeholder="Enter code" autocomplete="off"><button type="button" class="btn-cc btn-cc-secondary btn-cc-sm" id="promoBtn">Apply</button></div><div class="form-msg err" role="status">' + esc(msg.promo) + '</div>') + '</div>' +
+      '<div class="sum-sec"><label class="form-label" for="promoIn">Promo code</label>' + (pr ? '<div class="form-msg ok" role="status"><i class="ph-light ph-tag" aria-hidden="true"></i> ' + esc(pr.code) + ': ' + esc(pr.desc) + ' <button type="button" class="gh-btn gh-btn-ghost sf-sm" id="promoX">Remove</button></div>' :
+      '<div class="input-group"><input id="promoIn" class="form-control" placeholder="Enter code" autocomplete="off"><button type="button" class="gh-btn gh-btn-ghost sf-sm" id="promoBtn">Apply</button></div><div class="form-msg err" role="status">' + esc(msg.promo) + '</div>') + '</div>' +
       '<div class="sum-sec">' + pc + '</div>' +
-      '<a class="btn-cc btn-cc-primary btn-cc-lg btn-cc-block" href="checkout.html">Checkout <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>' +
-      '<p class="small text-muted text-center mt-3 mb-0"><i class="ph-light ph-lock" aria-hidden="true"></i> Demo store, no payment is taken.</p></div></div></div>';
+      '<a class="gh-btn sf-full" href="checkout.html">Checkout <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>' +
+      '<p class="small text-muted text-center mt-3 mb-0"><i class="ph-light ph-lock" aria-hidden="true"></i> Demo store, no payment is taken.</p></aside></div>';
   }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;

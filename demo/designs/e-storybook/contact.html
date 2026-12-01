@@ -11,102 +11,53 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <title>Contact | Chapter &amp; Cup</title>
 <meta name="description" content="Get in touch with Chapter &amp; Cup. Send us a message, email, WhatsApp or find us on social media. Proudly based in Australia.">
-<link rel="stylesheet" href="assets/css/pages/contact.css">
+<link rel="stylesheet" href="assets/css/pages/home.css">
+<link rel="stylesheet" href="assets/css/pages/inner.css">
 <link rel="stylesheet" href="assets/css/girly.css">
+<link rel="stylesheet" href="assets/css/chrome.css">
 </head>
-<body class="header-transparent">
+<body class="gh-inner">
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <img class="hero-bg" src="../../assets/img/stock/tea-2.jpg" alt="Teacup beside fresh flowers" width="1600" height="700">
-    <div class="container">
-      <span class="eyebrow">Contact</span>
-      <h1>Say <em class="accent">hello</em></h1>
-      <p class="lead">Questions about a box, a gift or your subscription? We are here and happy to help.</p>
+  <section class="gh-wide gh-sec in-intro" style="padding-bottom:0">
+    <div class="gh-head gh-head-center"><p class="gh-script">say hello</p><h1 class="h2">Get in touch</h1></div>
+    <p class="in-lead">Questions about a bundle, an order or a gift? Send us a note.</p>
+  </section>
+  <section class="gh-wide gh-sec">
+    <div class="in-contact">
+      <div id="formWrap">
+        <form class="in-form" id="contactForm" novalidate>
+          <div class="in-row">
+            <div><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required><p class="in-err" id="eName" role="alert"></p></div>
+            <div><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required><p class="in-err" id="eEmail" role="alert"></p></div>
+          </div>
+          <div class="in-row">
+            <div><label for="cOrder">Order number <small>(optional)</small></label><input id="cOrder" name="order" placeholder="e.g. BB-1042"></div>
+            <div><label for="cTopic">Topic</label><select id="cTopic" name="topic" required><option value="">Choose a topic</option><option>Question about a bundle</option><option>My order</option><option>Subscription (skip or cancel)</option><option>Gifts</option><option>Something else</option></select><p class="in-err" id="eTopic" role="alert"></p></div>
+          </div>
+          <div><label for="cMsg">Message</label><textarea id="cMsg" name="message" rows="6" required></textarea><p class="in-err" id="eMsg" role="alert"></p></div>
+          <div><button class="gh-btn" type="submit" style="padding:13px 32px">Send message</button></div>
+        </form>
+      </div>
+      <aside class="in-info">
+        <h2 style="font-size:1.4rem;margin:0">Contact details</h2>
+        <ul>
+          <li><i class="ph-light ph-envelope-simple" aria-hidden="true"></i><span><strong>Email</strong><a href="mailto:hello@chapterandcup.com.au">hello@chapterandcup.com.au</a></span></li>
+          <li><i class="ph-light ph-instagram-logo" aria-hidden="true"></i><span><strong>Instagram</strong><a href="#">@chapterandcup</a></span></li>
+          <li><i class="ph-light ph-clock" aria-hidden="true"></i><span><strong>Reply time</strong>Within one business day</span></li>
+          <li><i class="ph-light ph-map-pin" aria-hidden="true"></i><span><strong>Based in Australia</strong>Posting Australia-wide</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="row g-5">
-        <!-- FORM -->
-        <div class="col-lg-7 reveal">
-          <div class="form-card">
-            <h2 class="h3 mb-1">Send us a <em class="accent">message</em></h2>
-            <p class="text-muted-cc mb-4">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">required</span> are needed so we can reply.</p>
-
-            <div class="form-success" id="contactSuccess" role="status" hidden>
-              <i class="ph-light ph-check-circle" aria-hidden="true"></i>
-              <h3 class="h4 mt-3">Thanks, your message is on its way</h3>
-              <p class="mb-4">We reply within 1 business day. In the meantime, enjoy a cup of something warm.</p>
-              <button class="btn-cc btn-cc-outline btn-cc-sm" type="button" id="contactAgain">Send another message</button>
-            </div>
-
-            <form id="contactForm" class="needs-validation" novalidate>
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label" for="cName">Full name <span class="req" aria-hidden="true">*</span></label>
-                  <input class="form-control" id="cName" name="name" type="text" autocomplete="name" required>
-                  <div class="invalid-feedback">Please tell us your name.</div>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="cEmail">Email <span class="req" aria-hidden="true">*</span></label>
-                  <input class="form-control" id="cEmail" name="email" type="email" autocomplete="email" required>
-                  <div class="invalid-feedback">Please enter a valid email address.</div>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="cPhone">Phone <span class="text-muted-cc small">(optional)</span></label>
-                  <input class="form-control" id="cPhone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" pattern="[0-9 +()-]{8,20}">
-                  <div class="invalid-feedback">Please enter a valid phone number, or leave it blank.</div>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="cTopic">Topic <span class="req" aria-hidden="true">*</span></label>
-                  <select class="form-select" id="cTopic" name="topic" required>
-                    <option value="">Choose a topic</option>
-                    <option>Ordering a box</option>
-                    <option>My subscription</option>
-                    <option>Gift boxes</option>
-                    <option>Shipping and delivery</option>
-                    <option>Payments</option>
-                    <option>Something else</option>
-                  </select>
-                  <div class="invalid-feedback">Please choose a topic.</div>
-                </div>
-                <div class="col-12">
-                  <label class="form-label" for="cMessage">Message <span class="req" aria-hidden="true">*</span></label>
-                  <textarea class="form-control" id="cMessage" name="message" rows="5" minlength="10" required></textarea>
-                  <div class="invalid-feedback">Please write at least 10 characters.</div>
-                </div>
-                <div class="col-12">
-                  <button class="btn-cc btn-cc-primary btn-cc-lg w-100 w-md-auto" type="submit">Send message</button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- SIDE CARDS -->
-        <aside class="col-lg-5 reveal reveal-delay-1" aria-label="Other ways to reach us">
-          <div class="side-card mb-3">
-            <span class="side-icon"><i class="ph-light ph-envelope" aria-hidden="true"></i></span>
-            <div><h3 class="h5 mb-1">Email</h3><a id="cEmailLink" href="#">hello@chapterandcup.com.au</a></div>
-          </div>
-          <div class="side-card mb-3">
-            <span class="side-icon whatsapp"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i></span>
-            <div><h3 class="h5 mb-1">WhatsApp</h3><a id="cWaLink" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
-          </div>
-          <div class="side-card mb-3 d-block">
-            <h3 class="h5 mb-2">Follow along</h3>
-            <div class="social-row" id="socialRow"></div>
-          </div>
-          <div class="side-note">
-            <i class="ph-light ph-heart" aria-hidden="true"></i>
-            <p class="mb-0"><strong>Proudly based in Australia</strong><br>We reply within 1 business day.</p>
-          </div>
-        </aside>
-      </div>
+  <section class="gh-wide gh-sec in-soft-band">
+    <div class="gh-head gh-head-center"><p class="gh-script">quick links</p><h2>Maybe we can help faster</h2></div>
+    <div class="in-links" style="text-align:left">
+      <a class="in-link" href="faq.html">FAQ <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a class="in-link" href="how-it-works.html">How it works <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a class="in-link" href="shop.html">Shop <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>

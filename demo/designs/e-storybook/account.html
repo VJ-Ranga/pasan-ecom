@@ -9,97 +9,98 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<title>My Account | Chapter &amp; Cup</title>
-<meta name="description" content="Manage your Chapter &amp; Cup subscription, next box preferences, orders and addresses.">
+<title>My account | Bookish Bundles</title>
+<meta name="description" content="Your Bookish Bundles subscription.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/css/pages/account.css">
+<link rel="stylesheet" href="assets/css/pages/home.css">
+<link rel="stylesheet" href="assets/css/pages/shop-flow.css">
 <link rel="stylesheet" href="assets/css/girly.css">
+<link rel="stylesheet" href="assets/css/chrome.css">
 </head>
-<body>
+<body class="sf-page">
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="acct-head">
-    <div class="container">
-      <div class="demo-note" role="note"><i class="ph-light ph-info" aria-hidden="true"></i> <strong>Demo account.</strong> Nothing here is real. Changes are saved only in this browser.</div>
-      <span class="eyebrow">My account</span>
-      <h1>Hi Emma, <em class="accent">welcome back</em></h1>
-      <p class="lead mb-0"><i class="ph-light ph-map-pin me-1" aria-hidden="true"></i> Paddington, QLD</p>
+  <header class="gh-wide sf-head"><div class="gh-head gh-head-center"><p class="gh-script">my account</p><h2 id="acctTitle">My account</h2></div></header>
+
+  <section class="gh-wide sf-body" id="authWrap" hidden>
+    <div class="sf-auth">
+      <div class="sf-auth-tabs" role="tablist" aria-label="Sign in or create account">
+        <button type="button" role="tab" class="is-on" id="authT-in" aria-selected="true" aria-controls="authForm" data-mode="in">Sign in</button>
+        <button type="button" role="tab" id="authT-up" aria-selected="false" aria-controls="authForm" data-mode="up" tabindex="-1">Create account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="sf-note" role="note"><i class="ph-light ph-info" aria-hidden="true"></i> Demo account. Nothing here is real, use any email and password.</div>
+        <div id="authName" hidden><label class="form-label" for="au_name">Your name</label><input class="form-control" id="au_name" autocomplete="name"></div>
+        <label class="form-label" for="au_email">Email</label><input class="form-control" id="au_email" type="email" autocomplete="email" required>
+        <label class="form-label" for="au_pw">Password</label><input class="form-control" id="au_pw" type="password" autocomplete="current-password" required>
+        <div class="invalid-msg" id="authErr" role="alert" hidden></div>
+        <button type="submit" class="gh-btn sf-full" id="authGo">Sign in</button>
+      </form>
     </div>
   </section>
 
-  <section class="section-sm">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-3">
-          <div class="acct-nav" role="tablist" aria-orientation="vertical" aria-label="Account sections">
-            <button class="acct-tab active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview"><i class="ph-light ph-house" aria-hidden="true"></i> Overview</button>
-            <button class="acct-tab" role="tab" id="tab-prefs" aria-controls="panel-prefs" aria-selected="false" tabindex="-1" data-tab="prefs"><i class="ph-light ph-sliders" aria-hidden="true"></i> Next box</button>
-            <button class="acct-tab" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" tabindex="-1" data-tab="manage"><i class="ph-light ph-gear" aria-hidden="true"></i> Manage</button>
-            <button class="acct-tab" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="false" tabindex="-1" data-tab="orders"><i class="ph-light ph-receipt" aria-hidden="true"></i> Orders</button>
-            <button class="acct-tab" role="tab" id="tab-addr" aria-controls="panel-addr" aria-selected="false" tabindex="-1" data-tab="addr"><i class="ph-light ph-truck" aria-hidden="true"></i> Addresses</button>
-          </div>
-          <div class="gift-cta">
-            <i class="ph-light ph-gift" aria-hidden="true"></i>
-            <h2 class="h6">Gift a box</h2>
-            <p>Treat a friend to a cosy book and brew.</p>
-            <a class="btn-cc btn-cc-primary btn-cc-sm" href="shop.html">Shop bundles</a>
+  <section class="gh-wide sf-body" id="dash" hidden>
+    <div class="sf-acct">
+      <aside>
+        <div class="acct-nav" role="tablist" aria-orientation="vertical" aria-label="Account sections">
+          <button class="acct-tab active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview"><i class="ph-light ph-house" aria-hidden="true"></i> Overview</button>
+          <button class="acct-tab" role="tab" id="tab-prefs" aria-controls="panel-prefs" aria-selected="false" tabindex="-1" data-tab="prefs"><i class="ph-light ph-sliders" aria-hidden="true"></i> Next box</button>
+          <button class="acct-tab" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" tabindex="-1" data-tab="manage"><i class="ph-light ph-gear" aria-hidden="true"></i> Manage</button>
+          <button class="acct-tab" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="false" tabindex="-1" data-tab="orders"><i class="ph-light ph-receipt" aria-hidden="true"></i> Orders</button>
+          <button class="acct-tab" role="tab" id="tab-addr" aria-controls="panel-addr" aria-selected="false" tabindex="-1" data-tab="addr"><i class="ph-light ph-truck" aria-hidden="true"></i> Addresses</button>
+          <button class="acct-tab" type="button" id="signOut"><i class="ph-light ph-sign-out" aria-hidden="true"></i> Sign out</button>
+        </div>
+      </aside>
+      <div>
+        <div id="panel-overview" class="acct-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+
+        <div id="panel-prefs" class="acct-panel" role="tabpanel" aria-labelledby="tab-prefs" tabindex="0" hidden>
+          <div class="sf-card">
+            <h3>Next box preferences</h3>
+            <p>Changes apply to your next box (<span id="prefs-box-label"></span>) if made before the cut-off date.</p>
+            <fieldset class="mb-4"><legend class="pref-legend">Book genre</legend><div class="sf-opts" id="opt-genre"></div></fieldset>
+            <fieldset class="mb-4"><legend class="pref-legend">Drink</legend><div class="sf-opts" id="opt-drink"></div></fieldset>
+            <fieldset class="mb-4" id="format-wrap" hidden><legend class="pref-legend">Coffee format</legend><div class="sf-opts" id="opt-format"></div></fieldset>
+            <button class="gh-btn" id="save-prefs" type="button">Save preferences</button>
           </div>
         </div>
 
-        <div class="col-lg-9">
-          <div id="panel-overview" class="acct-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+        <div id="panel-manage" class="acct-panel" role="tabpanel" aria-labelledby="tab-manage" tabindex="0" hidden>
+          <div class="sf-card"><h3>Manage subscription</h3><div id="manage-body"></div></div>
+        </div>
 
-          <div id="panel-prefs" class="acct-panel" role="tabpanel" aria-labelledby="tab-prefs" tabindex="0" hidden>
-            <div class="acct-card">
-              <h2 class="h4">Next box preferences</h2>
-              <p class="text-muted-cc">Changes apply to your next box (<span id="prefs-box-label"></span>) if made before the cut-off date.</p>
-              <fieldset class="mb-4"><legend class="pref-legend">Book genre</legend><div class="row g-3" id="opt-genre"></div></fieldset>
-              <fieldset class="mb-4"><legend class="pref-legend">Drink</legend><div class="row g-3" id="opt-drink"></div></fieldset>
-              <fieldset class="mb-4" id="format-wrap"><legend class="pref-legend">Coffee format</legend><div class="row g-3" id="opt-format"></div></fieldset>
-              <button class="btn-cc btn-cc-primary" id="save-prefs" type="button">Save preferences</button>
+        <div id="panel-orders" class="acct-panel" role="tabpanel" aria-labelledby="tab-orders" tabindex="0" hidden>
+          <div class="sf-card">
+            <h3>Order history</h3>
+            <div class="table-responsive">
+              <table class="sf-table">
+                <caption class="visually-hidden">Past orders</caption>
+                <thead><tr><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Plan</th><th scope="col">Status</th></tr></thead>
+                <tbody id="orders-body"></tbody>
+              </table>
             </div>
           </div>
+        </div>
 
-          <div id="panel-manage" class="acct-panel" role="tabpanel" aria-labelledby="tab-manage" tabindex="0" hidden>
-            <div class="acct-card">
-              <h2 class="h4">Manage subscription</h2>
-              <div id="manage-body"></div>
-            </div>
-          </div>
-
-          <div id="panel-orders" class="acct-panel" role="tabpanel" aria-labelledby="tab-orders" tabindex="0" hidden>
-            <div class="acct-card">
-              <h2 class="h4">Order history</h2>
-              <div class="table-responsive">
-                <table class="table table-cc align-middle">
-                  <caption class="visually-hidden">Past orders</caption>
-                  <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
-                  <tbody id="orders-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div id="panel-addr" class="acct-panel" role="tabpanel" aria-labelledby="tab-addr" tabindex="0" hidden>
-            <div class="acct-card">
-              <h2 class="h4">Delivery address</h2>
-              <form id="addr-form" novalidate>
-                <div class="row g-3">
-                  <div class="col-md-6"><label class="form-label" for="a-first">First name</label><input class="form-control" id="a-first" name="first" autocomplete="given-name" required></div>
-                  <div class="col-md-6"><label class="form-label" for="a-last">Last name</label><input class="form-control" id="a-last" name="last" autocomplete="family-name" required></div>
-                  <div class="col-12"><label class="form-label" for="a-street">Street address</label><input class="form-control" id="a-street" name="street" autocomplete="address-line1" required></div>
-                  <div class="col-md-5"><label class="form-label" for="a-suburb">Suburb</label><input class="form-control" id="a-suburb" name="suburb" autocomplete="address-level2" required></div>
-                  <div class="col-6 col-md-4"><label class="form-label" for="a-state">State</label>
-                    <select class="form-control" id="a-state" name="state" autocomplete="address-level1" required>
-                      <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
-                    </select></div>
-                  <div class="col-6 col-md-3"><label class="form-label" for="a-pc">Postcode</label><input class="form-control" id="a-pc" name="pc" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="postal-code" required><div class="invalid-feedback">Enter a 4-digit postcode.</div></div>
+        <div id="panel-addr" class="acct-panel" role="tabpanel" aria-labelledby="tab-addr" tabindex="0" hidden>
+          <div class="sf-card">
+            <h3>Delivery address</h3>
+            <form id="addr-form" novalidate>
+              <div class="sf-grid2">
+                <div><label class="form-label" for="a-first">First name</label><input class="form-control" id="a-first" name="first" autocomplete="given-name" required></div>
+                <div><label class="form-label" for="a-last">Last name</label><input class="form-control" id="a-last" name="last" autocomplete="family-name" required></div>
+                <div class="sf-span"><label class="form-label" for="a-street">Street address</label><input class="form-control" id="a-street" name="street" autocomplete="address-line1" required></div>
+                <div><label class="form-label" for="a-suburb">Suburb</label><input class="form-control" id="a-suburb" name="suburb" autocomplete="address-level2" required></div>
+                <div class="sf-grid2 sf-inner">
+                  <div><label class="form-label" for="a-state">State</label>
+                    <select class="form-select" id="a-state" name="state" autocomplete="address-level1" required><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select></div>
+                  <div><label class="form-label" for="a-pc">Postcode</label><input class="form-control" id="a-pc" name="pc" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="postal-code" required></div>
                 </div>
-                <button class="btn-cc btn-cc-primary mt-4" type="submit">Save address</button>
-              </form>
-            </div>
+              </div>
+              <button class="gh-btn mt-4" type="submit">Save address</button>
+            </form>
           </div>
         </div>
       </div>
@@ -107,18 +108,19 @@
   </section>
 </main>
 
-<div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelTitle" aria-hidden="true">
+<div class="modal fade sf-modal" id="cancelModal" tabindex="-1" aria-labelledby="cancelTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered"><div class="modal-content cc-modal">
     <div class="modal-body p-4">
       <h2 class="h4" id="cancelTitle">Cancel your subscription?</h2>
       <p>You will still receive your box for the current month. After that, no further charges. We would hate to see you go, but you can restart anytime.</p>
       <div class="d-flex flex-wrap gap-2 justify-content-end">
-        <button type="button" class="btn-cc btn-cc-secondary" data-bs-dismiss="modal">Keep my subscription</button>
-        <button type="button" class="btn-cc btn-cc-danger" id="confirm-cancel">Yes, cancel</button>
+        <button type="button" class="gh-btn gh-btn-ghost" data-bs-dismiss="modal">Keep my subscription</button>
+        <button type="button" class="gh-btn" id="confirm-cancel">Yes, cancel</button>
       </div>
     </div>
   </div></div>
 </div>
+
 
 <div id="site-footer"></div>
 
