@@ -62,3 +62,20 @@ body.sbar-on .to-top,body.has-mobile-bar .to-top{bottom:96px!important}
 
 /* product page: reviews (white) follow the white about section, so divide them with a line */
 #pdReviewsSec{border-top:1px solid var(--c30line)}
+
+/* ---------- footer v2: white footer so the pink pre-footer band is the last colour block ----------
+   page ends: soft pink band  ->  white footer (trust row, columns)  ->  plum bottom bar */
+body .site-footer.ef{background:#fff!important;border-top:1px solid var(--c30line)}
+.ef-trust{border-top:0!important;border-bottom:1px solid var(--c30line)!important;background:#fff}
+.ef-trust-item{padding:20px 16px}
+.ef-main{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.2fr)!important;gap:clamp(24px,3.5vw,56px)!important;padding:clamp(36px,4vw,56px) clamp(16px,3vw,48px)!important;max-width:1440px;margin:0 auto}
+.ef-news .ef-form{max-width:420px}
+.ef-social a{background:var(--c30b)!important}
+.ef-social a:hover{background:var(--c10)!important}
+@media(max-width:991px){.ef-main{grid-template-columns:1fr 1fr!important}}
+@media(max-width:575px){.ef-main{grid-template-columns:1fr!important}}
+
+/* pre-footer pink bands: shorter, less empty space */
+.in-cta,.in-soft-band,.pre-foot{padding-top:clamp(32px,4vw,52px)!important;padding-bottom:clamp(32px,4vw,52px)!important}
+.in-cta .gh-head,.in-soft-band .gh-head{margin-bottom:8px}
+.in-cta p,.in-soft-band p{margin:8px auto 18px!important}
